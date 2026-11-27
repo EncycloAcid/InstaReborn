@@ -112,6 +112,6 @@ public class MusicDashboardController : MonoBehaviour
 	public void StudioTimeAdEnable()
 	{
 		studioTimeAdButton.interactable = true;
-		studioTimeAdButton.GetComponentInChildren<Text>().text = "        Get More Studio Time (Ad)";
+		studioTimeAdButton.GetComponentInChildren<Text>().text = "        Get More Studio Time";
 	}
 }

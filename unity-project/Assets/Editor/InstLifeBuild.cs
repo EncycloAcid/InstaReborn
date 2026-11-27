@@ -27,6 +27,7 @@ public static class InstLifeBuild
 		PlayerSettings.defaultScreenWidth = 540;
 		PlayerSettings.defaultScreenHeight = 960;
 		PlayerSettings.resizableWindow = true;
+		PlayerSettings.runInBackground = true; // test build keeps running when the window loses focus
 		string path = Path.Combine(OutputRoot, "windows", "InstLife.exe");
 		Run(new BuildPlayerOptions
 		{

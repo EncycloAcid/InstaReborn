@@ -44,3 +44,21 @@ Updates must be signed with the **same key** to install over an existing copy wi
   code doesn't hit a missing button; company stock tickers skip empty words (`JobsHandler.companyGoesPublic`).
 - **Packages trimmed:** Unity Analytics, In-App Purchasing, Collaborate and Multiplayer Center removed.
 - **Icon:** original InstLife icon, including an adaptive icon for modern launchers.
+
+## M3 Expressive UI (work in progress)
+
+A visual-only Material 3 Expressive skin in `Assets/Scripts/M3Expressive/`; game logic is untouched.
+
+- **Schemes:** "M3 Expressive Dark" (new default) and "M3 Expressive Light" added to `colour_schemes.txt`;
+  the classic schemes still work and keep the classic look.
+- **Shapes:** pill buttons/tabs/progress bars, 28dp cards and dialogs, 16dp fields, rounded list rows.
+  Laid-out elements get their shape on a layout-ignored child layer (`M3Surface`) so layouts never change.
+- **Motion:** spring press squish + pill→rounded shape morph, spring pop-in for dialogs and pages,
+  animated nav-bar pill indicator (`M3Motion`, `M3NavIndicator`).
+- **Icons:** the blurry 16px Fugue sprites are replaced by Material Icons Round glyphs
+  (`M3IconMap`, font in `Assets/Resources/M3`, Apache-2.0 licence in `Assets/ThirdParty/MaterialIcons`).
+- **Scale:** UI scales to screen width (~24% smaller on 20:9 phones than the original height-based scaling).
+- **Dev tool:** `Assets/Scripts/DevTools/UITour.cs` (Windows builds only): `InstLife.exe -uitour <dir>
+  [-scheme "M3 Expressive Light"]` screenshots every tab.
+
+Still in progress: tab colouring fix and clean page backgrounds were written but not yet verified on screen.

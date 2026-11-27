@@ -33,3 +33,6 @@ unity-project/*_BurstDebugInformation_DoNotShip/
 .vs/
 .idea/
 .vscode/
+
+# Dev screenshots from the UI tour
+shots/

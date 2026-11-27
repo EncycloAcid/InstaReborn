@@ -1,0 +1,64 @@
+using UnityEngine;
+
+// Material 3 colour roles for the two M3 Expressive schemes (tonal palette from a navy/blue seed,
+// matching InstLife's brand colour). The game's own colour_schemes.txt entries for these schemes
+// map onto the same values; the roles here cover what that file has no slot for.
+public sealed class M3Palette
+{
+	public const string DarkName = "M3 Expressive Dark";
+	public const string LightName = "M3 Expressive Light";
+
+	public Color32 Primary, OnPrimary, PrimaryContainer, OnPrimaryContainer;
+	public Color32 SecondaryContainer, OnSecondaryContainer;
+	public Color32 Tertiary, TertiaryContainer, OnTertiaryContainer;
+	public Color32 Surface, SurfaceContainerLow, SurfaceContainer, SurfaceContainerHigh, SurfaceContainerHighest;
+	public Color32 OnSurface, OnSurfaceVariant, Outline, OutlineVariant;
+	public Color32 Scrim;
+
+	public static bool IsM3(string schemeName)
+	{
+		return !string.IsNullOrEmpty(schemeName) && schemeName.StartsWith("M3 Expressive");
+	}
+
+	public static M3Palette For(string schemeName)
+	{
+		return schemeName == LightName ? Light() : Dark();
+	}
+
+	private static Color32 Hex(uint rgb)
+	{
+		return new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+	}
+
+	public static M3Palette Dark()
+	{
+		return new M3Palette
+		{
+			Primary = Hex(0xAAC7FF), OnPrimary = Hex(0x0A305F),
+			PrimaryContainer = Hex(0x284777), OnPrimaryContainer = Hex(0xD6E3FF),
+			SecondaryContainer = Hex(0x3E4759), OnSecondaryContainer = Hex(0xDAE2F9),
+			Tertiary = Hex(0xDDBCE0), TertiaryContainer = Hex(0x573E5C), OnTertiaryContainer = Hex(0xFAD8FD),
+			Surface = Hex(0x111318), SurfaceContainerLow = Hex(0x191C20), SurfaceContainer = Hex(0x1D2024),
+			SurfaceContainerHigh = Hex(0x282A2F), SurfaceContainerHighest = Hex(0x33353A),
+			OnSurface = Hex(0xE2E2E9), OnSurfaceVariant = Hex(0xC4C6D0),
+			Outline = Hex(0x8E9099), OutlineVariant = Hex(0x44474E),
+			Scrim = new Color32(0, 0, 0, 140),
+		};
+	}
+
+	public static M3Palette Light()
+	{
+		return new M3Palette
+		{
+			Primary = Hex(0x415F91), OnPrimary = Hex(0xFFFFFF),
+			PrimaryContainer = Hex(0xD6E3FF), OnPrimaryContainer = Hex(0x284777),
+			SecondaryContainer = Hex(0xDAE2F9), OnSecondaryContainer = Hex(0x3E4759),
+			Tertiary = Hex(0x705575), TertiaryContainer = Hex(0xFAD8FD), OnTertiaryContainer = Hex(0x573E5C),
+			Surface = Hex(0xF9F9FF), SurfaceContainerLow = Hex(0xF3F3FA), SurfaceContainer = Hex(0xEDEDF4),
+			SurfaceContainerHigh = Hex(0xE7E8EE), SurfaceContainerHighest = Hex(0xE2E2E9),
+			OnSurface = Hex(0x191C20), OnSurfaceVariant = Hex(0x44474E),
+			Outline = Hex(0x74777F), OutlineVariant = Hex(0xC4C6D0),
+			Scrim = new Color32(0, 0, 0, 110),
+		};
+	}
+}

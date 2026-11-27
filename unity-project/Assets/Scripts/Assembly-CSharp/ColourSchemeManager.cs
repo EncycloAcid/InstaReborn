@@ -109,6 +109,12 @@ public class ColourSchemeManager : MonoBehaviour
 	private void Awake()
 	{
 		instance = this;
+		// M3 Expressive rebuild: switch to the new default look once; players can still pick any scheme.
+		if (!PlayerPrefs.HasKey("M3SchemeMigrated"))
+		{
+			PlayerPrefs.SetString("Colour Scheme", M3Palette.DarkName);
+			PlayerPrefs.SetInt("M3SchemeMigrated", 1);
+		}
 		loadSchemeXML();
 		schemeList.Start();
 		if (PlayerPrefs.HasKey("Colour Scheme"))
@@ -321,6 +327,7 @@ public class ColourSchemeManager : MonoBehaviour
 		{
 			image5.color = cs.TextboxBackground;
 		}
+		M3Skin.OnSchemeApplied(this, cs);
 	}
 
 	public void LoadSchemes()

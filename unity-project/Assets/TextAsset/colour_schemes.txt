@@ -4,6 +4,50 @@
 <colourSchemes>
 
   <colourScheme>
+    <schemeName>M3 Expressive Dark</schemeName>
+    <navBar>1D2024FF</navBar>
+    <pageBackground>111318FF</pageBackground>
+    <eventLogHeader>AAC7FFFF</eventLogHeader>
+    <textColour>E2E2E9FF</textColour>
+    <normalButton>33353AFF</normalButton>
+    <highlightedButton>3A3D44FF</highlightedButton>
+    <pressedButton>47506AFF</pressedButton>
+    <disabledButton>2B2D32FF</disabledButton>
+    <TabBackground>282A2FFF</TabBackground>
+    <TabHighlighted>33353AFF</TabHighlighted>
+    <TabSelected>3E4759FF</TabSelected>
+    <ListBackground>191C20FF</ListBackground>
+    <ListHighlighted>282A2FFF</ListHighlighted>
+    <ListSelected>3E4759FF</ListSelected>
+    <BarBackground>3E4759FF</BarBackground>
+    <BarMain>AAC7FFFF</BarMain>
+    <PanelBackground>191C20FF</PanelBackground>
+    <TextboxBackground>282A2FFF</TextboxBackground>
+  </colourScheme>
+
+  <colourScheme>
+    <schemeName>M3 Expressive Light</schemeName>
+    <navBar>EDEDF4FF</navBar>
+    <pageBackground>F9F9FFFF</pageBackground>
+    <eventLogHeader>415F91FF</eventLogHeader>
+    <textColour>191C20FF</textColour>
+    <normalButton>E2E2E9FF</normalButton>
+    <highlightedButton>D8D9E0FF</highlightedButton>
+    <pressedButton>C9D3EEFF</pressedButton>
+    <disabledButton>E8E8EEFF</disabledButton>
+    <TabBackground>E7E8EEFF</TabBackground>
+    <TabHighlighted>E2E2E9FF</TabHighlighted>
+    <TabSelected>DAE2F9FF</TabSelected>
+    <ListBackground>F3F3FAFF</ListBackground>
+    <ListHighlighted>E7E8EEFF</ListHighlighted>
+    <ListSelected>DAE2F9FF</ListSelected>
+    <BarBackground>DAE2F9FF</BarBackground>
+    <BarMain>415F91FF</BarMain>
+    <PanelBackground>F3F3FAFF</PanelBackground>
+    <TextboxBackground>E7E8EEFF</TextboxBackground>
+  </colourScheme>
+
+  <colourScheme>
     <schemeName>InstLife Alpha</schemeName>
     
     <navBar>E0E0E0FF</navBar>
