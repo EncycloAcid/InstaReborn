@@ -1,0 +1,9 @@
+bag
+coat
+cupboard
+drawer
+sock
+tube
+backpack
+suitcase
+lunchbox

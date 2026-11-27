@@ -1,0 +1,103 @@
+<fruits>
+  
+  <fruit>
+    <fruitName>Apple</fruitName>
+    <fruitPlural>Apples</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Strawberry</fruitName>
+    <fruitPlural>Strawberries</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Orange</fruitName>
+    <fruitPlural>Oranges</fruitPlural>
+  </fruit>
+  
+  <fruit>
+    <fruitName>Banana</fruitName>
+    <fruitPlural>Bananas</fruitPlural>
+  </fruit>
+  
+  <fruit>
+    <fruitName>Peach</fruitName>
+    <fruitPlural>Peaches</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Cherry</fruitName>
+    <fruitPlural>Cherries</fruitPlural>
+  </fruit>
+  
+  <fruit>
+    <fruitName>Pineapple</fruitName>
+    <fruitPlural>Pineapples</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Grape</fruitName>
+    <fruitPlural>Grapes</fruitPlural>
+  </fruit>
+  
+  <fruit>
+    <fruitName>Pear</fruitName>
+    <fruitPlural>Pears</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Mango</fruitName>
+    <fruitPlural>Mangos</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Grapefruit</fruitName>
+    <fruitPlural>Grapefruits</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Avocado</fruitName>
+    <fruitPlural>Avocados</fruitPlural>
+  </fruit>
+  
+  <fruit>
+    <fruitName>Kiwifruit</fruitName>
+    <fruitPlural>Kiwis</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Cantaloupe</fruitName>
+    <fruitPlural>Cantaloupes</fruitPlural>
+  </fruit>
+  
+  <fruit>
+    <fruitName>Lemon</fruitName>
+    <fruitPlural>Lemons</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Lime</fruitName>
+    <fruitPlural>Limes</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Berry</fruitName>
+    <fruitPlural>Berries</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Melon</fruitName>
+    <fruitPlural>Melons</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Apricot</fruitName>
+    <fruitPlural>Apricots</fruitPlural>
+  </fruit>
+
+  <fruit>
+    <fruitName>Watermelon</fruitName>
+    <fruitPlural>Watermelons</fruitPlural>
+  </fruit>
+
+</fruits>

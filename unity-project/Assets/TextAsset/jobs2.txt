@@ -1,0 +1,23 @@
+Department
+Web
+0
+Freight
+Safety
+Messenger
+0
+Delivery
+Call Centre
+0
+Resource
+Service
+Industry
+0
+Services
+Processing
+Product
+0
+Project
+Relationship
+Solution
+Credit
+Policy

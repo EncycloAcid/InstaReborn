@@ -1,0 +1,9 @@
+joy
+anger
+frustration
+laughter
+happiness
+sadness
+fear
+rage
+hope

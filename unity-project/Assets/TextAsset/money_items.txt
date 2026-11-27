@@ -1,0 +1,32 @@
+<moneyitems>
+  <moneyitem>
+    <name>purse</name>
+    <minAmount>1</minAmount>
+    <maxAmount>200</maxAmount>
+  </moneyitem>
+  <moneyitem>
+    <name>wallet</name>
+    <minAmount>1</minAmount>
+    <maxAmount>200</maxAmount>
+  </moneyitem>
+  <moneyitem>
+    <name>money clip</name>
+    <minAmount>50</minAmount>
+    <maxAmount>150</maxAmount>
+  </moneyitem>
+  <moneyitem>
+    <name>briefcase</name>
+    <minAmount>200</minAmount>
+    <maxAmount>5000</maxAmount>
+  </moneyitem>
+  <moneyitem>
+    <name>safe</name>
+    <minAmount>500</minAmount>
+    <maxAmount>7500</maxAmount>
+  </moneyitem>
+  <moneyitem>
+    <name>piggy bank</name>
+    <minAmount>1</minAmount>
+    <maxAmount>40</maxAmount>
+  </moneyitem>
+</moneyitems>

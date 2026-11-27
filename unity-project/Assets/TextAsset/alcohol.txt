@@ -1,0 +1,20 @@
+absinthe
+gin
+vodka
+rum
+whiskey
+tequila
+brandy
+alcopops
+red wine
+white wine
+rose
+champagne
+sparkling wine
+vermouth
+ale
+lager
+cider
+craft beer
+pilsner
+pale ale

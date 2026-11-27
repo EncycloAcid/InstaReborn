@@ -1,0 +1,35 @@
+# --- Never commit signing material ---
+signing/
+*.keystore
+*.jks
+keystore.properties
+
+# --- Build output and caches ---
+builds/
+gradle-home/
+tmp/
+*.apk
+*.aab
+# ...except the original game APK this project was rebuilt from
+!original/instlife-1.2.3-original.apk
+*.log
+
+# --- Unity generated folders (rebuilt automatically) ---
+unity-project/[Ll]ibrary/
+unity-project/[Tt]emp/
+unity-project/[Oo]bj/
+unity-project/[Ll]ogs/
+unity-project/[Uu]ser[Ss]ettings/
+unity-project/[Bb]uild/
+unity-project/[Bb]uilds/
+unity-project/*_BackUpThisFolder_ButDontShipItWithYourGame/
+unity-project/*_BurstDebugInformation_DoNotShip/
+
+# --- IDE project files Unity regenerates ---
+*.csproj
+*.sln
+*.suo
+*.user
+.vs/
+.idea/
+.vscode/

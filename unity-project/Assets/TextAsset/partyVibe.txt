@@ -1,0 +1,6 @@
+bad
+good
+great
+rubbish
+horrible
+fantastic

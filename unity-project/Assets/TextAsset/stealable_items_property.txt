@@ -1,0 +1,110 @@
+<stealableItems>
+  <stealableItem>
+    <name>jewellery</name>
+    <minAmount>50</minAmount>
+    <maxAmount>2500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a television</name>
+    <minAmount>350</minAmount>
+    <maxAmount>1500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a purse</name>
+    <minAmount>1</minAmount>
+    <maxAmount>200</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a wallet</name>
+    <minAmount>1</minAmount>
+    <maxAmount>200</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a money clip</name>
+    <minAmount>50</minAmount>
+    <maxAmount>150</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a briefcase</name>
+    <minAmount>200</minAmount>
+    <maxAmount>5000</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a safe</name>
+    <minAmount>500</minAmount>
+    <maxAmount>7500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a games console</name>
+    <minAmount>250</minAmount>
+    <maxAmount>500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a camera</name>
+    <minAmount>150</minAmount>
+    <maxAmount>900</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a computer</name>
+    <minAmount>500</minAmount>
+    <maxAmount>2500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a computer</name>
+    <minAmount>500</minAmount>
+    <maxAmount>2500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a mobile phone</name>
+    <minAmount>150</minAmount>
+    <maxAmount>900</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>sports equipment</name>
+    <minAmount>5</minAmount>
+    <maxAmount>900</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>garden furniture</name>
+    <minAmount>50</minAmount>
+    <maxAmount>2500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a dustbin</name>
+    <minAmount>1</minAmount>
+    <maxAmount>15</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a bicycle</name>
+    <minAmount>150</minAmount>
+    <maxAmount>900</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>InstCoffee merchandise</name>
+    <minAmount>1</minAmount>
+    <maxAmount>45</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>a vape</name>
+    <minAmount>1</minAmount>
+    <maxAmount>45</maxAmount>
+  </stealableItem>
+
+</stealableItems>

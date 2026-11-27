@@ -1,0 +1,92 @@
+<ranks>
+
+  <rank>
+    <rankName>Private</rankName>
+    <abbreviation>Pvt.</abbreviation>
+    <rankClass>Enlisted</rankClass>
+    <minimumSalary>19200</minimumSalary>
+    <maximumSalary>19200</maximumSalary>
+    <nextPromotionTime>2</nextPromotionTime>
+  </rank>
+    
+  <rank>
+    <rankName>Corporal</rankName>
+    <abbreviation>Cpl.</abbreviation>
+    <rankClass>Enlisted</rankClass>
+    <minimumSalary>25067</minimumSalary>
+    <maximumSalary>30427</maximumSalary>
+    <nextPromotionTime>3</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>Sergeant</rankName>
+    <abbreviation>Sgt.</abbreviation>
+    <rankClass>Enlisted</rankClass>
+    <minimumSalary>27338</minimumSalary>
+    <maximumSalary>38794</maximumSalary>
+    <nextPromotionTime>5</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>Captain</rankName>
+    <abbreviation>Cpt.</abbreviation>
+    <rankClass>Officer</rankClass>
+    <minimumSalary>48560</minimumSalary>
+    <maximumSalary>69002</maximumSalary>
+    <nextPromotionTime>6</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>Major</rankName>
+    <abbreviation>Maj.</abbreviation>
+    <rankClass>Officer</rankClass>
+    <minimumSalary>55231</minimumSalary>
+    <maximumSalary>72218</maximumSalary>
+    <nextPromotionTime>6</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>Lieutenant Colonel</rankName>
+    <abbreviation>Ltc.</abbreviation>
+    <rankClass>Officer</rankClass>
+    <minimumSalary>64012</minimumSalary>
+    <maximumSalary>88752</maximumSalary>
+    <nextPromotionTime>6</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>Colonel</rankName>
+    <abbreviation>Col.</abbreviation>
+    <rankClass>Officer</rankClass>
+    <minimumSalary>76784</minimumSalary>
+    <maximumSalary>95936</maximumSalary>
+    <nextPromotionTime>6</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>Major General</rankName>
+    <abbreviation>Mg.</abbreviation>
+    <rankClass>Officer</rankClass>
+    <minimumSalary>81860</minimumSalary>
+    <maximumSalary>105676</maximumSalary>
+    <nextPromotionTime>6</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>Lieutenant General</rankName>
+    <abbreviation>Ltg.</abbreviation>
+    <rankClass>Officer</rankClass>
+    <minimumSalary>92224</minimumSalary>
+    <maximumSalary>116998</maximumSalary>
+    <nextPromotionTime>6</nextPromotionTime>
+  </rank>
+  
+  <rank>
+    <rankName>General</rankName>
+    <abbreviation>Gen.</abbreviation>
+    <rankClass>Officer</rankClass>
+    <minimumSalary>106996</minimumSalary>
+    <maximumSalary>126996</maximumSalary>
+    <nextPromotionTime>-1</nextPromotionTime>
+  </rank>
+</ranks>

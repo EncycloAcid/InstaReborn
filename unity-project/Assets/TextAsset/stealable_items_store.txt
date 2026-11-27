@@ -1,0 +1,43 @@
+<stealableItems>
+  <stealableItem>
+    <name>purse</name>
+    <minAmount>1</minAmount>
+    <maxAmount>200</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>wallet</name>
+    <minAmount>1</minAmount>
+    <maxAmount>200</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>money clip</name>
+    <minAmount>50</minAmount>
+    <maxAmount>150</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>briefcase</name>
+    <minAmount>200</minAmount>
+    <maxAmount>5000</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>safe</name>
+    <minAmount>500</minAmount>
+    <maxAmount>7500</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>beer</name>
+    <minAmount>8</minAmount>
+    <maxAmount>3</maxAmount>
+  </stealableItem>
+
+  <stealableItem>
+    <name>wine</name>
+    <minAmount>50</minAmount>
+    <maxAmount>7</maxAmount>
+  </stealableItem>
+</stealableItems>

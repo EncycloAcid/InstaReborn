@@ -1,0 +1,488 @@
+<!--- Mostly self-explanatory -->
+<!--- Interesting resource: https://www.payscale.com/index/UK/Job -->
+<!--- jobRequirements: None, Low, Medium, High, Experienced, Xtreme, Education, Science, Graduate, Computer, Medical, Transport -->
+<!--- Role: Non_Specific, Education, Financial_Services, Information_Technology, Machinery, Management, Manufacturing, Medical_Practice, Retail, Science, Transportation -->
+<!--- Keep alphabetical for easy reading -->
+
+<jobs>
+
+  <job>
+    <jobTitle>Accountant</jobTitle>
+    <minSalary>17611</minSalary>
+    <maxSalary>46941</maxSalary>
+    <jobRequirements>High</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Auditor</jobTitle>
+    <minSalary>18303</minSalary>
+    <maxSalary>45858</maxSalary>
+    <jobRequirements>High</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Baker</jobTitle>
+    <minSalary>14000</minSalary>
+    <maxSalary>23000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local bakery</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Bar Manager</jobTitle>
+    <minSalary>15000</minSalary>
+    <maxSalary>28000</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Retail</role>
+    <internalRank>1</internalRank>
+    <companyName>a local bar</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Barber</jobTitle>
+    <minSalary>11579</minSalary>
+    <maxSalary>24607</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local barbers</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Barista</jobTitle>
+    <minSalary>10000</minSalary>
+    <maxSalary>18000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local coffeeshop</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Bartender</jobTitle>
+    <minSalary>11500</minSalary>
+    <maxSalary>20000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local bar</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Beauty Therapist</jobTitle>
+    <minSalary>12000</minSalary>
+    <maxSalary>20000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local beauty salon</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Beggar</jobTitle>
+    <minSalary>0</minSalary>
+    <maxSalary>0</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a street corner</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Bitcoin Miner</jobTitle>
+    <minSalary>6000</minSalary>
+    <maxSalary>62000</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>an abandoned warehouse</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Bookkeeper</jobTitle>
+    <minSalary>15000</minSalary>
+    <maxSalary>32000</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Brand Manager</jobTitle>
+    <minSalary>24000</minSalary>
+    <maxSalary>51000</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Bricklayer</jobTitle>
+    <minSalary>16000</minSalary>
+    <maxSalary>41000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Builder</jobTitle>
+    <minSalary>15000</minSalary>
+    <maxSalary>40000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Building Surveyor</jobTitle>
+    <minSalary>19000</minSalary>
+    <maxSalary>48000</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Butcher</jobTitle>
+    <minSalary>12000</minSalary>
+    <maxSalary>19000</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local butchers</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Caretaker</jobTitle>
+    <minSalary>13000</minSalary>
+    <maxSalary>22000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local carehome</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Carpenter</jobTitle>
+    <minSalary>15000</minSalary>
+    <maxSalary>39000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Copywriter</jobTitle>
+    <minSalary>16000</minSalary>
+    <maxSalary>40000</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Cleaner</jobTitle>
+    <minSalary>11259</minSalary>
+    <maxSalary>21021</maxSalary>
+    <jobRequirements>None</jobRequirements> 
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Doctor</jobTitle>
+    <minSalary>25000</minSalary>
+    <maxSalary>103000</maxSalary>
+    <jobRequirements>Medical</jobRequirements>
+    <role>Medical_Practice</role>
+    <internalRank>0</internalRank>
+    <companyName>a local hospital</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Dentist</jobTitle>
+    <minSalary>30000</minSalary>
+    <maxSalary>98000</maxSalary>
+    <jobRequirements>Medical</jobRequirements>
+    <role>Medical_Practice</role>
+    <internalRank>0</internalRank>
+    <companyName>a local dentist</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Electrician</jobTitle>
+    <minSalary>18000</minSalary>
+    <maxSalary>39000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>English Teacher</jobTitle>
+    <minSalary>21410</minSalary>
+    <maxSalary>41550</maxSalary>
+    <jobRequirements>Education</jobRequirements>
+    <role>Education</role>
+    <internalRank>0</internalRank>
+    <companyName>a local school</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Fashion Designer</jobTitle>
+    <minSalary>18370</minSalary>
+    <maxSalary>41791</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local design store</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Gardener</jobTitle>
+    <minSalary>14000</minSalary>
+    <maxSalary>32000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>    
+    <companyName>a local landscaping company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Housekeeper</jobTitle>
+    <minSalary>11000</minSalary>
+    <maxSalary>22000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local neighborhood</companyName>
+  </job>
+
+  <job>
+    <jobTitle>InstCoffee Mascot</jobTitle>
+    <minSalary>55000</minSalary>
+    <maxSalary>120000</maxSalary>
+    <jobRequirements>Xtreme</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>InstCoffee</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Laborer</jobTitle>
+    <minSalary>11000</minSalary>
+    <maxSalary>22500</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Lifeguard</jobTitle>
+    <minSalary>10754</minSalary>
+    <maxSalary>18853</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local swimming pool</companyName>
+  </job>
+  
+    <job>
+    <jobTitle>Library Manager</jobTitle>
+    <minSalary>15596</minSalary>
+    <maxSalary>41793</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>1</internalRank>
+    <companyName>a local library</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Locksmith</jobTitle>
+    <minSalary>14500</minSalary>
+    <maxSalary>40000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local locksmith</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Makeup Artist</jobTitle>
+    <minSalary>12363</minSalary>
+    <maxSalary>36494</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local beauty salon</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Math Teacher</jobTitle>
+    <minSalary>21410</minSalary>
+    <maxSalary>41550</maxSalary>
+    <jobRequirements>Education</jobRequirements>
+    <role>Education</role>
+    <internalRank>0</internalRank>
+    <companyName>a local school</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Mortgage Advisor</jobTitle>
+    <minSalary>20000</minSalary>
+    <maxSalary>35000</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Financial_Services</role>
+    <internalRank>0</internalRank>
+    <companyName>a local mortgage advisor</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Painter</jobTitle>
+    <minSalary>15302</minSalary>
+    <maxSalary>32116</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local painting company</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Plumber</jobTitle>
+    <minSalary>13000</minSalary>
+    <maxSalary>37000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local plumbing company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Receptionist</jobTitle>
+    <minSalary>12500</minSalary>
+    <maxSalary>20000</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Roofer</jobTitle>
+    <minSalary>14500</minSalary>
+    <maxSalary>33500</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Science Teacher</jobTitle>
+    <minSalary>21410</minSalary>
+    <maxSalary>41550</maxSalary>
+    <jobRequirements>Education</jobRequirements>
+    <role>Education</role>
+    <internalRank>0</internalRank>
+    <companyName>a local school</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Secretary</jobTitle>
+    <minSalary>14500</minSalary>
+    <maxSalary>27000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Shop Assistant</jobTitle>
+    <minSalary>10000</minSalary>
+    <maxSalary>18000</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local shop</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Solicitor</jobTitle>
+    <minSalary>24000</minSalary>
+    <maxSalary>61000</maxSalary>
+    <jobRequirements>High</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Taxi Driver</jobTitle>
+    <minSalary>12137</minSalary>
+    <maxSalary>34319</maxSalary>
+    <jobRequirements>Transport</jobRequirements>
+    <role>Transportation</role>
+    <internalRank>0</internalRank>
+    <companyName>a local taxi company</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Teacher</jobTitle>
+    <minSalary>21410</minSalary>
+    <maxSalary>41550</maxSalary>
+    <jobRequirements>Education</jobRequirements>
+    <role>Education</role>
+    <internalRank>0</internalRank>
+    <companyName>a local school</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Tea Boy</jobTitle>
+    <minSalary>11000</minSalary>
+    <maxSalary>15000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+  
+  <job>
+    <jobTitle>Underwriter</jobTitle>
+    <minSalary>18500</minSalary>
+    <maxSalary>57000</maxSalary>
+    <jobRequirements>Medium</jobRequirements>
+    <role>Financial_Services</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Veterinarian</jobTitle>
+    <minSalary>21638</minSalary>
+    <maxSalary>47934</maxSalary>
+    <jobRequirements>Veterinarian</jobRequirements>
+    <role>Medical_Practice</role>
+    <internalRank>0</internalRank>
+    <companyName>a local veterinary surgery</companyName>
+  </job>
+</jobs>

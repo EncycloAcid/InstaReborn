@@ -1,0 +1,156 @@
+<!-- Uses HEX colour codes without the starting '#' and 'FF' appended to the end -->
+<!-- E.g. #00b894 becomes 00b894FF -->
+
+<colourSchemes>
+
+  <colourScheme>
+    <schemeName>InstLife Alpha</schemeName>
+    
+    <navBar>E0E0E0FF</navBar>
+    <pageBackground>FFFFFFFF</pageBackground>
+    <eventLogHeader>0064A0FF</eventLogHeader>
+    <textColour>000000FF</textColour>
+
+    <normalButton>FFFFFFFF</normalButton>
+    <highlightedButton>E0E0E0FF</highlightedButton>
+    <pressedButton>FFCF4BFF</pressedButton>
+    <disabledButton>918F90FF</disabledButton>
+    
+    <TabBackground>FFFFFFFF</TabBackground>
+    <TabHighlighted>FFCF4BFF</TabHighlighted>
+    <TabSelected>FFCF4BFF</TabSelected>
+    
+    <ListBackground>FFFFFFFF</ListBackground>
+    <ListHighlighted>FFCF4BFF</ListHighlighted>
+    <ListSelected>918F90FF</ListSelected>
+    
+    <BarBackground>E0E0E0FF</BarBackground>
+    <BarMain>FFCF4BFF</BarMain>
+
+    <PanelBackground>E0E0E0FF</PanelBackground>
+
+    <TextboxBackground>FFFFFFFF</TextboxBackground>
+
+  </colourScheme>
+  
+  <colourScheme>
+    <schemeName>InstCoffee</schemeName>
+
+    <navBar>E8E7E5FF</navBar>
+    <pageBackground>F7F7F7FF</pageBackground>
+    <eventLogHeader>B48164FF</eventLogHeader>
+    <textColour>000000FF</textColour>
+
+    <normalButton>F3F3F4FF</normalButton>
+    <highlightedButton>F5B09EFF</highlightedButton>
+    <pressedButton>F8EEDFFF</pressedButton>
+    <disabledButton>918F90FF</disabledButton>
+
+    <TabBackground>F3F3F4FF</TabBackground>
+    <TabHighlighted>F5B09EFF</TabHighlighted>
+    <TabSelected>F5B09EFF</TabSelected>
+
+    <ListBackground>F3F3F4FF</ListBackground>
+    <ListHighlighted>F5B09EFF</ListHighlighted>
+    <ListSelected>F8EEDFFF</ListSelected>
+
+    <BarBackground>F7F7F7FF</BarBackground>
+    <BarMain>F5B09EFF</BarMain>
+
+    <PanelBackground>E8E7E5FF</PanelBackground>
+
+    <TextboxBackground>FFFFFFFF</TextboxBackground>
+
+  </colourScheme>
+  
+  <colourScheme>
+    <schemeName>Night Mode</schemeName>
+    
+    <navBar>243447FF</navBar>
+    <pageBackground>141D26FF</pageBackground>
+    <eventLogHeader>FFFFFFFF</eventLogHeader>
+    <textColour>FFFFFFFF</textColour>
+
+    <normalButton>243447FF</normalButton>
+    <highlightedButton>BDC6C1FF</highlightedButton>
+    <pressedButton>7E8889FF</pressedButton>
+    <disabledButton>918F90FF</disabledButton>
+    
+    <TabBackground>1B2836FF</TabBackground>
+    <TabHighlighted>BDC6C1FF</TabHighlighted>
+    <TabSelected>BDC6C1FF</TabSelected>
+    
+    <ListBackground>1B2836FF</ListBackground>
+    <ListHighlighted>BDC6C1FF</ListHighlighted>
+    <ListSelected>BDC6C1FF</ListSelected>
+    
+    <BarBackground>141D26FF</BarBackground>
+    <BarMain>BDC6C1FF</BarMain>
+
+    <PanelBackground>1B2836FF</PanelBackground>
+
+    <TextboxBackground>1B2836FF</TextboxBackground>
+
+  </colourScheme>
+
+  <colourScheme>
+    <schemeName>Modern Green</schemeName>
+
+    <navBar>23A86FFF</navBar>
+    <pageBackground>3E4649FF</pageBackground>
+    <eventLogHeader>FFFFFFFF</eventLogHeader>
+    <textColour>FFFFFFFF</textColour>
+
+    <normalButton>363B3FFF</normalButton>
+    <highlightedButton>24A86EFF</highlightedButton>
+    <pressedButton>24A86EFF</pressedButton>
+    <disabledButton>2E2F31FF</disabledButton>
+
+    <TabBackground>2E2F31FF</TabBackground>
+    <TabHighlighted>24A86EFF</TabHighlighted>
+    <TabSelected>24A86EFF</TabSelected>
+
+    <ListBackground>2E2F31FF</ListBackground>
+    <ListHighlighted>24A86EFF</ListHighlighted>
+    <ListSelected>24A86EFF</ListSelected>
+
+    <BarBackground>3E4649FF</BarBackground>
+    <BarMain>23A86FFF</BarMain>
+
+    <PanelBackground>353A3EFF</PanelBackground>
+
+    <TextboxBackground>3E4649FF</TextboxBackground>
+
+  </colourScheme>
+
+  <colourScheme>
+    <schemeName>Mellow Teal</schemeName>
+
+    <navBar>00cec9FF</navBar>
+    <pageBackground>3E4649FF</pageBackground>
+    <eventLogHeader>FFFFFFFF</eventLogHeader>
+    <textColour>FFFFFFFF</textColour>
+
+    <normalButton>363B3FFF</normalButton>
+    <highlightedButton>81ececFF</highlightedButton>
+    <pressedButton>81ececFF</pressedButton>
+    <disabledButton>2E2F31FF</disabledButton>
+
+    <TabBackground>2E2F31FF</TabBackground>
+    <TabHighlighted>81ececFF</TabHighlighted>
+    <TabSelected>81ececFF</TabSelected>
+
+    <ListBackground>2E2F31FF</ListBackground>
+    <ListHighlighted>81ececFF</ListHighlighted>
+    <ListSelected>81ececFF</ListSelected>
+
+    <BarBackground>3E4649FF</BarBackground>
+    <BarMain>81ececFF</BarMain>
+
+    <PanelBackground>353A3EFF</PanelBackground>
+
+    <TextboxBackground>3E4649FF</TextboxBackground>
+
+  </colourScheme>
+
+</colourSchemes>

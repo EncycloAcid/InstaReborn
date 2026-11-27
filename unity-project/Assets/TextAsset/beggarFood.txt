@@ -1,0 +1,23 @@
+Sandwich
+Fizzy drink
+Burger
+Chips
+Fries
+Tea
+Crumpet
+InstCoffee
+Chocolate bar
+Bag of sweets
+Carrot
+Can of beans
+Can of dog food
+Can of cat food 
+Nuts
+Chewing gum
+Fish and chips
+Warm soup
+Sausage roll
+Meat pie
+Taco
+Noodles
+Boiled egg

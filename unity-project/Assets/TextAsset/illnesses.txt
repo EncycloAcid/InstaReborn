@@ -1,0 +1,245 @@
+<illnesses>
+  <illness>
+    <name>the common cold</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>Virus</illnessType>
+    <curable>True</curable>
+    <priceToCure>150</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>influenza</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>3</maxHealthRisk>
+    <illnessType>Virus</illnessType>
+    <curable>True</curable>
+    <priceToCure>150</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+
+  <illness>
+    <name>pneumonia</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>5</minHealthRisk>
+    <maxHealthRisk>7</maxHealthRisk>
+    <illnessType>Disease</illnessType>
+    <curable>True</curable>
+    <priceToCure>6042</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+
+  <illness>
+    <name>bronchitis</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>5</minHealthRisk>
+    <maxHealthRisk>7</maxHealthRisk>
+    <illnessType>Disease</illnessType>
+    <curable>True</curable>
+    <priceToCure>226</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>tuberculosis</name>
+    <minDuration>1</minDuration>
+    <maxDuration>3</maxDuration>
+    <minHealthRisk>5</minHealthRisk>
+    <maxHealthRisk>7</maxHealthRisk>
+    <illnessType>Disease</illnessType>
+    <curable>True</curable>
+    <priceToCure>17000</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>coronary heart disease</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>Disease</illnessType>
+    <curable>False</curable>
+    <priceToCure>0</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>Dercum's disease</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>1</maxHealthRisk>
+    <illnessType>Special</illnessType>
+    <curable>False</curable>
+    <priceToCure>0</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  <illness>
+    <name>ebola</name>
+    <minDuration>1</minDuration>
+    <maxDuration>5</maxDuration>
+    <minHealthRisk>5</minHealthRisk>
+    <maxHealthRisk>15</maxHealthRisk>
+    <illnessType>Special</illnessType>
+    <curable>True</curable>
+    <priceToCure>500000</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  <illness>
+    <name>diarrhea</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>0</minHealthRisk>
+    <maxHealthRisk>0</maxHealthRisk>
+    <illnessType>Special</illnessType>
+    <curable>True</curable>
+    <priceToCure>100</priceToCure>
+    <fatal>False</fatal>
+  </illness>
+    <illness>
+    <name>gender dysphoria</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>0</minHealthRisk>
+    <maxHealthRisk>0</maxHealthRisk>
+    <illnessType>Special</illnessType>
+    <curable>False</curable>
+    <priceToCure>0</priceToCure>
+    <fatal>False</fatal>
+  </illness>
+  
+  <illness>
+    <name>chlymidia</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>STD</illnessType>
+    <curable>True</curable>
+    <priceToCure>150</priceToCure>
+    <fatal>False</fatal>
+  </illness>
+  <illness>
+    <name>crabs</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>STD</illnessType>
+    <curable>True</curable>
+    <priceToCure>150</priceToCure>
+    <fatal>False</fatal>
+  </illness>
+  <illness>
+    <name>genital herpes</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>STD</illnessType>
+    <curable>False</curable>
+    <priceToCure>0</priceToCure>
+    <fatal>False</fatal>
+  </illness>
+  <illness>
+    <name>genital warts</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>STD</illnessType>
+    <curable>True</curable>
+    <priceToCure>150</priceToCure>
+    <fatal>False</fatal>
+  </illness>
+  <illness>
+    <name>gonorrhea</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>STD</illnessType>
+    <curable>True</curable>
+    <priceToCure>150</priceToCure>
+    <fatal>False</fatal>
+  </illness>
+  <illness>
+    <name>syphilis</name>
+    <minDuration>1</minDuration>
+    <maxDuration>1</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>STD</illnessType>
+    <curable>True</curable>
+    <priceToCure>150</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>AL amyloidosis</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>6</minHealthRisk>
+    <maxHealthRisk>10</maxHealthRisk>
+    <illnessType>Military</illnessType>
+    <curable>False</curable>
+    <priceToCure>0</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>brucellosis</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>1</minHealthRisk>
+    <maxHealthRisk>3</maxHealthRisk>
+    <illnessType>Military</illnessType>
+    <curable>True</curable>
+    <priceToCure>17000</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>Hodgkin disease</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>10</minHealthRisk>
+    <maxHealthRisk>12</maxHealthRisk>
+    <illnessType>Military</illnessType>
+    <curable>True</curable>
+    <priceToCure>17000</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>amyotrophic lateral sclerosis</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>10</minHealthRisk>
+    <maxHealthRisk>15</maxHealthRisk>
+    <illnessType>Military</illnessType>
+    <curable>False</curable>
+    <priceToCure>0</priceToCure>
+    <fatal>True</fatal>
+  </illness>
+  
+  <illness>
+    <name>Parkinson's disease</name>
+    <minDuration>0</minDuration>
+    <maxDuration>0</maxDuration>
+    <minHealthRisk>0</minHealthRisk>
+    <maxHealthRisk>2</maxHealthRisk>
+    <illnessType>Military</illnessType>
+    <curable>False</curable>
+    <priceToCure>0</priceToCure>
+    <fatal>False</fatal>
+  </illness>  
+  </illnesses>

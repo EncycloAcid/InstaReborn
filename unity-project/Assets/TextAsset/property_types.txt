@@ -1,0 +1,16 @@
+<propertyTypes>
+  <propertyType>
+    <name>Apartment</name>
+    <securityLevel>1</securityLevel>
+  </propertyType>
+  
+  <propertyType>
+    <name>House</name>
+    <securityLevel>2</securityLevel>
+  </propertyType>
+
+  <propertyType>
+    <name>Mansion</name>
+    <securityLevel>3</securityLevel>
+  </propertyType>
+</propertyTypes>

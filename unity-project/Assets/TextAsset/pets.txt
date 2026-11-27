@@ -1,0 +1,467 @@
+<pets>
+  <pet>
+    <petName>Dog</petName>
+    <minLifespan>10</minLifespan>
+    <maxLifespan>13</maxLifespan>
+    <minCost>500</minCost>
+    <maxCost>2000</maxCost>
+    <youngStage>Pup</youngStage>
+    <youngStageAge>2</youngStageAge>
+    <maleName>Dog</maleName>
+    <femaleName>Bitch</femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>True</walkable>
+    <displayVariationOnly>True</displayVariationOnly>
+    <variations>
+      <variation>Afghan Hound</variation>
+      <variation>Airedale Terrier</variation>
+      <variation>Akita</variation>
+      <variation>Alaskan Malamute</variation>
+      <variation>American Eskimo</variation>
+      <variation>Australian Cattle Dog</variation>
+      <variation>Australian Shepherd</variation>
+      <variation>Basenji</variation>
+      <variation>Beagle</variation>
+      <variation>Bedlington Terrier</variation>
+      <variation>Black Mouth Cur</variation>
+      <variation>Bernese Mountain Dog</variation>
+      <variation>Bichon Frise</variation>
+      <variation>Black Russian Terrier</variation>
+      <variation>Black and Tan Coonhound</variation>
+      <variation>Bloodhound</variation>
+      <variation>Bluetick Coonhound</variation>
+      <variation>Bocker</variation>
+      <variation>Border Collie</variation>
+      <variation>Borzoi</variation>
+      <variation>Boston Terrier</variation>
+      <variation>Boxer</variation>
+      <variation>Brittany</variation>
+      <variation>Bull Terrier</variation>
+      <variation>Bulldog</variation>
+      <variation>Bullmastiff</variation>
+      <variation>Canaan</variation>
+      <variation>Cardigan Welsh Corgi</variation>
+      <variation>Chesapeake Bay Retriever</variation>
+      <variation>Chihuahua</variation>
+      <variation>Chow Chow</variation>
+      <variation>Chow Lab Mix</variation>
+      <variation>Cockapoo</variation>
+      <variation>Cocker Spaniel</variation>
+      <variation>Collie</variation>
+      <variation>Curly Coated Retriever</variation>
+      <variation>Dachshund</variation>
+      <variation>Dalmatian</variation>
+      <variation>Dingo</variation>
+      <variation>Doberman Pinscher</variation>
+      <variation>English Cocker Spaniel</variation>
+      <variation>English Foxhound</variation>
+      <variation>English Setter</variation>
+      <variation>English Springer Spaniel</variation>
+      <variation>English Toy Spaniel</variation>
+      <variation>Field Spaniel</variation>
+      <variation>Fox</variation>
+      <variation>Foxhound</variation>
+      <variation>French Bulldog</variation>
+      <variation>German Pointer</variation>
+      <variation>German Shepherd</variation>
+      <variation>German Spitz</variation>
+      <variation>Giant Schnauzer</variation>
+      <variation>Golden Retriever</variation>
+      <variation>Goldendoodle</variation>
+      <variation>Great Dane</variation>
+      <variation>Great Pyrenees</variation>
+      <variation>Greyhound</variation>
+      <variation>Havanese</variation>
+      <variation>Ibizan Hound</variation>
+      <variation>Icelandic Sheepdog</variation>
+      <variation>Irish Red and White Setter</variation>
+      <variation>Irish Setter</variation>
+      <variation>Irish Terrier</variation>
+      <variation>Irish Wolfhound</variation>
+      <variation>Italian Greyhound</variation>
+      <variation>Jack Russell Terrier</variation>
+      <variation>Keeshond</variation>
+      <variation>Kerry Blue Terrier</variation>
+      <variation>King Charles Spaniel</variation>
+      <variation>Labradoodle</variation>
+      <variation>Labrador Retriever</variation>
+      <variation>Lhasa Apso</variation>
+      <variation>Maltese</variation>
+      <variation>Miniature Pinscher</variation>
+      <variation>Miniature Poodle</variation>
+      <variation>Miniature Schnauzer</variation>
+      <variation>Newfoundland</variation>
+      <variation>Norse Elk Shephard</variation>
+      <variation>Norwegian Buhund</variation>
+      <variation>Old English Sheepdog</variation>
+      <variation>Otterhound</variation>
+      <variation>Papillon</variation>
+      <variation>Parson Russell Terrier</variation>
+      <variation>Pekinese</variation>
+      <variation>Pembroke Welsh Corgi</variation>
+      <variation>Pharaoh Hound</variation>
+      <variation>Pit Bull</variation>
+      <variation>Pointer</variation>
+      <variation>Polish Lowland Sheepdog</variation>
+      <variation>Pomeranian</variation>
+      <variation>Poodle</variation>
+      <variation>Portuguese Water Dog</variation>
+      <variation>Pug</variation>
+      <variation>Puggle</variation>
+      <variation>Redbone Coonhound</variation>
+      <variation>Rhodesian Ridgeback</variation>
+      <variation>Rottweiler</variation>
+      <variation>Saint Bernard</variation>
+      <variation>Samoyed</variation>
+      <variation>Schipperke</variation>
+      <variation>Schnoodle</variation>
+      <variation>Scottish Terrier</variation>
+      <variation>Shar Pei</variation>
+      <variation>Shetland Sheepdog</variation>
+      <variation>Shiba Inu</variation>
+      <variation>Shih Tzu</variation>
+      <variation>Siberian Husky</variation>
+      <variation>Silky Terrier</variation>
+      <variation>Smooth Fox Terrier</variation>
+      <variation>Staffordshire Bull Terrier</variation>
+      <variation>Standard Schnauzer</variation>
+      <variation>Tibetan Mastiff</variation>
+      <variation>Toy Fox Terrier</variation>
+      <variation>Vizsla</variation>
+      <variation>Weimaraner</variation>
+      <variation>Welsh Springer Spaniel</variation>
+      <variation>West Highland White Terrier</variation>
+      <variation>Wheaten Terrier</variation>
+      <variation>Whippet</variation>
+      <variation>Wire Fox Terrier</variation>
+      <variation>Yorkshire Terrier</variation>
+    </variations>
+  </pet>
+  
+  <pet>
+    <petName>Cat</petName>
+    <minLifespan>12</minLifespan>
+    <maxLifespan>18</maxLifespan>
+    <minCost>300</minCost>
+    <maxCost>1200</maxCost>
+    <youngStage>Kitten</youngStage>
+    <youngStageAge>2</youngStageAge>
+    <maleName>Tom</maleName>
+    <femaleName>Queen</femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>True</walkable>
+    <displayVariationOnly>False</displayVariationOnly>
+    <variations>
+      <variation>Abyssinian</variation>
+      <variation>American Bobtail</variation>
+      <variation>American Longhair</variation>
+      <variation>American Shorthair</variation>
+      <variation>American Wirehair</variation>
+      <variation>Balinese</variation>
+      <variation>Bengal</variation>
+      <variation>Birman</variation>
+      <variation>Black Cat</variation>
+      <variation>Bombay Cat</variation>
+      <variation>British Longhair</variation>
+      <variation>British Shorthair</variation>
+      <variation>Burmese</variation>
+      <variation>Calico</variation>
+      <variation>Chartreux</variation>
+      <variation>Colorpoint Shorthair</variation>
+      <variation>Cornish Rex</variation>
+      <variation>Devon Rex</variation>
+      <variation>Egyptian Mau</variation>
+      <variation>German Rex</variation>
+      <variation>Havana Brown</variation>
+      <variation>Himalayan</variation>
+      <variation>Japanese Bobtail</variation>
+      <variation>Javanese</variation>
+      <variation>Korat</variation>
+      <variation>Kurilian Bobtail</variation>
+      <variation>Laperm</variation>
+      <variation>Lykoi</variation>
+      <variation>Maine Coon</variation>
+      <variation>Manx</variation>
+      <variation>Norwegian Forest</variation>
+      <variation>Ocicat</variation>
+      <variation>Oriental Longhair</variation>
+      <variation>Oriental Shorthair</variation>
+      <variation>Persian</variation>
+      <variation>Raccoon</variation>
+      <variation>Ragdoll</variation>
+      <variation>Russian Blue</variation>
+      <variation>Savannah</variation>
+      <variation>Scottish Fold</variation>
+      <variation>Siamese</variation>
+      <variation>Siberian</variation>
+      <variation>Singapura</variation>
+      <variation>Somali</variation>
+      <variation>Sphynx</variation>
+      <variation>Tabby</variation>
+      <variation>Tonkinese</variation>
+      <variation>Turkish Angora</variation>
+      <variation>Tuxedo</variation>
+    </variations>
+  </pet>
+
+  <pet>
+    <petName>Pet Rock</petName>
+    <minLifespan>40</minLifespan>
+    <maxLifespan>50</maxLifespan>
+    <minCost>5</minCost>
+    <maxCost>15</maxCost>
+    <youngStage>Pebble</youngStage>
+    <youngStageAge>2</youngStageAge>
+    <maleName>Rock</maleName>
+    <femaleName>Rock</femaleName>
+    <deathWord>eroded</deathWord>
+    <availableFrom>1975</availableFrom>
+    <walkable>False</walkable>
+    <displayVariationOnly>False</displayVariationOnly>
+    <variations>
+      <variation>Granite</variation>
+      <variation>Basalt</variation>
+      <variation>Obsidian</variation>
+      <variation>Marble</variation>
+      <variation>Slate</variation>
+      <variation>Chalk</variation>
+      <variation>Coal</variation>
+      <variation>Flint</variation>
+      <variation>Limestone</variation>
+      <variation>Sandstone</variation>
+      <variation>Iron Ore</variation>
+    </variations>
+  </pet>
+  
+  <pet>
+    <petName>Chicken</petName>
+    <minLifespan>8</minLifespan>
+    <maxLifespan>10</maxLifespan>
+    <minCost>50</minCost>
+    <maxCost>250</maxCost>
+    <youngStage>Chick</youngStage>
+    <youngStageAge>1</youngStageAge>
+    <maleName>Rooster</maleName>
+    <femaleName>Hen</femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>True</walkable>
+    <displayVariationOnly>False</displayVariationOnly>
+    <variations>
+      <variation>Silkies</variation>
+      <variation>Polish</variation>
+      <variation>Cochin</variation>
+      <variation>Brahma</variation>
+      <variation>Barred Plymouth Rock</variation>
+      <variation>Buff Oprington</variation>
+      <variation>Easter Egger</variation>
+    </variations>
+  </pet>
+  
+  <pet>
+    <petName>Ferret</petName>
+    <minLifespan>7</minLifespan>
+    <maxLifespan>10</maxLifespan>
+    <minCost>65</minCost>
+    <maxCost>250</maxCost>
+    <youngStage>Kit</youngStage>
+    <youngStageAge>1</youngStageAge>
+    <maleName>Hob</maleName>
+    <femaleName>Jill</femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>True</walkable>
+    <displayVariationOnly>False</displayVariationOnly>
+    <variations>
+      <variation></variation>
+      <variation>Albino</variation>
+      <variation>Black-Footed</variation>
+      <variation>Black Sable</variation>
+      <variation>Blaze</variation>
+      <variation>Champagne</variation>
+      <variation>Chocolate</variation>
+      <variation>Cinnamon</variation>
+      <variation>Dalmatian</variation>
+      <variation>Heavy Silver</variation>
+      <variation>Pewter</variation>
+      <variation>Panda</variation>
+      <variation>Light-Patterned</variation>
+      <variation>Medium-Patterned</variation>
+      <variation>Sable</variation>
+      <variation>Siamese</variation>
+      <variation>Striped White</variation>
+      <variation>Dark-Eyed</variation>
+      <variation>Black-Eyed</variation>
+    </variations>
+  </pet>
+  
+  <pet>
+    <petName>Android</petName>
+    <minLifespan>5</minLifespan>
+    <maxLifespan>20</maxLifespan>
+    <minCost>10000</minCost>
+    <maxCost>15000</maxCost>
+    <youngStage>Babybot</youngStage>
+    <youngStageAge>3</youngStageAge>
+    <maleName>Android</maleName>
+    <femaleName>Gynoid</femaleName>
+    <deathWord>shutdown</deathWord>
+    <availableFrom>2077</availableFrom>
+    <walkable>True</walkable>
+    <displayVariationOnly>False</displayVariationOnly>
+    <variations>
+      <variation>Ex-Military</variation>
+      <variation>Servant</variation>
+      <variation>Educational</variation>
+      <variation>Enslaved</variation>
+      <variation>Sex</variation>
+      <variation>Caretaker</variation>
+      <variation>Personal Assistant</variation>
+    </variations>
+  </pet>
+  
+  <pet>
+    <petName>Lizard</petName>
+    <minLifespan>8</minLifespan>
+    <maxLifespan>35</maxLifespan>
+    <minCost>250</minCost>
+    <maxCost>640</maxCost>
+    <youngStage>Lizard</youngStage>
+    <youngStageAge>1</youngStageAge>
+    <maleName></maleName>
+    <femaleName></femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>False</walkable>
+    <displayVariationOnly>True</displayVariationOnly>
+    <variations>
+      <variation>Iguana</variation>
+      <variation>Gecko</variation>
+      <variation>Anole Lizard</variation>
+      <variation>Agama Lizard</variation>
+      <variation>Komodo Dragon</variation>
+      <variation>Horned Lizard</variation>
+      <variation>Chameleon</variation>
+    </variations>
+  </pet>
+
+  <pet>
+    <petName>Rodent</petName>
+    <minLifespan>5</minLifespan>
+    <maxLifespan>10</maxLifespan>
+    <minCost>150</minCost>
+    <maxCost>850</maxCost>
+    <youngStage>Rodent</youngStage>
+    <youngStageAge>1</youngStageAge>
+    <maleName></maleName>
+    <femaleName></femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>True</walkable>
+    <displayVariationOnly>True</displayVariationOnly>
+    <variations>
+      <variation>Rat</variation>
+      <variation>Squirrel</variation>
+      <variation>Chipmunk</variation>
+      <variation>Shrew</variation>
+      <variation>Chinchilla</variation>
+      <variation>Hedgehog</variation>
+    </variations>
+  </pet>
+
+  <pet>
+    <petName>Snake</petName>
+    <minLifespan>10</minLifespan>
+    <maxLifespan>25</maxLifespan>
+    <minCost>50</minCost>
+    <maxCost>250</maxCost>
+    <youngStage>Snakelet</youngStage>
+    <youngStageAge>1</youngStageAge>
+    <maleName></maleName>
+    <femaleName></femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>False</walkable>
+    <displayVariationOnly>True</displayVariationOnly>
+    <variations>
+      <variation>King Cobra</variation>
+      <variation>American Copperhead</variation>
+      <variation>Black Mamba</variation>
+      <variation>Corn Snake</variation>
+      <variation>Rattlesnake</variation>
+      <variation>Boa Constrictor</variation>
+      <variation>Eastern Coral Snake</variation>
+      <variation>Black Rat Snake</variation>
+      <variation>Burmese Python</variation>
+      <variation>Ball Python</variation>
+      <variation>Reticulated Python</variation>
+      <variation>Garter Snake</variation>
+      <variation>Green Anaconda</variation>
+      <variation>Water Moccasin Snake</variation>
+      <variation>Green Tree Python</variation>
+      <variation>Royal Python</variation>
+    </variations>
+  </pet>
+
+  <pet>
+    <petName>Turtle</petName>
+    <minLifespan>10</minLifespan>
+    <maxLifespan>80</maxLifespan>
+    <minCost>50</minCost>
+    <maxCost>500</maxCost>
+    <youngStage>Hatchling</youngStage>
+    <youngStageAge>1</youngStageAge>
+    <maleName></maleName>
+    <femaleName></femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>False</walkable>
+    <displayVariationOnly>True</displayVariationOnly>
+    <variations>
+      <variation>African Aquatic Sideneck Turtle</variation>
+      <variation>Central American Wood Turtle</variation>
+      <variation>Painted Turtle</variation>
+      <variation>Caspian Pond Turtle</variation>
+      <variation>Red Ear Slider Turtle</variation>
+      <variation>Reeve's Turtle</variation>
+      <variation>Eastern Box Turtle</variation>
+      <variation>Mississippi Map Turtle</variation>
+      <variation>Russian Tortoise</variation>
+      <variation>Greek Tortoise</variation>
+    </variations>
+  </pet>
+  
+  <pet>
+    <petName>Bird</petName>
+    <minLifespan>10</minLifespan>
+    <maxLifespan>15</maxLifespan>
+    <minCost>50</minCost>
+    <maxCost>800</maxCost>
+    <youngStage>Chick</youngStage>
+    <youngStageAge>1</youngStageAge>
+    <maleName></maleName>
+    <femaleName></femaleName>
+    <deathWord>died</deathWord>
+    <availableFrom>0</availableFrom>
+    <walkable>False</walkable>
+    <displayVariationOnly>True</displayVariationOnly>
+    <variations>
+      <variation>Parakeet</variation>
+      <variation>Goldfinch</variation>
+      <variation>Pidgeon</variation>
+      <variation>Cardinal</variation>
+      <variation>Nuthatch</variation>
+      <variation>Bluebird</variation>
+      <variation>African Grey Parrot</variation>
+      <variation>Hyacinth Macaw</variation>
+      <variation>Catalina Macaw</variation>
+      <variation>Crow</variation>
+      <variation>Yellow-Naped Amazon</variation>
+      <variation>Falcon</variation>
+      <variation>Cockatiel</variation>
+      <variation>Cockatoo</variation>
+      <variation>Parrotlet</variation>
+    </variations>
+  </pet></pets>

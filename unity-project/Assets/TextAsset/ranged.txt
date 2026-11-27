@@ -1,0 +1,5 @@
+handgun
+shotgun
+sub-machine gun
+assault rifle
+rifle

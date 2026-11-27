@@ -1,0 +1,156 @@
+<businesses>
+  <business>
+    <industry>Crafting</industry>
+    
+    <subindustries>
+      <subindustry>Artisanal Foods</subindustry>
+      <subindustry>Baked Goods</subindustry>
+      <subindustry>Craft Beer</subindustry>
+      <subindustry>Decorative Arts</subindustry>
+      <subindustry>Fashion</subindustry>
+      <subindustry>Jewelry</subindustry>
+      <subindustry>Models and Prototypes</subindustry>
+      <subindustry>Papercraft</subindustry>
+      <subindustry>Printmaking</subindustry>
+      <subindustry>Textiles</subindustry>
+      <subindustry>Toys</subindustry>
+      <subindustry>Traditional Clothing</subindustry>
+      <subindustry>Traditional Crafts</subindustry>
+      <subindustry>Woodcraft</subindustry>
+    </subindustries>
+  </business>
+
+  <business>
+    <industry>Industry</industry>
+    
+    <subindustries>
+      <subindustry>Mining</subindustry>
+      <subindustry>Forestry</subindustry>
+      <subindustry>Farming</subindustry>
+      <subindustry>Fishing</subindustry>
+    </subindustries>
+  </business>
+
+  <business>
+    <industry>Space</industry>
+
+    <subindustries>
+      <subindustry>Deep Space</subindustry>
+      <subindustry>Deep Space Network</subindustry>
+      <subindustry>Interplanetary Contamination</subindustry>
+      <subindustry>Interstellar Radio Messages</subindustry>
+      <subindustry>Orbit</subindustry>
+      <subindustry>Self Replicating Probe</subindustry>
+      <subindustry>Space Environment</subindustry>
+      <subindustry>Space Junk</subindustry>
+      <subindustry>Spacecraft</subindustry>
+    </subindustries>
+  </business>
+
+  <business>
+    <industry>Telecoms</industry>
+
+    <subindustries>
+      <subindustry>Dedicated Lines</subindustry>
+      <subindustry>Internet Backbone</subindustry>
+      <subindustry>Internet Exchange Points</subindustry>
+      <subindustry>Managed Services</subindustry>
+      <subindustry>Microtrenching</subindustry>
+      <subindustry>Net Neutrality</subindustry>
+      <subindustry>Optical Fiber</subindustry>
+      <subindustry>Point Of Presence</subindustry>
+      <subindustry>Wide Area Networks</subindustry>
+    </subindustries>
+  </business>
+
+  <business>
+    <industry>Restaurant</industry>
+
+    <subindustries>
+      <subindustry>American Foods</subindustry>
+      <subindustry>Breakfasts</subindustry>
+      <subindustry>Burgers</subindustry>
+      <subindustry>Burritos</subindustry>
+      <subindustry>Chicken</subindustry>
+      <subindustry>Chinese</subindustry>
+      <subindustry>Curries</subindustry>
+      <subindustry>Desserts</subindustry>
+      <subindustry>English</subindustry>
+      <subindustry>Fast Food</subindustry>
+      <subindustry>Fish and Chips</subindustry>
+      <subindustry>Indian</subindustry>
+      <subindustry>Italian</subindustry>
+      <subindustry>Jamaican</subindustry>
+      <subindustry>Japanese</subindustry>
+      <subindustry>Kebabs</subindustry>
+      <subindustry>Mediterranean</subindustry>
+      <subindustry>Mexican</subindustry>
+      <subindustry>Milkshakes</subindustry>
+      <subindustry>Oriental</subindustry>
+      <subindustry>Peri Peri</subindustry>
+      <subindustry>Pizzas</subindustry>
+      <subindustry>Sandwiches</subindustry>
+      <subindustry>Seafood</subindustry>
+      <subindustry>Steaks</subindustry>
+      <subindustry>Street Food</subindustry>
+      <subindustry>Tex Mex</subindustry>
+      <subindustry>Thai</subindustry>
+      <subindustry>Turkish</subindustry>
+      <subindustry>Vegan</subindustry>
+      <subindustry>Vegetarian</subindustry>
+    </subindustries>
+  </business>
+  
+  <business>
+    <industry>Retail</industry>
+
+    <subindustries>
+      <subindustry>Baked Goods</subindustry>
+      <subindustry>Beauty</subindustry>
+      <subindustry>Books</subindustry>
+      <subindustry>Clothes</subindustry>
+      <subindustry>Comic Books</subindustry>
+      <subindustry>Games</subindustry>
+      <subindustry>Groceries</subindustry>
+      <subindustry>Hairdressing</subindustry>
+      <subindustry>Music</subindustry>
+      <subindustry>Records</subindustry>
+      <subindustry>Stationary</subindustry>
+      <subindustry>Sweets</subindustry>
+      <subindustry>Tabletop Games</subindustry>     
+      <subindustry>Thrift</subindustry>
+      <subindustry>Toys</subindustry>
+      <subindustry>Trading Cards</subindustry>
+      <subindustry>Video Games</subindustry>
+    </subindustries>
+  </business>
+  
+  <business>
+    <industry>Robotics</industry>
+
+    <subindustries>
+      <subindustry>Artificial Intelligence</subindustry>
+      <subindustry>Autonomous Robots</subindustry>
+      <subindustry>Autonomous Technology</subindustry>
+      <subindustry>Cloud Robotics</subindustry>
+      <subindustry>Context Awareness</subindustry>
+      <subindustry>Controlled Robots</subindustry>
+      <subindustry>Cyborgs</subindustry>
+      <subindustry>Deep Learning</subindustry>
+      <subindustry>Degrees Of Freedom</subindustry>
+      <subindustry>Farm Robots</subindustry>
+      <subindustry>Intelligent Things</subindustry>
+      <subindustry>Machine Learning</subindustry>
+      <subindustry>Modular Robotics</subindustry>
+      <subindustry>Neural Network</subindustry>
+      <subindustry>Recursive Self-Improvement</subindustry>
+      <subindustry>Robot Culture</subindustry>
+      <subindustry>Robot Highways</subindustry>
+      <subindustry>Robot Tax</subindustry>
+      <subindustry>Self Replicating Machine</subindustry>
+      <subindustry>Self-Replicating Spacecraft</subindustry>
+      <subindustry>Semi-Autonomous</subindustry>
+      <subindustry>Sensors</subindustry>
+    </subindustries>
+  </business>
+</businesses>

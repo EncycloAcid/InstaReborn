@@ -1,0 +1,268 @@
+<throwableItems>
+  <throwableItem>
+    <name>orange</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>    
+  </throwableItem>
+   
+  <throwableItem>
+    <name>snowball</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>bag of vomit</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>2</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>frozen orange</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>2</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>pretzel</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>2</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>rock</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>3</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>bowling ball</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>3</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>brick</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>2</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>stone</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>egg</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>apple</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>balloon</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>bird feather</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>0</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>metal bin lid</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>3</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>microwave</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>3</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>soda can</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>empty soda can</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>log</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>3</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>frog</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>berry</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>used condom</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>chunk of concrete</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>3</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>banana</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>carton of milk</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>vape juice</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>pumpkin</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>2</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>hedgehog</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>feather</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>smartphone</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>2</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>frisbee</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>laptop</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+  
+  <throwableItem>
+    <name>paper aeroplane</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+  
+  <throwableItem>
+    <name>used tampon</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+  
+  <throwableItem>
+    <name>InstCoffee sticker</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+  
+  <throwableItem>
+    <name>used teabag</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+  
+  <throwableItem>
+    <name>stress ball</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+ 
+  <throwableItem>
+    <name>toilet paper</name>
+    <heavy>False</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+
+  <throwableItem>
+    <name>penny</name>
+    <heavy>True</heavy>
+    <minInjuries>0</minInjuries>
+    <maxInjuries>1</maxInjuries>
+  </throwableItem>
+  
+</throwableItems>

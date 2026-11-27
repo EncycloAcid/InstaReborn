@@ -1,0 +1,25 @@
+<storeTypes>
+  <storeType>
+    <name>Department Store</name>
+    <securityLevel>3</securityLevel>
+    <holdableCash>3000</holdableCash>
+  </storeType>
+
+  <storeType>
+    <name>Liquor Store</name>
+    <securityLevel>2</securityLevel>
+    <holdableCash>1500</holdableCash>
+  </storeType>
+
+  <storeType>
+    <name>Petrol Station</name>
+    <securityLevel>1</securityLevel>
+    <holdableCash>500</holdableCash>
+  </storeType>
+  
+  <storeType>
+    <name>Supermarket</name>
+    <securityLevel>2</securityLevel>
+    <holdableCash>2500</holdableCash>
+  </storeType>
+</storeTypes>

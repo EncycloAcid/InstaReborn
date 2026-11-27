@@ -1,0 +1,65 @@
+Almond
+Amaretto
+Apple
+Banana
+Belgian Waffle
+Blueberry
+Brandy
+Bubble Gum
+Butterscotch
+Cappuccino
+Caramel
+Caramel Latte
+Champagne
+Cheesecake
+Cinnamon
+Coconut
+Coffee
+Cola
+Cotton Candy
+Cranberry
+Dank Juce
+Daquiri
+Dark Chocolate
+Egg
+Espresso
+Gingerbread
+Green Tea
+Gummy Candy
+Hazelnut
+Hot Chocolate
+Kiwi
+Lemon
+Mango
+Margarita
+Marshmallow
+Melon
+Menthol
+Milk Chocolate
+Mocha
+Mojito
+Orange
+Passion Fruit
+Peanut Butter
+Pear
+Peppermint
+Pie
+Pineapple
+Pistachio
+Pina Colada
+Plum
+Pomegranate
+Popcorn
+Raisin
+Raspberry
+Red Velvet Cake
+Root Beer
+Rum
+Spearmint
+Strawberry
+Toffee
+Tropical
+Tutti Frutti
+Vanilla
+Watermelon
+White Chocolate
