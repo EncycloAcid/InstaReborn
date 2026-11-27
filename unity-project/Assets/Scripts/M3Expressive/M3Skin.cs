@@ -20,7 +20,7 @@ public static class M3Skin
 	public static void OnSchemeApplied(ColourSchemeManager mgr, ColourSchemeManager.ColourScheme cs)
 	{
 		StripAdLabels();
-		ApplyUiScale(FindCanvas(mgr));
+		M3ScreenFit.Install(FindCanvas(mgr));
 		Active = cs != null && M3Palette.IsM3(cs.schemeName);
 		if (!Active || mgr == null)
 		{
@@ -313,22 +313,6 @@ public static class M3Skin
 			}
 			M3Icon.Apply(img, color);
 		}
-	}
-
-	// Modern phones are ~20:9; the original scaled to a 1920px-tall reference, which blew the UI up
-	// relative to the screen width. Scale to width instead, slightly smaller than the 1080px design.
-	private const float UiScaleReference = 1.05f;
-
-	private static void ApplyUiScale(Transform canvas)
-	{
-		CanvasScaler scaler = canvas != null ? canvas.GetComponent<CanvasScaler>() : null;
-		if (scaler == null || scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize)
-		{
-			return;
-		}
-		float k = UiScaleReference * PlayerPrefs.GetFloat("M3UiScale", 1f);
-		scaler.referenceResolution = new Vector2(1080f * k, 1920f * k);
-		scaler.matchWidthOrHeight = 0f;
 	}
 
 	// Tabs (UIWidgets): unselected tabs are text-only, the selected tab is a filled tonal pill.

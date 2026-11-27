@@ -57,7 +57,11 @@ A visual-only Material 3 Expressive skin in `Assets/Scripts/M3Expressive/`; game
   animated nav-bar pill indicator (`M3Motion`, `M3NavIndicator`).
 - **Icons:** the blurry 16px Fugue sprites are replaced by Material Icons Round glyphs
   (`M3IconMap`, font in `Assets/Resources/M3`, Apache-2.0 licence in `Assets/ThirdParty/MaterialIcons`).
-- **Scale:** UI scales to screen width (~24% smaller on 20:9 phones than the original height-based scaling).
+- **Screen fit:** the scene's canvas is World Space at a fixed 1080x1920, so on phones taller than 16:9 the
+  camera cropped the sides (oversized UI, cards and the Age! button cut off). `M3ScreenFit` resizes the canvas
+  to the screen's aspect at the 1080px design width, refits the camera, re-anchors full-height pages so extra
+  height goes to content, spreads the nav bar evenly, pads the events log, and renders text at screen density.
+  PlayerPrefs `M3UiScale` (>1 = smaller UI) tunes the size.
 - **Dev tool:** `Assets/Scripts/DevTools/UITour.cs` (Windows builds only): `InstLife.exe -uitour <dir>
   [-scheme "M3 Expressive Light"]` screenshots every tab.
 
