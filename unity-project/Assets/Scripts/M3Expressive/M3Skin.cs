@@ -131,10 +131,8 @@ public static class M3Skin
 		}
 		foreach (Progressbar bar in All<Progressbar>())
 		{
-			foreach (Mask m in bar.GetComponentsInChildren<Mask>(true))
-			{
-				ShapeOne(m.GetComponent<Image>(), M3Shape.ShapeMode.Pill, 0f);
-			}
+			// M3 Expressive wavy progress indicator over the original bar.
+			M3WavyProgress.Install(bar, p.SecondaryContainer, p.OnSurfaceVariant);
 		}
 
 		// List rows become rounded tiles; the list's own highlight/selection colours carry over.
@@ -157,9 +155,13 @@ public static class M3Skin
 		StyleIcons(canvas, p);
 		foreach (Button b in listButtons)
 		{
-			ListRow(b);
+			ListRow(b, p);
 			ApplyRole(b, p);
 		}
+		GroupLists(listButtons);
+		StyleSwitches(p);
+		StyleSliders(p);
+		EmphasizeHeadings(FindFont("Bold"));
 		StyleScrollbars(p);
 		StyleLists(p);
 		StyleEventsLog();
@@ -293,7 +295,8 @@ public static class M3Skin
 			Image img = b.targetGraphic as Image ?? b.GetComponent<Image>();
 			if (IsRect(img))
 			{
-				M3Shape.Apply(img, M3Shape.ShapeMode.Pill);
+				// M3 Expressive large extended FAB: a rounded square shape, not a pill.
+				M3Shape.Apply(img, M3Shape.ShapeMode.Radius, 52f);
 				img.color = Color.white;
 			}
 			Color primary = p.Primary;
@@ -342,7 +345,7 @@ public static class M3Skin
 
 	// M3 list row: wide buttons with a leading icon get a left-aligned label right after the icon
 	// (the original centred the label while the icon sat at the far left, which looked unbalanced).
-	private static void ListRow(Button b)
+	private static void ListRow(Button b, M3Palette p)
 	{
 		RectTransform br = (RectTransform)b.transform;
 		float w = br.rect.width;
@@ -363,8 +366,34 @@ public static class M3Skin
 		{
 			return;
 		}
-		float iconRight = icon.anchoredPosition.x + icon.rect.width * (1f - icon.pivot.x) * icon.localScale.x;
-		float left = w * 0.5f + iconRight + 30f;
+		// Expressive icon badge: the icon sits on a tinted "cookie" shape from the M3 shape library.
+		float badge = Mathf.Min(icon.rect.height * icon.localScale.y * 1.5f, br.rect.height - 14f);
+		Transform existing = b.transform.Find("M3IconBadge");
+		RectTransform br2 = existing != null ? (RectTransform)existing : null;
+		if (br2 == null)
+		{
+			GameObject bg = new GameObject("M3IconBadge", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+			bg.layer = b.gameObject.layer;
+			bg.GetComponent<LayoutElement>().ignoreLayout = true;
+			br2 = (RectTransform)bg.transform;
+			br2.SetParent(b.transform, false);
+			br2.SetSiblingIndex(icon.GetSiblingIndex());
+		}
+		br2.anchorMin = br2.anchorMax = new Vector2(0.5f, 0.5f);
+		br2.sizeDelta = new Vector2(badge, badge);
+		br2.anchoredPosition = icon.anchoredPosition;
+		Image badgeImg = br2.GetComponent<Image>();
+		badgeImg.sprite = M3Shape.Cookie;
+		badgeImg.type = Image.Type.Simple;
+		badgeImg.preserveAspect = true;
+		badgeImg.raycastTarget = false;
+		badgeImg.color = p.SecondaryContainer;
+		M3Icon iconComp = icon.GetComponent<M3Icon>();
+		if (iconComp != null)
+		{
+			iconComp.SetColor(p.OnSecondaryContainer);
+		}
+		float left = w * 0.5f + icon.anchoredPosition.x + badge * 0.5f + 26f;
 		foreach (Transform c in b.transform)
 		{
 			Text t = c.GetComponent<Text>();
@@ -380,6 +409,183 @@ public static class M3Skin
 			tr.offsetMin = new Vector2(left, tr.offsetMin.y);
 			tr.offsetMax = new Vector2(-36f, tr.offsetMax.y);
 			t.alignment = TextAnchor.MiddleLeft;
+		}
+	}
+
+	// Settings toggles become M3 switches.
+	private static void StyleSwitches(M3Palette p)
+	{
+		foreach (Toggle t in All<Toggle>())
+		{
+			if (t.GetComponentInParent<Dialog>(true) == null)
+			{
+				M3Switch.Install(t, p);
+			}
+		}
+	}
+
+	// M3 Expressive sliders: thick rounded track (secondary container), primary active part and a
+	// slim upright handle that stands proud of the track.
+	private static void StyleSliders(M3Palette p)
+	{
+		foreach (Slider s in All<Slider>())
+		{
+			Transform bg = s.transform.Find("Background");
+			if (bg != null && bg.GetComponent<Image>() != null)
+			{
+				RectTransform r = (RectTransform)bg;
+				r.anchorMin = new Vector2(r.anchorMin.x, 0.12f);
+				r.anchorMax = new Vector2(r.anchorMax.x, 0.88f);
+				Image i = bg.GetComponent<Image>();
+				M3Shape.Apply(i, M3Shape.ShapeMode.Pill);
+				i.color = p.SecondaryContainer;
+			}
+			if (s.fillRect != null)
+			{
+				RectTransform area = s.fillRect.parent as RectTransform;
+				if (area != null && area != (RectTransform)s.transform)
+				{
+					area.anchorMin = new Vector2(area.anchorMin.x, 0.12f);
+					area.anchorMax = new Vector2(area.anchorMax.x, 0.88f);
+				}
+				Image f = s.fillRect.GetComponent<Image>();
+				if (f != null)
+				{
+					M3Shape.Apply(f, M3Shape.ShapeMode.Pill);
+					f.color = p.Primary;
+				}
+			}
+			if (s.handleRect != null)
+			{
+				s.handleRect.anchorMin = new Vector2(s.handleRect.anchorMin.x, -0.35f);
+				s.handleRect.anchorMax = new Vector2(s.handleRect.anchorMax.x, 1.35f);
+				s.handleRect.sizeDelta = new Vector2(6f, 0f);
+				Image h = s.handleRect.GetComponent<Image>();
+				if (h != null)
+				{
+					M3Shape.Apply(h, M3Shape.ShapeMode.Pill);
+					h.color = p.Primary;
+				}
+			}
+			ColorBlock cb = s.colors;
+			cb.normalColor = Color.white;
+			cb.highlightedColor = Color.white;
+			cb.selectedColor = Color.white;
+			cb.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+			cb.colorMultiplier = 1f;
+			s.colors = cb;
+		}
+	}
+
+	// M3 Expressive emphasized type: large standalone headings ("You have no job!", "Your Finance",
+	// page titles) use the heavier weight. Body text, buttons, lists and dialogs are left alone.
+	private static void EmphasizeHeadings(Font bold)
+	{
+		if (bold == null)
+		{
+			return;
+		}
+		foreach (Text t in All<Text>())
+		{
+			if (t.font == M3Icon.IconFont || t.font == bold)
+			{
+				continue;
+			}
+			if (t.GetComponentInParent<Selectable>(true) != null || t.GetComponentInParent<Dialog>(true) != null
+				|| t.GetComponentInParent<Progressbar>(true) != null || t.GetComponentInParent<ScrollRect>(true) != null)
+			{
+				continue;
+			}
+			float visual = t.fontSize / Mathf.Max(0.0001f, M3Shape.RefToLocal(t));
+			if (visual >= 50f)
+			{
+				t.font = bold;
+			}
+		}
+	}
+
+	// M3 Expressive connected lists: buttons stacked directly on top of each other (same parent,
+	// same column, small gaps) become one group - large outer corners, small corners between items.
+	private const float GroupRadius = 44f;
+
+	private static void GroupLists(List<Button> buttons)
+	{
+		Dictionary<Transform, List<RectTransform>> byParent = new Dictionary<Transform, List<RectTransform>>();
+		foreach (Button b in buttons)
+		{
+			if (b == null || !b.gameObject.activeSelf || b.transform.parent == null)
+			{
+				continue;
+			}
+			M3Role role = b.GetComponent<M3Role>();
+			if (role != null && role.Quiet)
+			{
+				continue; // text buttons sit outside groups
+			}
+			List<RectTransform> list;
+			if (!byParent.TryGetValue(b.transform.parent, out list))
+			{
+				byParent[b.transform.parent] = list = new List<RectTransform>();
+			}
+			list.Add((RectTransform)b.transform);
+		}
+		foreach (List<RectTransform> siblings in byParent.Values)
+		{
+			// Columns (x position), then top to bottom.
+			siblings.Sort((a, c) =>
+			{
+				float dx = a.localPosition.x - c.localPosition.x;
+				if (Mathf.Abs(dx) > 20f) return dx < 0f ? -1 : 1;
+				return c.localPosition.y.CompareTo(a.localPosition.y);
+			});
+			List<RectTransform> run = new List<RectTransform>();
+			for (int i = 0; i <= siblings.Count; i++)
+			{
+				RectTransform cur = i < siblings.Count ? siblings[i] : null;
+				if (cur != null && run.Count > 0 && Joins(run[run.Count - 1], cur))
+				{
+					run.Add(cur);
+					continue;
+				}
+				ShapeGroup(run);
+				run.Clear();
+				if (cur != null)
+				{
+					run.Add(cur);
+				}
+			}
+		}
+	}
+
+	private static bool Joins(RectTransform above, RectTransform below)
+	{
+		Vector3 sa = above.localScale;
+		Vector3 sb = below.localScale;
+		float ha = above.rect.height * sa.y;
+		float hb = below.rect.height * sb.y;
+		if (Mathf.Abs(above.localPosition.x - below.localPosition.x) > 20f || Mathf.Abs(above.rect.width * sa.x - below.rect.width * sb.x) > 30f)
+		{
+			return false;
+		}
+		float gap = (above.localPosition.y - ha * above.pivot.y) - (below.localPosition.y + hb * (1f - below.pivot.y));
+		return gap > -5f && gap < Mathf.Min(ha, hb) * 0.45f;
+	}
+
+	private static void ShapeGroup(List<RectTransform> run)
+	{
+		if (run.Count < 2)
+		{
+			return;
+		}
+		for (int i = 0; i < run.Count; i++)
+		{
+			M3Shape shape = M3Surface.ShapeOf(run[i].gameObject);
+			if (shape == null)
+			{
+				continue;
+			}
+			M3Shape.ShapeMode mode = i == 0 ? M3Shape.ShapeMode.GroupTop : i == run.Count - 1 ? M3Shape.ShapeMode.GroupBottom : M3Shape.ShapeMode.GroupMiddle;
+			shape.SetMode(mode, GroupRadius);
 		}
 	}
 
@@ -420,6 +626,11 @@ public static class M3Skin
 		role.Fill = fill;
 		role.Ink = ink;
 		role.Quiet = quiet;
+		Transform badgeT = b.transform.Find("M3IconBadge");
+		if (badgeT != null && quiet)
+		{
+			badgeT.gameObject.SetActive(false); // text buttons stay flat
+		}
 		role.Apply();
 	}
 
@@ -748,7 +959,7 @@ public static class M3Skin
 		{
 			return false;
 		}
-		return img.sprite == null || RectSprites.Contains(img.sprite.name) || img.sprite == M3Shape.Circle;
+		return img.sprite == null || RectSprites.Contains(img.sprite.name) || M3Shape.IsShapeSprite(img.sprite);
 	}
 
 	private static void AddAll<T>(HashSet<T> set, T[] items) where T : Object
