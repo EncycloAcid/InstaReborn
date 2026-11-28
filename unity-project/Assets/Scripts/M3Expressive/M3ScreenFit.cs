@@ -272,7 +272,7 @@ public class M3ScreenFit : MonoBehaviour
 				Image img = layer.GetComponent<Image>();
 				img.raycastTarget = false;
 				img.color = new Color(0f, 0f, 0f, 0.075f - 0.015f * k);
-				M3Shape.Apply(img, M3Shape.ShapeMode.Radius, 68f + grow);
+				M3Shape.Apply(img, M3Shape.ShapeMode.Pill); // matches the pill-shaped bar
 			}
 		}
 		navShadow.anchorMin = navBar.anchorMin;
@@ -487,7 +487,7 @@ public class M3ScreenFit : MonoBehaviour
 				continue;
 			}
 			// Floating bar: keep the outer labels clear of its rounded ends.
-			float pad = NavAtBottom ? 0.022f : 0f;
+			float pad = NavAtBottom ? 0.035f : 0f; // pill ends are rounder than the old corners
 			float x = pad + (1f - 2f * pad) * (i + 0.5f) / n;
 			b.anchorMin = new Vector2(x, b.anchorMin.y);
 			b.anchorMax = new Vector2(x, b.anchorMax.y);

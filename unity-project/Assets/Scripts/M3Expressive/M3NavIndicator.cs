@@ -16,11 +16,16 @@ public class M3NavIndicator : MonoBehaviour
 		{ "Settings Button", "Settings Page", "Settings" },
 	};
 
-	// Extra nav-bar height for the M3 labels under the icons (canvas units, ~21dp).
-	public const float LabelSpace = 56f;
-	private const float IconLift = 18f;     // icon + pill move up to make room
-	private const float LabelY = -58f;      // label centre, relative to the bar's centre
+	// Extra nav-bar height for the M3 labels under the icons (canvas units). The floating bar is
+	// 150 + 40 = 190 units (~72dp): a 32dp-tall indicator pill, a 4dp gap and a 12sp label, centred
+	// with equal space above and below.
+	public const float LabelSpace = 40f;
+	private const float IconLift = 22f;     // icon + pill centre, above the bar's centre
+	private const float LabelY = -47f;      // label centre, relative to the bar's centre
 	private const int LabelSize = 30;       // ~12sp, M3 "label medium"
+	private const float IconLocal = 21f;    // icon box in the 3x-scaled button: 63 units = 24dp
+	private const float PillW = 132f;       // active indicator, canvas units (button is 120 x 90)
+	private const float PillH = 80f;
 
 	private Text[] labels;
 	private Color32 labelActive;
@@ -68,9 +73,13 @@ public class M3NavIndicator : MonoBehaviour
 			RectTransform rt = (RectTransform)pill.transform;
 			rt.SetParent(button, false);
 			rt.SetAsFirstSibling();
-			rt.anchorMin = new Vector2(0.04f, 0.08f);
-			rt.anchorMax = new Vector2(0.96f, 0.92f);
-			rt.offsetMin = rt.offsetMax = Vector2.zero;
+			// Centred pill of PillW x PillH canvas units; the button is scaled 3x, so size it locally.
+			RectTransform br = (RectTransform)button;
+			float bs = Mathf.Abs(br.localScale.x) > 1e-4f ? br.localScale.x : 1f;
+			rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+			rt.pivot = new Vector2(0.5f, 0.5f);
+			rt.anchoredPosition = Vector2.zero;
+			rt.sizeDelta = new Vector2(PillW / bs, PillH / bs);
 			Image img = pill.GetComponent<Image>();
 			img.raycastTarget = false;
 			M3Shape.Apply(img, M3Shape.ShapeMode.Pill);
@@ -80,6 +89,7 @@ public class M3NavIndicator : MonoBehaviour
 			string glyph;
 			if (iconT != null && M3IconMap.ByNavButton.TryGetValue(NavToPage[i, 0], out glyph))
 			{
+				((RectTransform)iconT).sizeDelta = new Vector2(IconLocal, IconLocal); // 24dp icon
 				icons[i] = M3Icon.Apply(iconT.GetComponent<Image>(), iconIdle, glyph);
 			}
 			labels[i] = Label(button as RectTransform, NavToPage[i, 2], font);

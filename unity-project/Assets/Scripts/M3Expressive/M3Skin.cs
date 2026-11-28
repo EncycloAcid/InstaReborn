@@ -688,8 +688,14 @@ public static class M3Skin
 		{
 			return;
 		}
-		M3Shape.Apply(bar, M3Shape.ShapeMode.Radius, 68f);
+		M3Shape.Apply(bar, M3Shape.ShapeMode.Pill); // floating toolbar: fully rounded ends
 		bar.color = p.SurfaceContainerHigh;
+		// The old top bar's notch strip would show as a band inside the floating pill.
+		Transform notch = bar.transform.Find("NotchBufferGFX");
+		if (notch != null)
+		{
+			notch.gameObject.SetActive(false);
+		}
 	}
 
 	// Called by ApplyTheme.Start (which runs when a page first opens, after this skin).
