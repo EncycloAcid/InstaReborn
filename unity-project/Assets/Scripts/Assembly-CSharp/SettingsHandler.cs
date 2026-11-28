@@ -47,6 +47,11 @@ public class SettingsHandler : MonoBehaviour
 	private void Start()
 	{
 		IPhoneXNotchCheck();
+		// Offline build: the notch/status bar is now handled automatically (M3ScreenFit safe area),
+		// so the old manual buffer is switched off and its toggle hidden.
+		notchBufferGFX.SetActive(false);
+		notchBufferToggle.gameObject.SetActive(false);
+		OfflineSettings.Apply(this);
 	}
 
 	public void ChangeSpeedInHeader()

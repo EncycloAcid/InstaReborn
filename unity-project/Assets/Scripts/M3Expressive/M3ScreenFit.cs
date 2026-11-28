@@ -37,6 +37,15 @@ public class M3ScreenFit : MonoBehaviour
 	private float uiScale = 1f;
 	private int lastW;
 	private int lastH;
+	private Rect lastSafe;
+	private RectTransform navBar;
+	private float navBaseY;
+	private Image navImage;
+	private Image statusFill;
+
+	// Notch / status bar (top) and gesture bar (bottom) in canvas units, from Screen.safeArea.
+	public static float TopInset { get; private set; }
+	public static float BottomInset { get; private set; }
 
 	public static void Install(Transform canvas)
 	{
@@ -83,10 +92,20 @@ public class M3ScreenFit : MonoBehaviour
 		Canvas canvas = GetComponent<Canvas>();
 		cam = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
 		canvasScale = rt.localScale.y;
+		navBar = transform.Find("NavBar") as RectTransform;
+		if (navBar != null)
+		{
+			navBaseY = navBar.anchoredPosition.y;
+			navImage = navBar.GetComponent<Image>();
+		}
 	}
 
 	private void LateUpdate()
 	{
+		if (statusFill != null && navImage != null)
+		{
+			statusFill.color = navImage.color; // follows the nav bar's scheme colour
+		}
 		// Rotation, split screen and foldables change the screen size at runtime.
 		Fit(false);
 	}
@@ -95,12 +114,14 @@ public class M3ScreenFit : MonoBehaviour
 	{
 		int w = Screen.width;
 		int h = Screen.height;
-		if (rt == null || w <= 0 || h <= 0 || (!force && w == lastW && h == lastH))
+		Rect safe = Screen.safeArea;
+		if (rt == null || w <= 0 || h <= 0 || (!force && w == lastW && h == lastH && safe == lastSafe))
 		{
 			return;
 		}
 		lastW = w;
 		lastH = h;
+		lastSafe = safe;
 		float aspect = (float)w / h;
 		float width = DesignWidth * uiScale;
 		float height = width / aspect;
@@ -122,6 +143,56 @@ public class M3ScreenFit : MonoBehaviour
 		}
 		// The events log's text width depends on the canvas width.
 		PadEventsLog(transform);
+		float unitsPerPixel = height / h;
+		TopInset = Mathf.Max(0f, (h - safe.yMax) * unitsPerPixel);
+		BottomInset = Mathf.Max(0f, safe.yMin * unitsPerPixel);
+		ApplyInsets();
+	}
+
+	// Keeps the UI clear of the notch/status bar and gesture bar automatically (replaces the old
+	// manual "Notch Buffer" setting): full-screen pages and dashboards are inset, the nav bar moves
+	// down below the notch and a strip in the nav bar's colour fills the space above it.
+	private void ApplyInsets()
+	{
+		foreach (Transform child in transform)
+		{
+			RectTransform r = child as RectTransform;
+			if (r == null || r == navBar)
+			{
+				continue;
+			}
+			if (r.anchorMin == Vector2.zero && r.anchorMax == Vector2.one)
+			{
+				r.offsetMin = new Vector2(r.offsetMin.x, BottomInset);
+				r.offsetMax = new Vector2(r.offsetMax.x, -TopInset);
+			}
+		}
+		if (navBar == null)
+		{
+			return;
+		}
+		navBar.anchoredPosition = new Vector2(navBar.anchoredPosition.x, navBaseY - TopInset);
+		if (statusFill == null && TopInset > 0f)
+		{
+			GameObject go = new GameObject("M3StatusBarFill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+			go.layer = navBar.gameObject.layer;
+			go.GetComponent<LayoutElement>().ignoreLayout = true;
+			RectTransform fill = (RectTransform)go.transform;
+			fill.SetParent(navBar, false);
+			fill.SetAsFirstSibling();
+			fill.anchorMin = new Vector2(0f, 1f);
+			fill.anchorMax = new Vector2(1f, 1f);
+			fill.pivot = new Vector2(0.5f, 0f);
+			fill.anchoredPosition = Vector2.zero;
+			statusFill = go.GetComponent<Image>();
+			statusFill.raycastTarget = false;
+		}
+		if (statusFill != null)
+		{
+			RectTransform fill = statusFill.rectTransform;
+			fill.sizeDelta = new Vector2(0f, TopInset + 2f);
+			statusFill.color = navImage != null ? navImage.color : Color.black;
+		}
 	}
 
 	// A "page" fills the 1920px design height, pinned to the bottom of its parent.

@@ -162,7 +162,7 @@ public class EventHandler : MonoBehaviour
 				Dialog.Close
 			},
 			{
-				"Tweet",
+				"Share",
 				() => sendTweet(twittermsg)
 			}
 		};
@@ -185,7 +185,7 @@ public class EventHandler : MonoBehaviour
 
 	private bool sendTweet(string twittermsg)
 	{
-		OptionsHandler.instance.SendTweet(twittermsg, string.Empty, string.Empty);
+		PlatformHandler.Share("InstLife", twittermsg);
 		return true;
 	}
 

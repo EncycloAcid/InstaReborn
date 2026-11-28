@@ -34,7 +34,7 @@ public class AchievementsPage : MonoBehaviour
 			Destroy(open.gameObject);
 		}
 		RectTransform root = NewRect("AchievementsPage", canvas);
-		Stretch(root);
+		Stretch(root, 0f, 0f, M3ScreenFit.BottomInset, M3ScreenFit.TopInset);
 		root.SetAsLastSibling();
 		open = root.gameObject.AddComponent<AchievementsPage>();
 		open.Build(CurrentTheme());
@@ -255,8 +255,9 @@ public class AchievementsPage : MonoBehaviour
 		root.anchorMin = new Vector2(0f, 0f);
 		root.anchorMax = new Vector2(1f, 0f);
 		root.pivot = new Vector2(0.5f, 0f);
-		root.offsetMin = new Vector2(Margin, 236f);
-		root.offsetMax = new Vector2(-Margin, 236f + 136f);
+		float bottom = 236f + M3ScreenFit.BottomInset;
+		root.offsetMin = new Vector2(Margin, bottom);
+		root.offsetMax = new Vector2(-Margin, bottom + 136f);
 		root.SetAsLastSibling();
 		CanvasGroup group = root.gameObject.AddComponent<CanvasGroup>();
 		group.blocksRaycasts = false;

@@ -63,10 +63,10 @@ public class OptionsHandler : MonoBehaviour
 		return true;
 	}
 
+	// The original opened the developer's changelog page, which no longer exists.
 	public void LoadChangelog()
 	{
-		string url = "https://inst.coffee/instlife-" + Application.version.Replace(".", "-");
-		LoadURL(url);
+		OfflineSettings.ShowWhatsNew();
 	}
 
 	public void LoadURL(string url)

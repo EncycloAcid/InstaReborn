@@ -45,28 +45,44 @@ public class PlatformHandler : MonoBehaviour
 			eventLogTemp = eventLogTemp + EventHandler.instance.eventLog[i] + "\n";
 		}
 		string body = Regex.Replace(eventLogTemp, "<.*?>", string.Empty);
-		ShareAndroid(You.instance.fullName, body);
+		Share("Event Log: " + You.instance.fullName, body);
 	}
 
-	private void ShareAndroid(string subject, string body)
+	// Android share sheet (any app: messages, notes, email...). Android caps how much text can be
+	// handed to another app, so very long lives keep only their most recent events.
+	public static void Share(string subject, string body)
 	{
-		AndroidJavaClass androidJavaClass = new AndroidJavaClass("android.content.Intent");
-		AndroidJavaObject androidJavaObject = new AndroidJavaObject("android.content.Intent");
-		androidJavaObject.Call<AndroidJavaObject>("setAction", new object[1] { androidJavaClass.GetStatic<string>("ACTION_SEND") });
-		androidJavaObject.Call<AndroidJavaObject>("setType", new object[1] { "text/plain" });
-		androidJavaObject.Call<AndroidJavaObject>("putExtra", new object[2]
+		const int MaxChars = 100000;
+		if (body.Length > MaxChars)
 		{
-			androidJavaClass.GetStatic<string>("EXTRA_SUBJECT"),
-			"Event Log: " + subject
-		});
-		androidJavaObject.Call<AndroidJavaObject>("putExtra", new object[2]
+			body = "(earlier events trimmed)\n" + body.Substring(body.Length - MaxChars);
+		}
+#if UNITY_ANDROID && !UNITY_EDITOR
+		try
 		{
-			androidJavaClass.GetStatic<string>("EXTRA_TEXT"),
-			body
-		});
-		AndroidJavaClass androidJavaClass2 = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-		AndroidJavaObject androidJavaObject2 = androidJavaClass2.GetStatic<AndroidJavaObject>("currentActivity");
-		androidJavaObject2.Call("startActivity", androidJavaObject);
+			using (AndroidJavaClass intentClass = new AndroidJavaClass("android.content.Intent"))
+			using (AndroidJavaObject intent = new AndroidJavaObject("android.content.Intent"))
+			using (AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+			using (AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+			{
+				intent.Call<AndroidJavaObject>("setAction", intentClass.GetStatic<string>("ACTION_SEND"));
+				intent.Call<AndroidJavaObject>("setType", "text/plain");
+				intent.Call<AndroidJavaObject>("putExtra", intentClass.GetStatic<string>("EXTRA_SUBJECT"), subject);
+				intent.Call<AndroidJavaObject>("putExtra", intentClass.GetStatic<string>("EXTRA_TEXT"), body);
+				using (AndroidJavaObject chooser = intentClass.CallStatic<AndroidJavaObject>("createChooser", intent, "Share"))
+				{
+					activity.Call("startActivity", chooser);
+				}
+			}
+		}
+		catch (System.Exception ex)
+		{
+			EventHandler.instance.GeneralAlert("Oh!", "Couldn't open the share menu: " + ex.Message);
+		}
+#else
+		GUIUtility.systemCopyBuffer = subject + "\n\n" + body;
+		EventHandler.instance.GeneralAlert("Copied", "Sharing is only on Android, so the text was copied to the clipboard.");
+#endif
 	}
 
 	public void ShowLeaderboards()
