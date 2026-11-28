@@ -245,6 +245,20 @@ public class M3ScreenFit : MonoBehaviour
 	private static void PinToEdge(RectTransform c)
 	{
 		const float D = DesignHeight;
+		InsetFullWidth(c);
+		bool scaled = Mathf.Abs(c.localScale.y - 1f) > 0.01f;
+		if (!Mathf.Approximately(c.anchorMin.y, c.anchorMax.y) && scaled)
+		{
+			// A stretched element drawn at a scale (e.g. 2.5x cards on the country page): growing its
+			// rect would grow it by that scale too, so freeze its design height and pin it instead.
+			float h = (c.anchorMax.y - c.anchorMin.y) * D + c.sizeDelta.y;
+			float bottom = c.anchorMin.y * D + c.offsetMin.y;
+			float pivotAt = bottom + c.pivot.y * h;
+			c.anchorMin = new Vector2(c.anchorMin.x, 0.5f);
+			c.anchorMax = new Vector2(c.anchorMax.x, 0.5f);
+			c.sizeDelta = new Vector2(c.sizeDelta.x, h);
+			c.anchoredPosition = new Vector2(c.anchoredPosition.x, pivotAt - D * 0.5f);
+		}
 		if (!Mathf.Approximately(c.anchorMin.y, c.anchorMax.y))
 		{
 			// Vertically stretched area: keep its top and bottom gaps, let it grow in between.
@@ -265,6 +279,23 @@ public class M3ScreenFit : MonoBehaviour
 		c.anchorMin = new Vector2(c.anchorMin.x, edge);
 		c.anchorMax = new Vector2(c.anchorMax.x, edge);
 		c.anchoredPosition = new Vector2(c.anchoredPosition.x, pivotY - edge * D);
+	}
+
+	// Panels exactly as wide as the 1080px design (e.g. the partner page) touch both screen edges;
+	// shrink them slightly so they keep the same side margins as the other cards.
+	private static void InsetFullWidth(RectTransform c)
+	{
+		if (!Mathf.Approximately(c.anchorMin.x, c.anchorMax.x))
+		{
+			return;
+		}
+		float visual = c.sizeDelta.x * c.localScale.x;
+		if (visual < DesignWidth - 2f)
+		{
+			return;
+		}
+		float k = (DesignWidth - 2f * 40f) / visual;
+		c.localScale = new Vector3(c.localScale.x * k, c.localScale.y * k, c.localScale.z);
 	}
 
 	// M3 navigation bar: destinations share the bar width equally instead of a fixed 130px pitch.

@@ -117,17 +117,22 @@ public class AgeHandler : MonoBehaviour
 		}
 	}
 
+	private static string YearsOld
+	{
+		get { return You.instance.age == 1 ? " Year Old" : " Years Old"; }
+	}
+
 	public void AgeHeader()
 	{
 		if (SettingsHandler.instance.ageInHeader.isOn)
 		{
-			EventHandler.instance.AgeHeader("\n\n<b><color=#" + eventsHeaderTextColour + ">" + You.instance.age + " Years Old  - " + YearHandler.instance.currentYear + "</color></b>", You.instance.age + " Years Old");
-			EventHandler.instance.AddEventToArray(You.instance.age + " Years Old - " + YearHandler.instance.currentYear);
+			EventHandler.instance.AgeHeader("\n\n<b><color=#" + eventsHeaderTextColour + ">" + You.instance.age + YearsOld + "  - " + YearHandler.instance.currentYear + "</color></b>", You.instance.age + YearsOld);
+			EventHandler.instance.AddEventToArray(You.instance.age + YearsOld + " - " + YearHandler.instance.currentYear);
 		}
 		else
 		{
-			EventHandler.instance.AgeHeader("\n\n<b><color=#" + eventsHeaderTextColour + ">" + You.instance.age + " Years Old</color></b>", You.instance.age + " Years Old");
-			EventHandler.instance.AddEventToArray(You.instance.age + " Years Old");
+			EventHandler.instance.AgeHeader("\n\n<b><color=#" + eventsHeaderTextColour + ">" + You.instance.age + YearsOld + "</color></b>", You.instance.age + YearsOld);
+			EventHandler.instance.AddEventToArray(You.instance.age + YearsOld);
 		}
 		eventsMonitor.updated = false;
 		LifeTimeline.Snapshot();

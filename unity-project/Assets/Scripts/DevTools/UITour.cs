@@ -153,6 +153,10 @@ public class UITour : MonoBehaviour
 			CloseDialogs();
 			yield return new WaitForSecondsRealtime(1f);
 			yield return Shot(navName.Replace(" Button", "").ToLowerInvariant() + "_tab" + i);
+			foreach (string page in new[] { "AchievementsPage", "SaveSlotsPage", "TimelinePage", "InvestmentsPage" })
+			{
+				ClosePage(page);
+			}
 		}
 	}
 

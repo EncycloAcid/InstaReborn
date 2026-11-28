@@ -148,6 +148,7 @@ public static class M3Skin
 			}
 		}
 		StyleIcons(canvas, p);
+		StyleScrollbars(p);
 		StyleEventsLog();
 		CleanBackgrounds();
 		AddPageMotion(canvas);
@@ -161,6 +162,10 @@ public static class M3Skin
 			if (t.font == M3Icon.IconFont)
 			{
 				continue;
+			}
+			if (t.text != null && t.text != t.text.Trim())
+			{
+				t.text = t.text.Trim(); // some labels end with a stray "\n", which wrapped and shrank them
 			}
 			if (emphasis != null)
 			{
@@ -295,6 +300,11 @@ public static class M3Skin
 			press.PressedMorph = 0.45f;
 			RectTransform hero = (RectTransform)b.transform;
 			SizeHero(hero, hero.parent != null ? hero.parent.Find("EventsLog2") as RectTransform : null);
+			RectTransform heroIcon = hero.Find("AgeButtonImage") as RectTransform;
+			if (heroIcon != null)
+			{
+				heroIcon.anchoredPosition = new Vector2(-96f, heroIcon.anchoredPosition.y); // beside "Age!", not at the far left
+			}
 		}
 	}
 
@@ -315,6 +325,44 @@ public static class M3Skin
 		hero.offsetMin = new Vector2(card.offsetMin.x, HeroBottom);
 		hero.offsetMax = new Vector2(card.offsetMax.x, HeroBottom + HeroHeight);
 		card.offsetMin = new Vector2(card.offsetMin.x, HeroBottom + HeroHeight + HeroGap);
+	}
+
+	// Scrollbars: a subtle handle with no track, hidden when the content fits (they showed as a
+	// full-height light bar on lists that don't scroll).
+	private static void StyleScrollbars(M3Palette p)
+	{
+		foreach (ScrollRect sr in All<ScrollRect>())
+		{
+			if (sr.verticalScrollbar != null && sr.verticalScrollbarVisibility == ScrollRect.ScrollbarVisibility.Permanent)
+			{
+				sr.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+			}
+			if (sr.horizontalScrollbar != null && sr.horizontalScrollbarVisibility == ScrollRect.ScrollbarVisibility.Permanent)
+			{
+				sr.horizontalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+			}
+		}
+		Color handle = p.OnSurfaceVariant;
+		handle.a = 0.4f;
+		foreach (Scrollbar s in All<Scrollbar>())
+		{
+			ColorBlock cb = s.colors;
+			cb.normalColor = Color.white;
+			cb.highlightedColor = Color.white;
+			cb.selectedColor = Color.white;
+			cb.pressedColor = Color.white;
+			cb.disabledColor = Color.white;
+			s.colors = cb;
+			foreach (Image img in s.GetComponentsInChildren<Image>(true))
+			{
+				if (img.GetComponentInParent<M3Surface>() != null && img.GetComponent<M3Surface>() == null && img.name == "M3Surface")
+				{
+					continue; // shape layer: follows its host
+				}
+				bool isHandle = s.handleRect != null && (img.rectTransform == s.handleRect || img.transform.IsChildOf(s.handleRect));
+				img.color = isHandle ? handle : new Color(0f, 0f, 0f, 0f);
+			}
+		}
 	}
 
 	// Events log: a little more line height (M3 body text is ~1.5x its size) for easier reading.
