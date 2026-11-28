@@ -20,7 +20,15 @@ public class M3ScreenFit : MonoBehaviour
 	public const float DesignHeight = 1920f;
 
 	// PlayerPrefs "M3UiScale" > 1 makes the UI smaller (more design pixels across the screen).
+	// Below 1 the 1080px-wide design would no longer fit across the screen, so 1 is the largest size.
 	private const string ScalePref = "M3UiScale";
+	public const float MinUiScale = 1f;
+	public const float MaxUiScale = 1.34f;
+
+	public static float UiScale
+	{
+		get { return Mathf.Clamp(PlayerPrefs.GetFloat(ScalePref, 1f), MinUiScale, MaxUiScale); }
+	}
 
 	private RectTransform rt;
 	private CanvasScaler scaler;
@@ -41,15 +49,27 @@ public class M3ScreenFit : MonoBehaviour
 		{
 			fit = canvas.gameObject.AddComponent<M3ScreenFit>();
 		}
-		fit.uiScale = Mathf.Clamp(PlayerPrefs.GetFloat(ScalePref, 1f), 0.75f, 1.5f);
+		fit.uiScale = UiScale;
 		fit.Init();
-		fit.Fit(true);
 		foreach (Transform child in canvas)
 		{
 			FitPage(child as RectTransform);
 		}
 		SpreadNavBar(canvas.Find("NavBar"));
-		PadEventsLog(canvas);
+		fit.Fit(true);
+		M3UiSizeSetting.Install();
+	}
+
+	// Saves and applies a new UI scale (Settings > Interface Size) without restarting.
+	public static void SetUiScale(float scale)
+	{
+		scale = Mathf.Clamp(scale, MinUiScale, MaxUiScale);
+		PlayerPrefs.SetFloat(ScalePref, scale);
+		foreach (M3ScreenFit fit in Object.FindObjectsByType<M3ScreenFit>(FindObjectsSortMode.None))
+		{
+			fit.uiScale = scale;
+			fit.Fit(true);
+		}
 	}
 
 	private void Init()
@@ -100,6 +120,8 @@ public class M3ScreenFit : MonoBehaviour
 			// Rasterise text at the real screen density so it stays sharp.
 			scaler.dynamicPixelsPerUnit = Mathf.Max(1f, h / height);
 		}
+		// The events log's text width depends on the canvas width.
+		PadEventsLog(transform);
 	}
 
 	// A "page" fills the 1920px design height, pinned to the bottom of its parent.

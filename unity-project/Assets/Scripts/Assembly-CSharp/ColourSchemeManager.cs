@@ -112,8 +112,18 @@ public class ColourSchemeManager : MonoBehaviour
 		// M3 Expressive rebuild: switch to the new default look once; players can still pick any scheme.
 		if (!PlayerPrefs.HasKey("M3SchemeMigrated"))
 		{
-			PlayerPrefs.SetString("Colour Scheme", M3Palette.DarkName);
+			PlayerPrefs.SetString("Colour Scheme", M3Palette.AutoName);
 			PlayerPrefs.SetInt("M3SchemeMigrated", 1);
+			PlayerPrefs.SetInt("M3AutoMigrated", 1);
+		}
+		// Earlier M3 builds forced Dark as the default; move that default to Auto (follows the phone) once.
+		if (!PlayerPrefs.HasKey("M3AutoMigrated"))
+		{
+			if (PlayerPrefs.GetString("Colour Scheme") == M3Palette.DarkName)
+			{
+				PlayerPrefs.SetString("Colour Scheme", M3Palette.AutoName);
+			}
+			PlayerPrefs.SetInt("M3AutoMigrated", 1);
 		}
 		loadSchemeXML();
 		schemeList.Start();
@@ -126,6 +136,11 @@ public class ColourSchemeManager : MonoBehaviour
 			selectedScheme = colourSchemes.Find((ColourScheme x) => x.schemeName.Contains("Night Mode"));
 		}
 		LoadSchemes();
+		if (selectedScheme != null && selectedScheme.schemeName == M3Palette.AutoName)
+		{
+			string resolved = M3Palette.ResolveAuto(selectedScheme.schemeName);
+			selectedScheme = colourSchemes.Find((ColourScheme x) => x.schemeName == resolved) ?? selectedScheme;
+		}
 		UpdateColourScheme(selectedScheme);
 	}
 

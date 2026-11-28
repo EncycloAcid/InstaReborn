@@ -7,6 +7,7 @@ public sealed class M3Palette
 {
 	public const string DarkName = "M3 Expressive Dark";
 	public const string LightName = "M3 Expressive Light";
+	public const string AutoName = "M3 Expressive Auto";
 
 	public Color32 Primary, OnPrimary, PrimaryContainer, OnPrimaryContainer;
 	public Color32 SecondaryContainer, OnSecondaryContainer;
@@ -18,6 +19,37 @@ public sealed class M3Palette
 	public static bool IsM3(string schemeName)
 	{
 		return !string.IsNullOrEmpty(schemeName) && schemeName.StartsWith("M3 Expressive");
+	}
+
+	// "Auto" follows the phone's dark theme setting (Android uiMode night flag); defaults to dark.
+	public static string ResolveAuto(string schemeName)
+	{
+		return schemeName == AutoName ? (SystemIsDark() ? DarkName : LightName) : schemeName;
+	}
+
+	public static bool SystemIsDark()
+	{
+#if UNITY_ANDROID && !UNITY_EDITOR
+		try
+		{
+			using (AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+			using (AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+			using (AndroidJavaObject resources = activity.Call<AndroidJavaObject>("getResources"))
+			using (AndroidJavaObject config = resources.Call<AndroidJavaObject>("getConfiguration"))
+			{
+				const int UiModeNightMask = 0x30;
+				const int UiModeNightYes = 0x20;
+				return (config.Get<int>("uiMode") & UiModeNightMask) == UiModeNightYes;
+			}
+		}
+		catch (System.Exception ex)
+		{
+			Debug.LogWarning("[M3] Could not read the system theme: " + ex.Message);
+			return true;
+		}
+#else
+		return true;
+#endif
 	}
 
 	public static M3Palette For(string schemeName)

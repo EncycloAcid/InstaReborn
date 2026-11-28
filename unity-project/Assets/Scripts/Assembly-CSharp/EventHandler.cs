@@ -49,7 +49,7 @@ public class EventHandler : MonoBehaviour
 		events = GameObject.FindGameObjectWithTag("EventsLog").GetComponent<Text>();
 		eventsScroll = GameObject.Find("EventsLogScrollView2").GetComponent<ScrollRect>();
 		cs = GameObject.Find("Handlers").GetComponent<ColourSchemeManager>();
-		eventsTextColour = ColourSchemeManager.colorToHex(cs.colourSchemes.Find((ColourSchemeManager.ColourScheme x) => x.schemeName.Contains(PlayerPrefs.GetString("Colour Scheme")))._text);
+		eventsTextColour = ColourSchemeManager.colorToHex(cs.colourSchemes.Find((ColourSchemeManager.ColourScheme x) => x.schemeName.Contains(M3Palette.ResolveAuto(PlayerPrefs.GetString("Colour Scheme"))))._text);
 		settingsH = GameObject.Find("Handlers").GetComponent<SettingsHandler>();
 		eventLog.Clear();
 		MoveEventsLogPaddingToBottom();

@@ -148,6 +148,7 @@ public static class M3Skin
 			}
 		}
 		StyleIcons(canvas, p);
+		StyleEventsLog();
 		CleanBackgrounds();
 		AddPageMotion(canvas);
 	}
@@ -292,6 +293,54 @@ public static class M3Skin
 			M3PressMotion press = AddPress(b.gameObject);
 			press.PressedScale = 0.92f;
 			press.PressedMorph = 0.45f;
+			RectTransform hero = (RectTransform)b.transform;
+			SizeHero(hero, hero.parent != null ? hero.parent.Find("EventsLog2") as RectTransform : null);
+		}
+	}
+
+	// M3 primary action size: ~50dp tall (was ~34dp) and exactly as wide as the events card above it.
+	private const float HeroHeight = 132f;
+	private const float HeroBottom = 60f;
+	private const float HeroGap = 36f;
+
+	private static void SizeHero(RectTransform hero, RectTransform card)
+	{
+		// Only once M3ScreenFit has pinned the button to the bottom and stretched the card.
+		if (hero == null || card == null || hero.anchorMin.y != 0f || hero.anchorMax.y != 0f || card.anchorMin.y != 0f || card.anchorMax.y != 1f)
+		{
+			return;
+		}
+		hero.anchorMin = new Vector2(card.anchorMin.x, 0f);
+		hero.anchorMax = new Vector2(card.anchorMax.x, 0f);
+		hero.offsetMin = new Vector2(card.offsetMin.x, HeroBottom);
+		hero.offsetMax = new Vector2(card.offsetMax.x, HeroBottom + HeroHeight);
+		card.offsetMin = new Vector2(card.offsetMin.x, HeroBottom + HeroHeight + HeroGap);
+	}
+
+	// Events log: a little more line height (M3 body text is ~1.5x its size) for easier reading.
+	private const float EventsLineSpacing = 1.12f;
+
+	private static void StyleEventsLog()
+	{
+		foreach (EventHandler eh in All<EventHandler>())
+		{
+			if (eh.textTemplate != null)
+			{
+				foreach (Text t in eh.textTemplate.GetComponentsInChildren<Text>(true))
+				{
+					t.lineSpacing = EventsLineSpacing;
+				}
+			}
+			if (eh.events != null)
+			{
+				foreach (Text t in eh.events.GetComponentsInChildren<Text>(true))
+				{
+					if (t != eh.events)
+					{
+						t.lineSpacing = EventsLineSpacing;
+					}
+				}
+			}
 		}
 	}
 

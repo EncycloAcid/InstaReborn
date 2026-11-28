@@ -3,6 +3,29 @@
 
 <colourSchemes>
 
+  <!-- "Auto" follows the phone's dark/light setting; its colours are only a fallback (Dark). -->
+  <colourScheme>
+    <schemeName>M3 Expressive Auto</schemeName>
+    <navBar>1D2024FF</navBar>
+    <pageBackground>111318FF</pageBackground>
+    <eventLogHeader>AAC7FFFF</eventLogHeader>
+    <textColour>E2E2E9FF</textColour>
+    <normalButton>33353AFF</normalButton>
+    <highlightedButton>3A3D44FF</highlightedButton>
+    <pressedButton>47506AFF</pressedButton>
+    <disabledButton>2B2D32FF</disabledButton>
+    <TabBackground>282A2FFF</TabBackground>
+    <TabHighlighted>33353AFF</TabHighlighted>
+    <TabSelected>3E4759FF</TabSelected>
+    <ListBackground>191C20FF</ListBackground>
+    <ListHighlighted>282A2FFF</ListHighlighted>
+    <ListSelected>3E4759FF</ListSelected>
+    <BarBackground>3E4759FF</BarBackground>
+    <BarMain>AAC7FFFF</BarMain>
+    <PanelBackground>191C20FF</PanelBackground>
+    <TextboxBackground>282A2FFF</TextboxBackground>
+  </colourScheme>
+
   <colourScheme>
     <schemeName>M3 Expressive Dark</schemeName>
     <navBar>1D2024FF</navBar>

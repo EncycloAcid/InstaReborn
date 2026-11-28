@@ -73,7 +73,7 @@ public class AgeHandler : MonoBehaviour
 
 	private void Start()
 	{
-		eventsHeaderTextColour = ColourSchemeManager.colorToHex(cs.colourSchemes.Find((ColourSchemeManager.ColourScheme x) => x.schemeName.Contains(PlayerPrefs.GetString("Colour Scheme"))).eventLogHeader);
+		eventsHeaderTextColour = ColourSchemeManager.colorToHex(cs.colourSchemes.Find((ColourSchemeManager.ColourScheme x) => x.schemeName.Contains(M3Palette.ResolveAuto(PlayerPrefs.GetString("Colour Scheme")))).eventLogHeader);
 	}
 
 	public void Age()

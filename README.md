@@ -45,6 +45,13 @@ Updates must be signed with the **same key** to install over an existing copy wi
 - **Packages trimmed:** Unity Analytics, In-App Purchasing, Collaborate and Multiplayer Center removed.
 - **Icon:** original InstLife icon, including an adaptive icon for modern launchers.
 
+## Safer saves
+
+`SaveHandler` serialises in memory, writes `InstLifeSave.dat.tmp`, reads it back to verify, then rotates the
+previous save into `.bak1`/`.bak2` and swaps the new file in. Loading falls back to the newest readable backup
+(with a "Save Restored" message). The original wrote straight over its only save file, so a crash or error
+mid-save could lose the life. Dying still deletes the save and its backups. The format is still BinaryFormatter.
+
 ## M3 Expressive UI (work in progress)
 
 A visual-only Material 3 Expressive skin in `Assets/Scripts/M3Expressive/`; game logic is untouched.
@@ -62,6 +69,10 @@ A visual-only Material 3 Expressive skin in `Assets/Scripts/M3Expressive/`; game
   to the screen's aspect at the 1080px design width, refits the camera, re-anchors full-height pages so extra
   height goes to content, spreads the nav bar evenly, pads the events log, and renders text at screen density.
   PlayerPrefs `M3UiScale` (>1 = smaller UI) tunes the size.
+- **Theme:** "M3 Expressive Auto" (new default) follows the phone's dark/light setting; Dark and Light can
+  still be picked. Earlier builds' forced Dark default is moved to Auto once.
+- **Interface Size:** Settings > UI slider (75-100%), applied live when the finger lifts.
+- **Age! button:** M3 primary size (~50dp tall), aligned to the events card; events log has more line height.
 - **Dev tool:** `Assets/Scripts/DevTools/UITour.cs` (Windows builds only): `InstLife.exe -uitour <dir>
   [-scheme "M3 Expressive Light"]` screenshots every tab.
 
