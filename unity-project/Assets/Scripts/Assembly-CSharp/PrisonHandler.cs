@@ -608,11 +608,11 @@ public class PrisonHandler : MonoBehaviour
 			}
 			if (!CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQDg", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQDg", 100.0, (bool success) =>
 				{
 				});
 			}
-			Social.ReportScore(person.crimes.Last().prisonTime, "CgkI_7LkieQEEAIQFg", (bool success) =>
+			LocalAchievements.ReportScore(person.crimes.Last().prisonTime, "CgkI_7LkieQEEAIQFg", (bool success) =>
 			{
 			});
 			if (isPOW && You.instance.age >= MilitaryHandler.instance.onTourEndAge)

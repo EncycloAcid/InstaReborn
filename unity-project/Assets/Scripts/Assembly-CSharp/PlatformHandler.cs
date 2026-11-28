@@ -71,12 +71,13 @@ public class PlatformHandler : MonoBehaviour
 
 	public void ShowLeaderboards()
 	{
-		EventHandler.instance.GeneralAlert("Offline Build", "Leaderboards need Google Play Games, which this offline build doesn't use.");
+		// Offline build: the old leaderboards are personal records on the local trophy page.
+		AchievementsPage.Show();
 	}
 
 	public void ShowAchievements()
 	{
-		EventHandler.instance.GeneralAlert("Offline Build", "Achievements need Google Play Games, which this offline build doesn't use.");
+		AchievementsPage.Show();
 	}
 
 	private void SignOutOfGameServicesCheck()

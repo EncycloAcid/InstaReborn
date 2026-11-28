@@ -1179,7 +1179,7 @@ public class SocialHandler : MonoBehaviour
 		player.amountOfFights++;
 		if (player.amountOfFights >= 5 && !CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQFw", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQFw", 100.0, (bool success) =>
 			{
 			});
 		}
@@ -1231,7 +1231,7 @@ public class SocialHandler : MonoBehaviour
 		player.amountOfFights++;
 		if (player.amountOfFights >= 5 && !CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQFw", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQFw", 100.0, (bool success) =>
 			{
 			});
 		}
@@ -1470,7 +1470,7 @@ public class SocialHandler : MonoBehaviour
 			PrisonHandler.instance.Arrested(person, arrestReason, "burglary");
 			if (!CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQFQ", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQFQ", 100.0, (bool success) =>
 				{
 				});
 			}
@@ -1759,7 +1759,7 @@ public class SocialHandler : MonoBehaviour
 		EventHandler.instance.GenericEvent("\nI tampered with the crime scene.", false);
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQDA", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQDA", 100.0, (bool success) =>
 			{
 			});
 		}
@@ -2094,7 +2094,7 @@ public class SocialHandler : MonoBehaviour
 			string text = array[UnityEngine.Random.Range(0, array.Length)];
 			if (!CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQGg", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQGg", 100.0, (bool success) =>
 				{
 				});
 			}

@@ -130,6 +130,9 @@ public class JobsHandler : MonoBehaviour
 		public string companyName;
 
 		public bool normalJob;
+
+		// Optional YearHandler milestone key (jobs.txt <unlockedBy>); the job is only offered after it.
+		public string unlockedBy;
 	}
 
 	[Serializable]
@@ -386,6 +389,7 @@ public class JobsHandler : MonoBehaviour
 			XmlNode nextSibling4 = nextSibling3.NextSibling;
 			XmlNode nextSibling5 = nextSibling4.NextSibling;
 			XmlNode nextSibling6 = nextSibling5.NextSibling;
+			XmlNode nextSibling7 = nextSibling6.NextSibling;
 			RegularJob item = new RegularJob
 			{
 				jobTitle = firstChild.InnerText,
@@ -395,10 +399,35 @@ public class JobsHandler : MonoBehaviour
 				role = (RegularJob.Role)Enum.Parse(typeof(RegularJob.Role), nextSibling4.InnerText),
 				internalRank = int.Parse(nextSibling5.InnerText),
 				companyName = nextSibling6.InnerText,
-				normalJob = true
+				normalJob = true,
+				unlockedBy = (nextSibling7 != null) ? nextSibling7.InnerText.Trim() : string.Empty
 			};
 			regularJobs.Add(item);
 		}
+	}
+
+	// A random listed job whose world milestone (if any) has happened, e.g. no streamers in 1985.
+	private RegularJob PickAvailableRegularJob()
+	{
+		RegularJob job = regularJobs[UnityEngine.Random.Range(0, regularJobs.Count)];
+		for (int i = 0; i < 20 && !JobAvailable(job); i++)
+		{
+			job = regularJobs[UnityEngine.Random.Range(0, regularJobs.Count)];
+		}
+		if (!JobAvailable(job))
+		{
+			RegularJob fallback = regularJobs.Find((RegularJob j) => JobAvailable(j));
+			if (fallback.jobTitle != null)
+			{
+				job = fallback;
+			}
+		}
+		return job;
+	}
+
+	private static bool JobAvailable(RegularJob job)
+	{
+		return YearHandler.instance == null || YearHandler.instance.IsUnlocked(job.unlockedBy);
 	}
 
 	public void GenerateJobs()
@@ -412,7 +441,7 @@ public class JobsHandler : MonoBehaviour
 			if (num <= 30)
 			{
 				RegularJob regularJob = default(RegularJob);
-				regularJob = instance.regularJobs[UnityEngine.Random.Range(0, instance.regularJobs.Count)];
+				regularJob = PickAvailableRegularJob();
 				Job item = new Job
 				{
 					jobTitle = regularJob.jobTitle,
@@ -1195,13 +1224,13 @@ public class JobsHandler : MonoBehaviour
 		JPH.UpdateJobPageSalary();
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQEQ", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQEQ", 100.0, (bool success) =>
 			{
 			});
 		}
 		if (tempJob.company.name == "InstCoffee" && !CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQEA", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQEA", 100.0, (bool success) =>
 			{
 			});
 		}
@@ -1250,7 +1279,7 @@ public class JobsHandler : MonoBehaviour
 			}
 			if (person.name == "Player" && !CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQDQ", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQDQ", 100.0, (bool success) =>
 				{
 				});
 			}
@@ -1317,7 +1346,7 @@ public class JobsHandler : MonoBehaviour
 			}
 			if (player.name == "Player" && !CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQDQ", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQDQ", 100.0, (bool success) =>
 				{
 				});
 			}
@@ -1380,7 +1409,7 @@ public class JobsHandler : MonoBehaviour
 		player.happiness += num * 2;
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQDw", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQDw", 100.0, (bool success) =>
 			{
 			});
 		}
@@ -1551,6 +1580,7 @@ public class JobsHandler : MonoBehaviour
 			RandomDrugTest();
 		}
 		player.socialMediaFollowers += UnityEngine.Random.Range(2, 10);
+		ModernCareers.YearlyCheck(player);
 	}
 
 	public void retirementConditions()

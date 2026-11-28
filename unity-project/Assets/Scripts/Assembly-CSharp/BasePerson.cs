@@ -569,15 +569,15 @@ public class BasePerson : MonoBehaviour
 
 	private void deathStats(Person player)
 	{
-		Social.ReportScore(player.age, "CgkI_7LkieQEEAIQAw", (bool success) =>
+		LocalAchievements.ReportScore(player.age, "CgkI_7LkieQEEAIQAw", (bool success) =>
 		{
 		});
-		Social.ReportScore(player.netWorth, "CgkI_7LkieQEEAIQBA", (bool success) =>
+		LocalAchievements.ReportScore(player.netWorth, "CgkI_7LkieQEEAIQBA", (bool success) =>
 		{
 		});
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQCA", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQCA", 100.0, (bool success) =>
 			{
 			});
 		}

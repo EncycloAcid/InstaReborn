@@ -389,7 +389,7 @@ public class BandHandler : MonoBehaviour
 		player.bankBalance += record2.numberOfRecordsSold / artist.members;
 		artist2.amountOfFans += record2.numberOfRecordsSold / 10;
 		player.socialMediaFollowers += record2.numberOfRecordsSold / 4 / 10;
-		Social.ReportScore(record2.numberOfRecordsSold, "CgkI_7LkieQEEAIQCg", (bool success) =>
+		LocalAchievements.ReportScore(record2.numberOfRecordsSold, "CgkI_7LkieQEEAIQCg", (bool success) =>
 		{
 		});
 		record = record2;

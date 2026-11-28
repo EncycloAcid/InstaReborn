@@ -472,7 +472,7 @@ public class DisasterHandler : MonoBehaviour
 				player.death(player, "being vaporized in a UFO attack");
 				if (!CustomCharacterHandler.instance.disableAchievements)
 				{
-					Social.ReportProgress("CgkI_7LkieQEEAIQIQ", 100.0, (bool success) =>
+					LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQIQ", 100.0, (bool success) =>
 					{
 					});
 				}

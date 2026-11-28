@@ -45,6 +45,20 @@ Updates must be signed with the **same key** to install over an existing copy wi
 - **Packages trimmed:** Unity Analytics, In-App Purchasing, Collaborate and Multiplayer Center removed.
 - **Icon:** original InstLife icon, including an adaptive icon for modern launchers.
 
+## Achievements, world milestones and modern jobs
+
+- **Achievements on the phone:** every former Play Games call now goes to `LocalAchievements`
+  (`Assets/Scripts/LocalAchievements/`), which stores unlocks and personal bests in PlayerPrefs. Settings >
+  View Achievements / View Leaderboards opens a trophy page (27 achievements + 5 personal records, the old
+  leaderboards); an "Achievement unlocked" snackbar pops up on new unlocks.
+- **World milestones:** `YearHandler` keeps the original four (electric cars now 2010-13, social media 2004-06,
+  space tourism 2030-45, flying cars unchanged) and adds smartphones, Bitcoin, live streaming, esports, app-based
+  delivery, remote work, AI assistants, self-driving cars and home robots, each in a random year from a range.
+- **Modern jobs:** 13 new listings in `jobs.txt` (software developer, AI engineer, data scientist, streamer,
+  content creator, esports player, delivery/rideshare driver, ...). The optional `<unlockedBy>` tag hides a job
+  until its milestone has happened (Bitcoin Miner now waits for Bitcoin). `ModernCareers` gives them promotion
+  ladders, and creator jobs get swinging income, follower growth and the odd viral hit.
+
 ## Safer saves
 
 `SaveHandler` serialises in memory, writes `InstLifeSave.dat.tmp`, reads it back to verify, then rotates the

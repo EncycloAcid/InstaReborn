@@ -250,7 +250,7 @@ public class EducationHandler : MonoBehaviour
 			You.instance.degreeList.Add(item);
 			if (!CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQBw", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQBw", 100.0, (bool success) =>
 				{
 				});
 			}

@@ -365,7 +365,7 @@ public class VicesHandler : MonoBehaviour
 		EventHandler.instance.GenericEvent("\nI took " + drug.name + ".", false);
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQEg", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQEg", 100.0, (bool success) =>
 			{
 			});
 		}

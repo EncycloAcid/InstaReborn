@@ -56,12 +56,12 @@ public class LotteryHandler : MonoBehaviour
 			obituaryEvent.EventDescription = You.instance.GetFirstName() + " won " + prizeMoney.ToString("N0") + " in the lottery";
 			obituaryEvent.yearOccurance = YearHandler.instance.currentYear;
 			ObituaryEventsHandler.instance.obituaryEvents.Add(obituaryEvent);
-			Social.ReportScore(prizeMoney, "CgkI_7LkieQEEAIQAg", (bool success) =>
+			LocalAchievements.ReportScore(prizeMoney, "CgkI_7LkieQEEAIQAg", (bool success) =>
 			{
 			});
 			if (!CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQFA", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQFA", 100.0, (bool success) =>
 				{
 				});
 			}

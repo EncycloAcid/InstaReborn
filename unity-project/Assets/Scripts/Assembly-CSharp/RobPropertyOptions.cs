@@ -393,7 +393,7 @@ public class RobPropertyOptions : MonoBehaviour
 		You.instance.bankBalance += amount;
 		if (itemName.Contains("dustbin") && !CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQHw", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQHw", 100.0, (bool success) =>
 			{
 			});
 		}

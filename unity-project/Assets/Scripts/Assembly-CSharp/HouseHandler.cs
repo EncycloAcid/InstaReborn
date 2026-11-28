@@ -496,7 +496,7 @@ public class HouseHandler : MonoBehaviour
 			You.instance.amountOfOwnedHouses++;
 			if (You.instance.amountOfOwnedHouses >= 5 && !CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQGA", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQGA", 100.0, (bool success) =>
 				{
 				});
 			}
@@ -512,7 +512,7 @@ public class HouseHandler : MonoBehaviour
 		HPH.SetBankAccText();
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQCQ", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQCQ", 100.0, (bool success) =>
 			{
 			});
 		}

@@ -368,7 +368,7 @@ public class RomanceHandler : MonoBehaviour
 			events.GeneralAlert("True Love", "You are in a relationship with " + player.partner.GetFirstName() + ".");
 			if (!CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQBQ", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQBQ", 100.0, (bool success) =>
 				{
 				});
 			}
@@ -860,7 +860,7 @@ public class RomanceHandler : MonoBehaviour
 		player.bankBalance -= wedding.weddingCost;
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQBg", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQBg", 100.0, (bool success) =>
 			{
 			});
 		}

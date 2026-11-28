@@ -59,7 +59,7 @@ public class AdManager : MonoBehaviour
 			EventHandler.instance.GenericEvent("\nI saw a film at the cinema.", false);
 			if (!CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQHQ", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQHQ", 100.0, (bool success) =>
 				{
 				});
 			}

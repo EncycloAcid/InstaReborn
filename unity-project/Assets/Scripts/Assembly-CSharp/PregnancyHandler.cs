@@ -661,7 +661,7 @@ public class PregnancyHandler : MonoBehaviour
 		tryforBabyButton.interactable = true;
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQEw", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQEw", 100.0, (bool success) =>
 			{
 			});
 		}

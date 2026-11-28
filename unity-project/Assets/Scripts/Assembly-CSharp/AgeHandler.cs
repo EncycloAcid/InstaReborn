@@ -84,7 +84,7 @@ public class AgeHandler : MonoBehaviour
 			YearHandler.instance.currentYear++;
 			if (You.instance.age == 100 && !CustomCharacterHandler.instance.disableAchievements)
 			{
-				Social.ReportProgress("CgkI_7LkieQEEAIQGw", 100.0, (bool success) =>
+				LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQGw", 100.0, (bool success) =>
 				{
 				});
 			}
@@ -293,7 +293,7 @@ public class AgeHandler : MonoBehaviour
 	{
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQGQ", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQGQ", 100.0, (bool success) =>
 			{
 			});
 		}

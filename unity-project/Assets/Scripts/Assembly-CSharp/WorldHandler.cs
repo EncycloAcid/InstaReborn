@@ -823,7 +823,7 @@ public class WorldHandler : MonoBehaviour
 				person.houses[j] = value2;
 				if (person.GetComponent<You>().amountOfOwnedHouses >= 5 && !CustomCharacterHandler.instance.disableAchievements)
 				{
-					Social.ReportProgress("CgkI_7LkieQEEAIQGA", 100.0, (bool success) =>
+					LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQGA", 100.0, (bool success) =>
 					{
 					});
 				}
@@ -901,7 +901,7 @@ public class WorldHandler : MonoBehaviour
 		}
 		if (person.name == "Player" && person.netWorth >= 1000000 && !CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQCw", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQCw", 100.0, (bool success) =>
 			{
 			});
 		}

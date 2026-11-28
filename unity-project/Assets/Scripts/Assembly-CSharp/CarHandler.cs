@@ -322,7 +322,7 @@ public class CarHandler : MonoBehaviour
 		player.bankBalance -= tempCar.value;
 		if (!CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQHA", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQHA", 100.0, (bool success) =>
 			{
 			});
 		}

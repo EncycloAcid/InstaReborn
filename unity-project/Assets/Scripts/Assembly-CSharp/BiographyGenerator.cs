@@ -475,7 +475,7 @@ public class BiographyGenerator : MonoBehaviour
 	{
 		if (You.instance.children.Count >= 1 && kidsStillAlive == 0 && !CustomCharacterHandler.instance.disableAchievements)
 		{
-			Social.ReportProgress("CgkI_7LkieQEEAIQIA", 100.0, (bool success) =>
+			LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQIA", 100.0, (bool success) =>
 			{
 			});
 		}

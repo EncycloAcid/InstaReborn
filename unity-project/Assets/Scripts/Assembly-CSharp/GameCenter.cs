@@ -29,7 +29,7 @@ public class GameCenter : MonoBehaviour
 
 	public void ReportAchievement(string achievementId, double progress)
 	{
-		Social.ReportProgress(achievementId, progress, (bool success) =>
+		LocalAchievements.ReportProgress(achievementId, progress, (bool success) =>
 		{
 		});
 	}

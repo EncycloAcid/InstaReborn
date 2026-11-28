@@ -215,7 +215,7 @@ public class HolidayHandler : MonoBehaviour
 				string text = array[UnityEngine.Random.Range(0, array.Length)];
 				if (!CustomCharacterHandler.instance.disableAchievements)
 				{
-					Social.ReportProgress("CgkI_7LkieQEEAIQGg", 100.0, (bool success) =>
+					LocalAchievements.ReportProgress("CgkI_7LkieQEEAIQGg", 100.0, (bool success) =>
 					{
 					});
 				}

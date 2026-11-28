@@ -2,6 +2,8 @@
 <!--- Interesting resource: https://www.payscale.com/index/UK/Job -->
 <!--- jobRequirements: None, Low, Medium, High, Experienced, Xtreme, Education, Science, Graduate, Computer, Medical, Transport -->
 <!--- Role: Non_Specific, Education, Financial_Services, Information_Technology, Machinery, Management, Manufacturing, Medical_Practice, Retail, Science, Transportation -->
+<!--- unlockedBy (optional, last): only offered once that world milestone has happened. Keys are in YearHandler.cs
+      (smartphones, crypto, streaming, esports, gigeconomy, remotework, ai, socialmedia, electriccars, ...) -->
 <!--- Keep alphabetical for easy reading -->
 
 <jobs>
@@ -14,6 +16,17 @@
     <role>Non_Specific</role>
     <internalRank>0</internalRank>
     <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>AI Engineer</jobTitle>
+    <minSalary>40000</minSalary>
+    <maxSalary>90000</maxSalary>
+    <jobRequirements>Computer</jobRequirements>
+    <role>Information_Technology</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+    <unlockedBy>ai</unlockedBy>
   </job>
 
   <job>
@@ -104,6 +117,18 @@
     <role>Non_Specific</role>
     <internalRank>0</internalRank>
     <companyName>an abandoned warehouse</companyName>
+    <unlockedBy>crypto</unlockedBy>
+  </job>
+
+  <job>
+    <jobTitle>Blockchain Developer</jobTitle>
+    <minSalary>35000</minSalary>
+    <maxSalary>80000</maxSalary>
+    <jobRequirements>Computer</jobRequirements>
+    <role>Information_Technology</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+    <unlockedBy>crypto</unlockedBy>
   </job>
 
   <job>
@@ -187,6 +212,17 @@
   </job>
 
   <job>
+    <jobTitle>Content Creator</jobTitle>
+    <minSalary>3000</minSalary>
+    <maxSalary>45000</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a video platform</companyName>
+    <unlockedBy>socialmedia</unlockedBy>
+  </job>
+
+  <job>
     <jobTitle>Copywriter</jobTitle>
     <minSalary>16000</minSalary>
     <maxSalary>40000</maxSalary>
@@ -204,6 +240,38 @@
     <role>Non_Specific</role>
     <internalRank>0</internalRank>
     <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Cybersecurity Analyst</jobTitle>
+    <minSalary>30000</minSalary>
+    <maxSalary>62000</maxSalary>
+    <jobRequirements>Computer</jobRequirements>
+    <role>Information_Technology</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Data Scientist</jobTitle>
+    <minSalary>32000</minSalary>
+    <maxSalary>65000</maxSalary>
+    <jobRequirements>Graduate</jobRequirements>
+    <role>Information_Technology</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+    <unlockedBy>smartphones</unlockedBy>
+  </job>
+
+  <job>
+    <jobTitle>Delivery Driver</jobTitle>
+    <minSalary>15000</minSalary>
+    <maxSalary>24000</maxSalary>
+    <jobRequirements>Transport</jobRequirements>
+    <role>Transportation</role>
+    <internalRank>0</internalRank>
+    <companyName>a food delivery app</companyName>
+    <unlockedBy>gigeconomy</unlockedBy>
   </job>
 
   <job>
@@ -244,6 +312,28 @@
     <role>Education</role>
     <internalRank>0</internalRank>
     <companyName>a local school</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Esports Player</jobTitle>
+    <minSalary>5000</minSalary>
+    <maxSalary>60000</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>an esports team</companyName>
+    <unlockedBy>esports</unlockedBy>
+  </job>
+
+  <job>
+    <jobTitle>EV Technician</jobTitle>
+    <minSalary>20000</minSalary>
+    <maxSalary>36000</maxSalary>
+    <jobRequirements>Low</jobRequirements>
+    <role>Machinery</role>
+    <internalRank>0</internalRank>
+    <companyName>a car dealership</companyName>
+    <unlockedBy>electriccars</unlockedBy>
   </job>
 
   <job>
@@ -387,6 +477,17 @@
   </job>
   
   <job>
+    <jobTitle>Rideshare Driver</jobTitle>
+    <minSalary>14000</minSalary>
+    <maxSalary>26000</maxSalary>
+    <jobRequirements>Transport</jobRequirements>
+    <role>Transportation</role>
+    <internalRank>0</internalRank>
+    <companyName>a ride-hailing app</companyName>
+    <unlockedBy>gigeconomy</unlockedBy>
+  </job>
+
+  <job>
     <jobTitle>Roofer</jobTitle>
     <minSalary>14500</minSalary>
     <maxSalary>33500</maxSalary>
@@ -427,6 +528,27 @@
   </job>
 
   <job>
+    <jobTitle>Social Media Manager</jobTitle>
+    <minSalary>20000</minSalary>
+    <maxSalary>38000</maxSalary>
+    <jobRequirements>Graduate</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+    <unlockedBy>socialmedia</unlockedBy>
+  </job>
+
+  <job>
+    <jobTitle>Software Developer</jobTitle>
+    <minSalary>28000</minSalary>
+    <maxSalary>60000</maxSalary>
+    <jobRequirements>Computer</jobRequirements>
+    <role>Information_Technology</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
     <jobTitle>Solicitor</jobTitle>
     <minSalary>24000</minSalary>
     <maxSalary>61000</maxSalary>
@@ -436,6 +558,17 @@
     <companyName>random</companyName>
   </job>
   
+  <job>
+    <jobTitle>Streamer</jobTitle>
+    <minSalary>2000</minSalary>
+    <maxSalary>40000</maxSalary>
+    <jobRequirements>None</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a streaming platform</companyName>
+    <unlockedBy>streaming</unlockedBy>
+  </job>
+
   <job>
     <jobTitle>Taxi Driver</jobTitle>
     <minSalary>12137</minSalary>
@@ -474,6 +607,17 @@
     <role>Financial_Services</role>
     <internalRank>0</internalRank>
     <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>UX Designer</jobTitle>
+    <minSalary>26000</minSalary>
+    <maxSalary>50000</maxSalary>
+    <jobRequirements>Graduate</jobRequirements>
+    <role>Information_Technology</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+    <unlockedBy>smartphones</unlockedBy>
   </job>
 
   <job>

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Offline rebuild: Google Play Games sign-in removed (its native library is 32-bit only
-// and the old Play Games API is retired). Achievements fall back to Unity's local Social stub.
+// and the old Play Games API is retired). Achievements are stored on the device (LocalAchievements).
 public class GPGS : MonoBehaviour
 {
 	public static GPGS instance;
