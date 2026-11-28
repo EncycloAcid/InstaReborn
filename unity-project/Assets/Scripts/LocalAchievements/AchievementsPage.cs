@@ -19,7 +19,7 @@ public class AchievementsPage : MonoBehaviour
 
 	internal struct Theme
 	{
-		public Color Background, Card, OnBackground, OnBackgroundDim, Accent, IconOn, IconOnGlyph, IconOff, IconOffGlyph, Track;
+		public Color Background, Card, OnBackground, OnBackgroundDim, Accent, IconOn, IconOnGlyph, IconOff, IconOffGlyph, Track, Selected, OnSelected;
 	}
 
 	public static void Show()
@@ -313,6 +313,8 @@ public class AchievementsPage : MonoBehaviour
 				IconOff = p.SurfaceContainerHighest,
 				IconOffGlyph = p.OnSurfaceVariant,
 				Track = p.SurfaceContainerHighest,
+				Selected = p.SecondaryContainer,
+				OnSelected = p.OnSecondaryContainer,
 			};
 		}
 		return new Theme
@@ -327,6 +329,8 @@ public class AchievementsPage : MonoBehaviour
 			IconOff = cs.BarBackground,
 			IconOffGlyph = cs._text,
 			Track = cs.BarBackground,
+			Selected = cs.TabSelected,
+			OnSelected = cs._text,
 		};
 	}
 

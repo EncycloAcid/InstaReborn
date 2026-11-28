@@ -121,7 +121,7 @@ public class SaveSlotsPage : MonoBehaviour
 
 		RectTransform card = AchievementsPage.NewRect("Slot" + slot, list);
 		Image img = card.gameObject.AddComponent<Image>();
-		img.color = current && saving ? t.IconOn : t.Card;
+		img.color = current && saving ? t.Selected : t.Card;
 		M3Surface.Apply(img, M3Shape.ShapeMode.Radius, 56f);
 		LayoutElement le = card.gameObject.AddComponent<LayoutElement>();
 		le.preferredHeight = 236f;

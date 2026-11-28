@@ -55,11 +55,11 @@ public class FinanceHandler : MonoBehaviour
 		}
 		if (player.bankBalance >= 0)
 		{
-			bankBalance.color = new Color32(75, 188, 127, byte.MaxValue);
+			bankBalance.color = M3Palette.GoodText(new Color32(75, 188, 127, byte.MaxValue));
 		}
 		else
 		{
-			bankBalance.color = new Color32(195, 60, 37, byte.MaxValue);
+			bankBalance.color = M3Palette.Bad(new Color32(195, 60, 37, byte.MaxValue));
 		}
 		monthlyOutgoings.text = player.monthlyOutgoings.ToString("N0");
 		taxRate.text = player.taxRate.ToString("N0") + "%";

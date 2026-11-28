@@ -66,11 +66,11 @@ public class StatsPageHandler : MonoBehaviour
 		}
 		if (player.happiness >= 25)
 		{
-			happinessImage.color = new Color32(0, byte.MaxValue, 0, byte.MaxValue);
+			happinessImage.color = M3Palette.GoodBar(new Color32(0, byte.MaxValue, 0, byte.MaxValue));
 		}
 		else
 		{
-			happinessImage.color = new Color32(byte.MaxValue, 0, 0, byte.MaxValue);
+			happinessImage.color = M3Palette.Bad(new Color32(byte.MaxValue, 0, 0, byte.MaxValue));
 		}
 		happinessProgress.Value = player.happiness;
 		artisticProgress.Value = player.painting;

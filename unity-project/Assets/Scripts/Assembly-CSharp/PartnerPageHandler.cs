@@ -243,11 +243,11 @@ public class PartnerPageHandler : MonoBehaviour
 		}
 		if (player.relationshipStability >= 50)
 		{
-			relationshipStabilityImage.color = new Color32(0, byte.MaxValue, 0, byte.MaxValue);
+			relationshipStabilityImage.color = M3Palette.GoodBar(new Color32(0, byte.MaxValue, 0, byte.MaxValue));
 		}
 		else
 		{
-			relationshipStabilityImage.color = new Color32(byte.MaxValue, 0, 0, byte.MaxValue);
+			relationshipStabilityImage.color = M3Palette.Bad(new Color32(byte.MaxValue, 0, 0, byte.MaxValue));
 		}
 	}
 

@@ -54,11 +54,11 @@ public class HouseDetails : MonoBehaviour
 		valueText.text = "Value: " + value.ToString("N0");
 		if (value >= boughtForPrice)
 		{
-			valueText.color = new Color32(0, byte.MaxValue, 0, byte.MaxValue);
+			valueText.color = M3Palette.GoodText(new Color32(0, byte.MaxValue, 0, byte.MaxValue));
 		}
 		else if (value < boughtForPrice)
 		{
-			valueText.color = new Color32(byte.MaxValue, 0, 0, byte.MaxValue);
+			valueText.color = M3Palette.Bad(new Color32(byte.MaxValue, 0, 0, byte.MaxValue));
 		}
 	}
 }

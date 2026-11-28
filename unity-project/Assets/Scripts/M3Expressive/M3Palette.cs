@@ -16,6 +16,24 @@ public sealed class M3Palette
 	public Color32 OnSurface, OnSurfaceVariant, Outline, OutlineVariant;
 	public Color32 Scrim;
 	public Color32 Error, ErrorContainer, OnErrorContainer;
+	public Color32 Success; // harmonised green for positive money values
+
+	// The original game paints "good/bad" in pure green/red (0,255,0 / 255,0,0). Under the M3
+	// schemes: bars use the accent (primary) or error; text values use the soft success green or error.
+	public static Color32 GoodBar(Color32 classic)
+	{
+		return M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Primary : classic;
+	}
+
+	public static Color32 GoodText(Color32 classic)
+	{
+		return M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Success : classic;
+	}
+
+	public static Color32 Bad(Color32 classic)
+	{
+		return M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Error : classic;
+	}
 
 	public static bool IsM3(string schemeName)
 	{
@@ -77,6 +95,7 @@ public sealed class M3Palette
 			Outline = Hex(0x8E9099), OutlineVariant = Hex(0x44474E),
 			Scrim = new Color32(0, 0, 0, 140),
 			Error = Hex(0xFFB4AB), ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
+			Success = Hex(0x9AD3A0),
 		};
 	}
 
@@ -94,6 +113,7 @@ public sealed class M3Palette
 			Outline = Hex(0x74777F), OutlineVariant = Hex(0xC4C6D0),
 			Scrim = new Color32(0, 0, 0, 110),
 			Error = Hex(0xBA1A1A), ErrorContainer = Hex(0xFFDAD6), OnErrorContainer = Hex(0x410002),
+			Success = Hex(0x2E6B37),
 		};
 	}
 }

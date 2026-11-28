@@ -31,12 +31,7 @@ public class ApplyTheme : MonoBehaviour
 	private void Start()
 	{
 		ApplyThemeColours();
-		// Offline rebuild: re-apply an M3 role colour (quiet/destructive) this just reset.
-		M3Role role = GetComponent<M3Role>();
-		if (role != null)
-		{
-			role.Apply();
-		}
+		M3Skin.AfterApplyTheme(this); // offline rebuild: M3 roles and nested boxes
 	}
 
 	private void ApplyThemeColours()

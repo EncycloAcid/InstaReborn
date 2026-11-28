@@ -55,11 +55,11 @@ public class RealEstateDashboard : MonoBehaviour
 		totalRealEstateWorthText.text = "<b>Total Real Estate Worth</b> \n" + totalRealEstateWorth.ToString("N0");
 		if (totalRealEstateWorth >= totalAmountSpent)
 		{
-			totalRealEstateWorthText.color = new Color32(0, byte.MaxValue, 0, byte.MaxValue);
+			totalRealEstateWorthText.color = M3Palette.GoodText(new Color32(0, byte.MaxValue, 0, byte.MaxValue));
 		}
 		else if (totalRealEstateWorth < totalAmountSpent)
 		{
-			totalRealEstateWorthText.color = new Color32(byte.MaxValue, 0, 0, byte.MaxValue);
+			totalRealEstateWorthText.color = M3Palette.Bad(new Color32(byte.MaxValue, 0, 0, byte.MaxValue));
 		}
 	}
 }

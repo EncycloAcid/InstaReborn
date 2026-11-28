@@ -318,13 +318,13 @@ public class InvestmentsPage : MonoBehaviour
 	{
 		RectTransform rt = AchievementsPage.NewRect(label, parent);
 		Image img = rt.gameObject.AddComponent<Image>();
-		img.color = filled ? t.Accent : t.IconOn;
+		img.color = filled ? t.Accent : t.Selected;
 		M3Shape.Apply(img, M3Shape.ShapeMode.Pill);
 		Button b = rt.gameObject.AddComponent<Button>();
 		b.targetGraphic = img;
 		b.onClick.AddListener(onClick);
 		rt.gameObject.AddComponent<M3PressMotion>();
-		Text text = AchievementsPage.NewText("Label", rt, label, 36, filled ? t.Background : t.IconOnGlyph, true, TextAnchor.MiddleCenter);
+		Text text = AchievementsPage.NewText("Label", rt, label, 36, filled ? t.Background : t.OnSelected, true, TextAnchor.MiddleCenter);
 		AchievementsPage.Stretch(text.rectTransform, 16f, 16f, 0f, 0f);
 		return rt;
 	}

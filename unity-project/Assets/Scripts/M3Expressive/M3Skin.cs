@@ -17,6 +17,9 @@ public static class M3Skin
 
 	public static bool Active { get; private set; }
 
+	// The palette of the scheme in use (null for the classic schemes).
+	public static M3Palette Current { get; private set; }
+
 	public static void OnSchemeApplied(ColourSchemeManager mgr, ColourSchemeManager.ColourScheme cs)
 	{
 		StripAdLabels();
@@ -28,6 +31,7 @@ public static class M3Skin
 			return;
 		}
 		M3Palette p = M3Palette.For(cs.schemeName);
+		Current = p;
 		Font emphasis = FindFont("Semibold") ?? FindFont("Bold");
 		Transform canvas = FindCanvas(mgr);
 		HashSet<Button> handled = new HashSet<Button>();
@@ -404,8 +408,10 @@ public static class M3Skin
 		{
 			return;
 		}
-		Color fill = quiet ? new Color(1f, 1f, 1f, 0f) : (Color)p.ErrorContainer;
-		Color ink = quiet ? (Color)p.Primary : (Color)p.OnErrorContainer;
+		// Quiet: transparent text button in the accent. Destructive: the normal tonal button with
+		// error-coloured label and icon (a solid red container clashed with the rest of the UI).
+		Color fill = new Color(1f, 1f, 1f, 0f);
+		Color ink = quiet ? (Color)p.Primary : (Color)p.Error;
 		M3Role role = b.GetComponent<M3Role>();
 		if (role == null)
 		{
@@ -421,11 +427,16 @@ public static class M3Skin
 	// ApplyTheme.Start, which resets button colours the first time a page opens.
 	public static void PaintRole(Button b, Color fill, Color ink, bool quiet)
 	{
-		Color overlay = quiet ? new Color(ink.r, ink.g, ink.b, 0.12f) : Color.Lerp(fill, ink, 0.12f);
+		PaintInk(b, ink);
+		if (!quiet)
+		{
+			return; // destructive keeps the normal button fill
+		}
+		Color overlay = new Color(ink.r, ink.g, ink.b, 0.12f);
 		ColorBlock cb = b.colors;
 		cb.normalColor = fill;
 		cb.selectedColor = fill;
-		cb.highlightedColor = quiet ? overlay : Color.Lerp(fill, ink, 0.08f);
+		cb.highlightedColor = overlay;
 		cb.pressedColor = overlay;
 		cb.colorMultiplier = 1f;
 		b.colors = cb;
@@ -434,6 +445,10 @@ public static class M3Skin
 		{
 			img.color = Color.white; // the colour block above is the fill
 		}
+	}
+
+	private static void PaintInk(Button b, Color ink)
+	{
 		foreach (Text t in b.GetComponentsInChildren<Text>(true))
 		{
 			if (t.font != M3Icon.IconFont)
@@ -446,6 +461,32 @@ public static class M3Skin
 			icon.SetColor(ink);
 		}
 	}
+
+	// Called by ApplyTheme.Start (which runs when a page first opens, after this skin).
+	public static void AfterApplyTheme(ApplyTheme at)
+	{
+		M3Role role = at.GetComponent<M3Role>();
+		if (role != null)
+		{
+			role.Apply();
+		}
+		if (!Active || at.UIType != ApplyTheme._UIType.Page)
+		{
+			return;
+		}
+		// A few inner boxes use the "Page" colour and drew a darker sharp-cornered rectangle on top
+		// of their card. Listed by name: dialogs and covering panels use the same colour on purpose.
+		if (System.Array.IndexOf(InnerBoxes, at.name) >= 0)
+		{
+			Image img = at.GetComponent<Image>();
+			if (img != null)
+			{
+				img.color = new Color(0f, 0f, 0f, 0f);
+			}
+		}
+	}
+
+	private static readonly string[] InnerBoxes = { "QualSpec", "RelationshipOptionsPanel", "ChildrenOptionsPanel" };
 
 	private static string LabelOf(Button b)
 	{
@@ -550,11 +591,9 @@ public static class M3Skin
 				continue;
 			}
 			Button owner = img.GetComponentInParent<Button>(true);
-			Color32 color = p.OnSurfaceVariant;
-			if (owner != null)
-			{
-				color = owner.name == "Age Button" ? p.OnPrimary : p.Primary;
-			}
+			// One accent: icons on ordinary buttons are muted like their labels' surroundings;
+			// only the primary action (Age!) carries an accent-coloured icon.
+			Color32 color = owner != null && owner.name == "Age Button" ? p.OnPrimary : p.OnSurfaceVariant;
 			M3Icon.Apply(img, color);
 		}
 	}
