@@ -124,7 +124,7 @@ public class You : Person
 		}
 		if (!PlayerPrefs.HasKey("regularPlayer"))
 		{
-			EventHandler.instance.GeneralAlert("Tutorial", "Hey! Thanks for checking out InstLife.\n\nThe age button below is the most important button in the game. Tap this to progress through years of your character's life.\n\nEach tab at the top of the screen controls different parts of your life, take some time to have a look at what options are available.\n\nYou can save the game via the 'Settings Menu' -> 'Save Game'.");
+			EventHandler.instance.GeneralAlert("Tutorial", "Hey! Thanks for checking out InstLife.\n\nThe age button below is the most important button in the game. Tap this to progress through years of your character's life.\n\nEach tab in the navigation bar controls different parts of your life, take some time to have a look at what options are available.\n\nYou can save the game via the 'Settings Menu' -> 'Save Game'.");
 			PlayerPrefs.SetInt("regularPlayer", 1);
 		}
 	}

@@ -68,8 +68,9 @@ public class M3EventsFeed : MonoBehaviour
 			return;
 		}
 		ScrollRect sr = eh.events.GetComponentInParent<ScrollRect>(true);
-		if (sr == null || sr.viewport == null)
+		if (sr == null || eh.events.transform.parent == null)
 		{
+			Debug.LogWarning("M3EventsFeed: events log scroll view not found");
 			return;
 		}
 		if (instance == null)
@@ -115,7 +116,8 @@ public class M3EventsFeed : MonoBehaviour
 	private void Build()
 	{
 		feed = (RectTransform)transform;
-		feed.SetParent(scroll.viewport, false);
+		// The scene's ScrollRect has no viewport set; the old list's parent ("Viewport") is the mask.
+		feed.SetParent(scroll.viewport != null ? scroll.viewport : oldContent.parent, false);
 		feed.anchorMin = new Vector2(0f, 1f);
 		feed.anchorMax = new Vector2(1f, 1f);
 		feed.pivot = new Vector2(0.5f, 1f);
@@ -131,6 +133,7 @@ public class M3EventsFeed : MonoBehaviour
 		GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 		regular = FindFont("Regular") ?? (handler.textTemplate != null ? handler.textTemplate.GetComponent<Text>().font : null);
 		strong = FindFont("Semibold") ?? FindFont("Bold") ?? regular;
+		Debug.Log("M3EventsFeed: installed");
 	}
 
 	private void Show(bool on)
