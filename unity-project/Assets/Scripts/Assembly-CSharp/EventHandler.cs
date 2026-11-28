@@ -91,6 +91,7 @@ public class EventHandler : MonoBehaviour
 
 	public void GenericEvent(string eventMessage, bool birth)
 	{
+		LifeTimeline.Record(eventMessage);
 		GameObject gameObject = EventLogTextObjects.Where((GameObject obj) => obj.name == "Page " + section).SingleOrDefault();
 		if (gameObject != null && gameObject.GetComponentInChildren<Text>().text.Length >= 2900)
 		{

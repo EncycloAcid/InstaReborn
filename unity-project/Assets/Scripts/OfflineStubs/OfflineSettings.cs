@@ -32,6 +32,7 @@ public static class OfflineSettings
 			SetLabel(menu, "View Latest Update", "What's New in This Build");
 		}
 		InvestmentsPage.InstallEntry();
+		TimelinePage.InstallEntry();
 		Transform list = settings != null && settings.notchBufferToggle != null ? settings.notchBufferToggle.transform.parent : null;
 		if (list != null)
 		{

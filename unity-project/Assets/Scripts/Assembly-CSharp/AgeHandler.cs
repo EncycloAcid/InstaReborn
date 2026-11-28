@@ -130,6 +130,7 @@ public class AgeHandler : MonoBehaviour
 			EventHandler.instance.AddEventToArray(You.instance.age + " Years Old");
 		}
 		eventsMonitor.updated = false;
+		LifeTimeline.Snapshot();
 		if (You.instance.age >= 7)
 		{
 			Canvas.ForceUpdateCanvases();

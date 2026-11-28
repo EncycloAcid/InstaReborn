@@ -65,6 +65,8 @@ public class SaveHandler : MonoBehaviour
 		saveFormat.obituaryEventList = ObituaryEventsHandler.instance.obituaryEvents;
 		saveFormat.holdings = StockMarket.Holdings;
 		saveFormat.bitcoinPrice = StockMarket.BitcoinPrice;
+		saveFormat.timeline = LifeTimeline.Entries;
+		saveFormat.lifeSnapshots = LifeTimeline.Snapshots;
 		byte[] bytes;
 		using (MemoryStream memory = new MemoryStream())
 		{
@@ -154,6 +156,7 @@ public class SaveHandler : MonoBehaviour
 				YearHandler.instance.InitialUnlockCheck();
 				RealCompanies.FillForYear(JobsHandler.instance, YearHandler.instance.currentYear);
 				StockMarket.Load(saveFormat.holdings, saveFormat.bitcoinPrice, YearHandler.instance.currentYear);
+				LifeTimeline.Load(saveFormat.timeline, saveFormat.lifeSnapshots);
 				You.instance.SetIcon();
 				EducationHandler.instance.GetQualifications();
 				RomanceHandler.instance.PPH.ButtonCheck();

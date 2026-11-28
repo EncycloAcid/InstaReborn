@@ -17,4 +17,10 @@ internal class SaveFormat
 
 	[OptionalField]
 	public double bitcoinPrice;
+
+	[OptionalField]
+	public List<TimelineEntry> timeline;
+
+	[OptionalField]
+	public List<LifeSnapshot> lifeSnapshots;
 }
