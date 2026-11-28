@@ -12,6 +12,7 @@ public class M3WavyProgress : MaskableGraphic
 {
 	public Progressbar Bar;
 	public Color TrackColor;
+	public Color AccentColor;
 	public Text Label;
 
 	private float shown = -1f;   // displayed fraction, eased towards the real one
@@ -19,7 +20,7 @@ public class M3WavyProgress : MaskableGraphic
 
 	private const int CapSegments = 10;
 
-	public static void Install(Progressbar bar, Color track, Color labelColor)
+	public static void Install(Progressbar bar, Color accent, Color track, Color labelColor)
 	{
 		if (bar == null || bar.Type == ProgressbarTypes.Indeterminate)
 		{
@@ -27,7 +28,9 @@ public class M3WavyProgress : MaskableGraphic
 		}
 		if (bar.GetComponentInChildren<M3WavyProgress>(true) != null)
 		{
-			bar.GetComponentInChildren<M3WavyProgress>(true).TrackColor = track;
+			M3WavyProgress existing = bar.GetComponentInChildren<M3WavyProgress>(true);
+			existing.TrackColor = track;
+			existing.AccentColor = accent;
 			return;
 		}
 		// Hide the original visuals but keep them alive for the game's code.
@@ -66,6 +69,7 @@ public class M3WavyProgress : MaskableGraphic
 		M3WavyProgress wave = go.GetComponent<M3WavyProgress>();
 		wave.Bar = bar;
 		wave.TrackColor = track;
+		wave.AccentColor = accent;
 		wave.raycastTarget = false;
 
 		// Value label after the track.
@@ -106,10 +110,22 @@ public class M3WavyProgress : MaskableGraphic
 		shown = shown < 0f ? target : Mathf.Lerp(shown, target, 1f - Mathf.Exp(-Time.unscaledDeltaTime * 10f));
 		if (Mathf.Abs(shown - target) < 0.001f) shown = target;
 		phase += Time.unscaledDeltaTime * 0.45f; // wave travels ~half a wavelength a second
+		// The bar's fill image is usually plain white (tinted elsewhere); use the accent then, and
+		// only follow the fill when the game gave it a real colour (e.g. happiness good/bad).
+		Color c = AccentColor;
 		if (Bar.FullBar != null)
 		{
-			Color c = Bar.FullBar.color;
-			c.a = 1f;
+			Color f = Bar.FullBar.color;
+			float h, sat, v;
+			Color.RGBToHSV(f, out h, out sat, out v);
+			if (sat > 0.15f)
+			{
+				c = f;
+			}
+		}
+		c.a = 1f;
+		if (color != c)
+		{
 			color = c;
 		}
 		if (Label != null)

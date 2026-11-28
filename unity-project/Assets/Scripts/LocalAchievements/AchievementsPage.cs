@@ -255,7 +255,7 @@ public class AchievementsPage : MonoBehaviour
 		root.anchorMin = new Vector2(0f, 0f);
 		root.anchorMax = new Vector2(1f, 0f);
 		root.pivot = new Vector2(0.5f, 0f);
-		float bottom = 236f + M3ScreenFit.BottomInset;
+		float bottom = (M3ScreenFit.BottomReserve > 0f ? M3ScreenFit.BottomReserve + 236f : 236f) + M3ScreenFit.BottomInset;
 		root.offsetMin = new Vector2(Margin, bottom);
 		root.offsetMax = new Vector2(-Margin, bottom + 136f);
 		root.SetAsLastSibling();

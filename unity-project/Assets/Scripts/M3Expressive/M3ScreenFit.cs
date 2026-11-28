@@ -46,6 +46,18 @@ public class M3ScreenFit : MonoBehaviour
 	// Extra nav-bar height (M3 labels under the icons); the main pages start that much lower.
 	public static float NavExtra;
 
+	// M3 Expressive floating navigation bar at the bottom (set by M3Skin for the M3 schemes).
+	public static bool NavAtBottom;
+	public const float FloatSide = 30f;   // gap to the screen sides (~11dp)
+	public const float FloatGap = 22f;    // gap above the gesture bar / screen bottom
+	private const float FloatAbovePages = 18f;
+
+	// Height taken at the bottom by the floating nav bar (0 when the nav is at the top), so
+	// snackbars etc. can sit above it.
+	public static float BottomReserve { get; private set; }
+
+	private RectTransform navShadow;
+
 	// The pages the nav bar switches between (they sit under the nav bar).
 	private static readonly string[] NavPages = { "Agent / Events Page", "Education Page", "Work Page", "Family Page", "Luxury Page", "Personal Page", "Settings Page" };
 	private float navBaseH;
@@ -169,10 +181,19 @@ public class M3ScreenFit : MonoBehaviour
 			{
 				continue;
 			}
-			if (r.anchorMin == Vector2.zero && r.anchorMax == Vector2.one)
+			if (r.anchorMin == Vector2.zero && r.anchorMax == Vector2.one && r != navShadow)
 			{
-				float top = TopInset + (System.Array.IndexOf(NavPages, r.name) >= 0 ? NavExtra : 0f);
-				r.offsetMin = new Vector2(r.offsetMin.x, BottomInset);
+				bool navPage = System.Array.IndexOf(NavPages, r.name) >= 0;
+				float top = TopInset + (navPage ? NavExtra : 0f);
+				float bottom = BottomInset;
+				if (navPage && NavAtBottom && navBar != null)
+				{
+					// The pages were laid out under a top bar of navBaseH: start them that much above
+					// the safe top (the empty band goes off-screen) and end them above the floating bar.
+					top = TopInset - navBaseH;
+					bottom = BottomInset + navBaseH + NavExtra + FloatGap + FloatAbovePages;
+				}
+				r.offsetMin = new Vector2(r.offsetMin.x, bottom);
 				r.offsetMax = new Vector2(r.offsetMax.x, -top);
 			}
 		}
@@ -180,7 +201,14 @@ public class M3ScreenFit : MonoBehaviour
 		{
 			return;
 		}
-		navBar.sizeDelta = new Vector2(navBar.sizeDelta.x, navBaseH + NavExtra);
+		float navH = navBaseH + NavExtra;
+		if (NavAtBottom)
+		{
+			FloatNavBar(navH);
+			return;
+		}
+		BottomReserve = 0f;
+		navBar.sizeDelta = new Vector2(navBar.sizeDelta.x, navH);
 		navBar.anchoredPosition = new Vector2(navBar.anchoredPosition.x, navBaseY - TopInset - NavExtra * 0.5f);
 		if (statusFill == null && TopInset > 0f)
 		{
@@ -203,6 +231,44 @@ public class M3ScreenFit : MonoBehaviour
 			fill.sizeDelta = new Vector2(0f, TopInset + 2f);
 			statusFill.color = navImage != null ? navImage.color : Color.black;
 		}
+	}
+
+	// M3 Expressive floating navigation bar: a rounded bar at the bottom, inset from the sides and
+	// above the gesture bar, with a soft shadow underneath.
+	private void FloatNavBar(float navH)
+	{
+		navBar.anchorMin = new Vector2(0f, 0f);
+		navBar.anchorMax = new Vector2(1f, 0f);
+		navBar.pivot = new Vector2(0.5f, 0f);
+		navBar.offsetMin = new Vector2(FloatSide, navBar.offsetMin.y);
+		navBar.offsetMax = new Vector2(-FloatSide, navBar.offsetMax.y);
+		navBar.sizeDelta = new Vector2(navBar.sizeDelta.x, navH);
+		navBar.anchoredPosition = new Vector2(0f, BottomInset + FloatGap);
+		BottomReserve = navH + FloatGap + FloatAbovePages;
+		if (statusFill != null)
+		{
+			statusFill.gameObject.SetActive(false);
+		}
+		if (navShadow == null)
+		{
+			GameObject go = new GameObject("M3NavShadow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+			go.layer = navBar.gameObject.layer;
+			go.GetComponent<LayoutElement>().ignoreLayout = true;
+			navShadow = (RectTransform)go.transform;
+			navShadow.SetParent(transform, false);
+			navShadow.SetSiblingIndex(navBar.GetSiblingIndex()); // drawn just before (under) the bar
+			Image img = go.GetComponent<Image>();
+			img.raycastTarget = false;
+			img.color = new Color(0f, 0f, 0f, 0.28f);
+			M3Shape.Apply(img, M3Shape.ShapeMode.Radius, 68f);
+		}
+		navShadow.anchorMin = navBar.anchorMin;
+		navShadow.anchorMax = navBar.anchorMax;
+		navShadow.pivot = navBar.pivot;
+		navShadow.offsetMin = new Vector2(FloatSide - 4f, 0f);
+		navShadow.offsetMax = new Vector2(-FloatSide + 4f, 0f);
+		navShadow.sizeDelta = new Vector2(navShadow.sizeDelta.x, navH + 6f);
+		navShadow.anchoredPosition = new Vector2(0f, BottomInset + FloatGap - 9f);
 	}
 
 	// A "page" fills the 1920px design height, pinned to the bottom of its parent.

@@ -25,6 +25,7 @@ public static class M3Skin
 		StripAdLabels();
 		Active = cs != null && M3Palette.IsM3(cs.schemeName);
 		M3ScreenFit.NavExtra = Active ? M3NavIndicator.LabelSpace : 0f; // labelled M3 nav bar is taller
+		M3ScreenFit.NavAtBottom = Active; // M3 Expressive floating nav bar at the bottom
 		M3ScreenFit.Install(FindCanvas(mgr));
 		if (!Active || mgr == null)
 		{
@@ -132,7 +133,7 @@ public static class M3Skin
 		foreach (Progressbar bar in All<Progressbar>())
 		{
 			// M3 Expressive wavy progress indicator over the original bar.
-			M3WavyProgress.Install(bar, p.SecondaryContainer, p.OnSurfaceVariant);
+			M3WavyProgress.Install(bar, p.Primary, p.SecondaryContainer, p.OnSurfaceVariant);
 		}
 
 		// List rows become rounded tiles; the list's own highlight/selection colours carry over.
@@ -217,6 +218,7 @@ public static class M3Skin
 			b.colors = cb;
 			AddPress(b.gameObject);
 		}
+		FloatingNavSurface(nav.GetComponent<Image>(), p);
 		M3NavIndicator indicator = nav.GetComponent<M3NavIndicator>() ?? nav.gameObject.AddComponent<M3NavIndicator>();
 		indicator.Setup(canvas, p);
 	}
@@ -677,9 +679,24 @@ public static class M3Skin
 		}
 	}
 
+	// The floating nav bar: an elevated surface (lighter than the page) with large rounded corners.
+	private static void FloatingNavSurface(Image bar, M3Palette p)
+	{
+		if (bar == null || !M3ScreenFit.NavAtBottom)
+		{
+			return;
+		}
+		M3Shape.Apply(bar, M3Shape.ShapeMode.Radius, 68f);
+		bar.color = p.SurfaceContainerHigh;
+	}
+
 	// Called by ApplyTheme.Start (which runs when a page first opens, after this skin).
 	public static void AfterApplyTheme(ApplyTheme at)
 	{
+		if (Active && Current != null && at.UIType == ApplyTheme._UIType.NavBar)
+		{
+			FloatingNavSurface(at.GetComponent<Image>(), Current); // ApplyTheme just reset its colour
+		}
 		M3Role role = at.GetComponent<M3Role>();
 		if (role != null)
 		{
