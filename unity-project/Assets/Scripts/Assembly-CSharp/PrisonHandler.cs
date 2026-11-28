@@ -215,7 +215,7 @@ public class PrisonHandler : MonoBehaviour
 		}
 		else if (arrestReason.Equals("defecting"))
 		{
-			bribePrice = UnityEngine.Random.Range(1000000, 5000000);
+			bribePrice = Economy.Price(UnityEngine.Random.Range(1000000, 5000000));
 			bribeChance = "Low";
 		}
 		else

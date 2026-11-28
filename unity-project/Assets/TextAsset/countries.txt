@@ -1,4 +1,8 @@
 <!--- Mostly self-explanatory -->
+<!--- Refreshed for the offline rebuild (approximate, rounded): population ~2024, gdp in US$ (2023),
+      avgCountryIncome = 0.6 x GNI per capita (2023 US$) converted to the game's 2018 price base (Economy.cs inflates it
+      to the in-game year). governmentType Dictatorship = clearly authoritarian regimes (e.g. EIU Democracy Index).
+      Retirement ages updated for recent reforms in ~18 countries. -->
 <!--- landLocked data: https://geolounge.com/landLocked-countries/ -->
 <!--- maximumRichterScale data: https://earthquaketrack.com -->
 <!--- armySizePerCapita data: https://en.wikipedia.org/wiki/List_of_countries_by_number_of_military_and_paramilitary_personnel -->
@@ -7,7 +11,7 @@
   <!--- China -->
   <country>
     <name>China</name>
-    <population>1409517397</population>
+    <population>1419000000</population>
     <areaKM>9596961</areaKM>
     <nationality>Chinese</nationality>
     <capital>Beijing</capital>
@@ -15,17 +19,17 @@
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 	  
-    <gdp>11800000000000</gdp>
-    <avgCountryIncome>4755</avgCountryIncome>
+    <gdp>17795000000000</gdp>
+    <avgCountryIncome>6626</avgCountryIncome>
     
-    <governmentType>Democracy</governmentType>
+    <governmentType>Dictatorship</governmentType>
     <rogueState>False</rogueState>
 
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>60</retirementAgeMale>
-    <retirementAgeFemale>55</retirementAgeFemale>
+    <retirementAgeMale>63</retirementAgeMale>
+    <retirementAgeFemale>58</retirementAgeFemale>
     <drivingAge>18</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -485,15 +489,15 @@
   <!--- India -->
   <country>
     <name>India</name>
-    <population>1324171354</population>
+    <population>1450900000</population>
     <areaKM>3287263</areaKM>
     <nationality>Indian</nationality>
     <capital>New Delhi</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>2400000000000</gdp>
-    <avgCountryIncome>616</avgCountryIncome>
+    <gdp>3550000000000</gdp>
+    <avgCountryIncome>1256</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -590,15 +594,15 @@
   <!--- United States -->
   <country>
     <name>United States</name>
-    <population>325365189</population>
+    <population>345400000</population>
     <areaKM>3796742</areaKM>
     <nationality>American</nationality>
     <capital>Washington, D.C.</capital>
     <continent>North America</continent>
     <landLocked>False</landLocked>
     
-    <gdp>18500000000000</gdp>
-    <avgCountryIncome>50756</avgCountryIncome>
+    <gdp>27361000000000</gdp>
+    <avgCountryIncome>39705</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -606,8 +610,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
     
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>65</retirementAgeFemale>
+    <retirementAgeMale>67</retirementAgeMale>
+    <retirementAgeFemale>67</retirementAgeFemale>
     <drivingAge>17</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -1002,15 +1006,15 @@
   <!--- Indonesia -->
   <country>
     <name>Indonesia</name>
-    <population>261115456</population>
+    <population>283500000</population>
     <areaKM>1904569</areaKM>
     <nationality>Indonesian</nationality>
     <capital>Jakarta</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>1020000000000</gdp>
-    <avgCountryIncome>14411</avgCountryIncome>
+    <gdp>1371000000000</gdp>
+    <avgCountryIncome>2408</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -1113,15 +1117,15 @@
   <!--- Brazil -->
   <country>
     <name>Brazil</name>
-    <population>208064000</population>
+    <population>211900000</population>
     <areaKM>8515767</areaKM>
     <nationality>Brazilian</nationality>
     <capital>Brasília</capital>
     <continent>South America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>2100000000000</gdp>
-    <avgCountryIncome>8146</avgCountryIncome>
+    <gdp>2174000000000</gdp>
+    <avgCountryIncome>4485</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -1208,15 +1212,15 @@
   <!--- England -->
   <country>
     <name>England</name>
-    <population>54786300</population>
+    <population>57700000</population>
     <areaKM>130279</areaKM>
     <nationality>English</nationality>
     <capital>London</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>1430000000000</gdp>
-    <avgCountryIncome>27195</avgCountryIncome>
+    <gdp>2870000000000</gdp>
+    <avgCountryIncome>24723</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -1224,8 +1228,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>True</doubleBarrel>
 
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>65</retirementAgeFemale>
+    <retirementAgeMale>66</retirementAgeMale>
+    <retirementAgeFemale>66</retirementAgeFemale>
     <drivingAge>17</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -1358,15 +1362,15 @@
   <!--- Wales -->
   <country>
     <name>Wales</name>
-    <population>3063456</population>
+    <population>3160000</population>
     <areaKM>20779</areaKM>
     <nationality>Welsh</nationality>
     <capital>Cardiff</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>54000000000</gdp>
-    <avgCountryIncome>19458</avgCountryIncome>
+    <gdp>106000000000</gdp>
+    <avgCountryIncome>18789</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -1374,8 +1378,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>65</retirementAgeFemale>
+    <retirementAgeMale>66</retirementAgeMale>
+    <retirementAgeFemale>66</retirementAgeFemale>
     <drivingAge>17</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -1477,15 +1481,15 @@
   <!--- Argentina -->
   <country>
     <name>Argentina</name>
-    <population>43850000</population>
+    <population>45700000</population>
     <areaKM>2780000</areaKM>
     <nationality>Argentine</nationality>
     <capital>Buenos Aires</capital>
     <continent>South America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>546000000000</gdp>
-    <avgCountryIncome>3872</avgCountryIncome>
+    <gdp>641000000000</gdp>
+    <avgCountryIncome>6191</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -1597,15 +1601,15 @@
   <!--- Poland -->
   <country>
     <name>Poland</name>
-    <population>37950000</population>
+    <population>37600000</population>
     <areaKM>312679</areaKM>
     <nationality>Polish</nationality>
     <capital>Warsaw</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>469500000000</gdp>
-    <avgCountryIncome>17820</avgCountryIncome>
+    <gdp>809000000000</gdp>
+    <avgCountryIncome>9869</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -1718,15 +1722,15 @@
   <!--- Scotland -->
   <country>
       <name>Scotland</name>
-      <population>5404700</population>
+      <population>5490000</population>
       <areaKM>77933</areaKM>
       <nationality>Scottish</nationality>
       <capital>Edinburgh</capital>
       <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-      <gdp>245000000000</gdp>
-      <avgCountryIncome>22918</avgCountryIncome>
+      <gdp>271000000000</gdp>
+      <avgCountryIncome>22250</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -1734,8 +1738,8 @@
     <reversedName>False</reversedName>
       <doubleBarrel>False</doubleBarrel>
 
-      <retirementAgeMale>65</retirementAgeMale>
-      <retirementAgeFemale>65</retirementAgeFemale>
+      <retirementAgeMale>66</retirementAgeMale>
+      <retirementAgeFemale>66</retirementAgeFemale>
       <drivingAge>17</drivingAge>
 
       <allowProstitution>False</allowProstitution>
@@ -1835,15 +1839,15 @@
   <!--- Nothern Ireland -->
   <country>
       <name>Northern Ireland</name>
-      <population>1870451</population>
+      <population>1920000</population>
       <areaKM>14130</areaKM>
       <nationality>Northern Irish</nationality>
       <capital>Belfast</capital>
       <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-      <gdp>42000000000</gdp>
-      <avgCountryIncome>21836</avgCountryIncome>
+      <gdp>70000000000</gdp>
+      <avgCountryIncome>18789</avgCountryIncome>
 
       <governmentType>Democracy</governmentType>
       <rogueState>False</rogueState>
@@ -1851,8 +1855,8 @@
       <reversedName>False</reversedName>
       <doubleBarrel>False</doubleBarrel>
 
-      <retirementAgeMale>65</retirementAgeMale>
-      <retirementAgeFemale>65</retirementAgeFemale>
+      <retirementAgeMale>66</retirementAgeMale>
+      <retirementAgeFemale>66</retirementAgeFemale>
       <drivingAge>17</drivingAge>
 
       <allowProstitution>False</allowProstitution>
@@ -1951,15 +1955,15 @@
   <!--- Ireland -->
     <country>
       <name>Ireland</name>
-      <population>4761865</population>
+      <population>5260000</population>
       <areaKM>70273</areaKM>
       <nationality>Irish</nationality>
       <capital>Dublin</capital>
       <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-      <gdp>294000000000</gdp>
-      <avgCountryIncome>26800</avgCountryIncome>
+      <gdp>545000000000</gdp>
+      <avgCountryIncome>40051</avgCountryIncome>
 
       <governmentType>Democracy</governmentType>
       <rogueState>False</rogueState>
@@ -1967,8 +1971,8 @@
       <reversedName>False</reversedName>
       <doubleBarrel>False</doubleBarrel>
 
-      <retirementAgeMale>65</retirementAgeMale>
-      <retirementAgeFemale>65</retirementAgeFemale>
+      <retirementAgeMale>66</retirementAgeMale>
+      <retirementAgeFemale>66</retirementAgeFemale>
       <drivingAge>17</drivingAge>
 
       <allowProstitution>False</allowProstitution>
@@ -2085,15 +2089,15 @@
   <!--- Canada -->
   <country>
       <name>Canada</name>
-      <population>35151728</population>
+      <population>41300000</population>
       <areaKM>9984670</areaKM>
       <nationality>Canadian</nationality>
       <capital>Ottawa</capital>
       <continent>North America</continent>
     <landLocked>False</landLocked>
 
-      <gdp>1520000000000</gdp>
-      <avgCountryIncome>50000</avgCountryIncome>
+      <gdp>2140000000000</gdp>
+      <avgCountryIncome>26522</avgCountryIncome>
 
       <governmentType>Democracy</governmentType>
       <rogueState>False</rogueState>
@@ -2220,15 +2224,15 @@
   <!--- Germany -->
   <country>
     <name>Germany</name>
-    <population>82175700</population>
+    <population>84600000</population>
     <areaKM>357168</areaKM>
     <nationality>German</nationality>
     <capital>Berlin</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>3460000000000</gdp>
-    <avgCountryIncome>53000</avgCountryIncome>
+    <gdp>4526000000000</gdp>
+    <avgCountryIncome>27012</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -2236,8 +2240,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>65</retirementAgeFemale>
+    <retirementAgeMale>67</retirementAgeMale>
+    <retirementAgeFemale>67</retirementAgeFemale>
     <drivingAge>17</drivingAge>
 
     <allowProstitution>True</allowProstitution>
@@ -2374,15 +2378,15 @@
   <!--- Australia -->
   <country>
     <name>Australia</name>
-    <population>24675900</population>
+    <population>27200000</population>
     <areaKM>7692024</areaKM>
     <nationality>Australian</nationality>
     <capital>Canberra</capital>
     <continent>Oceania</continent>
     <landLocked>False</landLocked>
 
-    <gdp>1250000000000</gdp>
-    <avgCountryIncome>61220</avgCountryIncome>
+    <gdp>1724000000000</gdp>
+    <avgCountryIncome>31912</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -2390,8 +2394,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>65</retirementAgeFemale>
+    <retirementAgeMale>67</retirementAgeMale>
+    <retirementAgeFemale>67</retirementAgeFemale>
     <drivingAge>17</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -2510,15 +2514,15 @@
   <!--- Italy -->
   <country>
     <name>Italy</name>
-    <population>60589445</population>
+    <population>59000000</population>
     <areaKM>301338</areaKM>
     <nationality>Italian</nationality>
     <capital>Rome</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>1850000000000</gdp>
-    <avgCountryIncome>36000</avgCountryIncome>
+    <gdp>2255000000000</gdp>
+    <avgCountryIncome>18938</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -2526,8 +2530,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>65</retirementAgeFemale>
+    <retirementAgeMale>67</retirementAgeMale>
+    <retirementAgeFemale>67</retirementAgeFemale>
     <drivingAge>18</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -2656,15 +2660,15 @@
   <!--- Denmark -->
   <country>
     <name>Denmark</name>
-    <population>5748769</population>
+    <population>5980000</population>
     <areaKM>42931</areaKM>
     <nationality>Danish</nationality>
     <capital>Copenhagen</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>302000000000</gdp>
-    <avgCountryIncome>74000</avgCountryIncome>
+    <gdp>404000000000</gdp>
+    <avgCountryIncome>36575</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -2672,8 +2676,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>60</retirementAgeFemale>
+    <retirementAgeMale>67</retirementAgeMale>
+    <retirementAgeFemale>67</retirementAgeFemale>
     <drivingAge>18</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -2807,15 +2811,15 @@
   <!--- France -->
   <country>
     <name>France</name>
-    <population>66991000</population>
+    <population>68400000</population>
     <areaKM>640679</areaKM>
     <nationality>French</nationality>
     <capital>Paris</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>246000000000</gdp>
-    <avgCountryIncome>31597</avgCountryIncome>
+    <gdp>3031000000000</gdp>
+    <avgCountryIncome>22710</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -2823,8 +2827,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>67</retirementAgeMale>
-    <retirementAgeFemale>67</retirementAgeFemale>
+    <retirementAgeMale>64</retirementAgeMale>
+    <retirementAgeFemale>64</retirementAgeFemale>
     <drivingAge>18</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -2939,15 +2943,15 @@
   <!--- Netherlands -->
   <country>
     <name>Netherlands</name>
-    <population>17116281</population>
+    <population>17900000</population>
     <areaKM>41543</areaKM>
     <nationality>Dutch</nationality>
     <capital>Amsterdam</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>76200000000</gdp>
-    <avgCountryIncome>35483</avgCountryIncome>
+    <gdp>1118000000000</gdp>
+    <avgCountryIncome>29781</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -2955,8 +2959,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>65</retirementAgeMale>
-    <retirementAgeFemale>65</retirementAgeFemale>
+    <retirementAgeMale>67</retirementAgeMale>
+    <retirementAgeFemale>67</retirementAgeFemale>
     <drivingAge>17</drivingAge>
 
     <allowProstitution>True</allowProstitution>
@@ -3070,15 +3074,15 @@
   <!--- Portugal -->
   <country>
     <name>Portugal</name>
-    <population>10310921</population>
+    <population>10600000</population>
     <areaKM>92212</areaKM>
     <nationality>Portuguese</nationality>
     <capital>Lisbon</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>211000000000</gdp>
-    <avgCountryIncome>16572</avgCountryIncome>
+    <gdp>288000000000</gdp>
+    <avgCountryIncome>12989</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -3205,24 +3209,24 @@
   <!--- Russia -->
   <country>
     <name>Russia</name>
-    <population>144463451</population>
+    <population>144800000</population>
     <areaKM>17075200</areaKM>
     <nationality>Russian</nationality>
     <capital>Moscow</capital>
     <continent>Russia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>1500000000000</gdp>
-    <avgCountryIncome>5244</avgCountryIncome>
+    <gdp>2021000000000</gdp>
+    <avgCountryIncome>7046</avgCountryIncome>
 
-    <governmentType>Democracy</governmentType>
+    <governmentType>Dictatorship</governmentType>
     <rogueState>False</rogueState>
 
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>60</retirementAgeMale>
-    <retirementAgeFemale>55</retirementAgeFemale>
+    <retirementAgeMale>65</retirementAgeMale>
+    <retirementAgeFemale>60</retirementAgeFemale>
     <drivingAge>18</drivingAge>
 
     <allowProstitution>True</allowProstitution>
@@ -3346,15 +3350,15 @@
   <!--- Nigeria -->
   <country>
     <name>Nigeria</name>
-    <population>185989640</population>
+    <population>232700000</population>
     <areaKM>923768</areaKM>
     <nationality>Nigerian</nationality>
     <capital>Abuja</capital>
     <continent>Africa</continent>
     <landLocked>False</landLocked>
 
-    <gdp>484000000000000</gdp>
-    <avgCountryIncome>5760</avgCountryIncome>
+    <gdp>363000000000</gdp>
+    <avgCountryIncome>954</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -3431,15 +3435,15 @@
   <!--- Ghana -->
   <country>
     <name>Ghana</name>
-    <population>27043093</population>
+    <population>34400000</population>
     <areaKM>239567</areaKM>
     <nationality>Ghanaian</nationality>
     <capital>Accra</capital>
     <continent>Africa</continent>
     <landLocked>False</landLocked>
 
-    <gdp>116000000000</gdp>
-    <avgCountryIncome>7423</avgCountryIncome>
+    <gdp>76000000000</gdp>
+    <avgCountryIncome>1167</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -3520,15 +3524,15 @@
  <!--- North Korea -->
   <country>
     <name>North Korea</name>
-    <population>25370000</population>
+    <population>26500000</population>
     <areaKM>120540</areaKM>
     <nationality>North Korean</nationality>
     <capital>Pyongyang</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>12380000000</gdp>
-    <avgCountryIncome>2000</avgCountryIncome>
+    <gdp>28000000000</gdp>
+    <avgCountryIncome>593</avgCountryIncome>
     
     <governmentType>Dictatorship</governmentType>
     <rogueState>True</rogueState>
@@ -3602,15 +3606,15 @@
  <!--- South Korea -->
   <country>
     <name>South Korea</name>
-    <population>51250000</population>
+    <population>51700000</population>
     <areaKM>100210</areaKM>
     <nationality>South Korean</nationality>
     <capital>Seoul</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>1411000000000</gdp>
-    <avgCountryIncome>19372</avgCountryIncome>
+    <gdp>1713000000000</gdp>
+    <avgCountryIncome>17548</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -3697,15 +3701,15 @@
  <!--- Japan -->
   <country>
     <name>Japan</name>
-    <population>127000000</population>
+    <population>123800000</population>
     <areaKM>377962</areaKM>
     <nationality>Japanese</nationality>
     <capital>Tokyo</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>4939000000000</gdp>
-    <avgCountryIncome>27000</avgCountryIncome>
+    <gdp>4213000000000</gdp>
+    <avgCountryIncome>19299</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -3713,8 +3717,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>62</retirementAgeMale>
-    <retirementAgeFemale>62</retirementAgeFemale>
+    <retirementAgeMale>65</retirementAgeMale>
+    <retirementAgeFemale>65</retirementAgeFemale>
     <drivingAge>18</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -3792,15 +3796,15 @@
  <!--- Spain -->
   <country>
     <name>Spain</name>
-    <population>46560000</population>
+    <population>48600000</population>
     <areaKM>505990</areaKM>
     <nationality>Spanish</nationality>
     <capital>Madrid</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>1232000000000</gdp>
-    <avgCountryIncome>15816</avgCountryIncome>
+    <gdp>1620000000000</gdp>
+    <avgCountryIncome>16169</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -3808,8 +3812,8 @@
     <reversedName>False</reversedName>
     <doubleBarrel>False</doubleBarrel>
 
-    <retirementAgeMale>62</retirementAgeMale>
-    <retirementAgeFemale>62</retirementAgeFemale>
+    <retirementAgeMale>66</retirementAgeMale>
+    <retirementAgeFemale>66</retirementAgeFemale>
     <drivingAge>18</drivingAge>
 
     <allowProstitution>False</allowProstitution>
@@ -3887,15 +3891,15 @@
 <!--- Turkey -->
   <country>
     <name>Turkey</name>
-    <population>79510000</population>
+    <population>87500000</population>
     <areaKM>783562</areaKM>
     <nationality>Turkish</nationality>
     <capital>Ankara</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>857700000000</gdp>
-    <avgCountryIncome>18148</avgCountryIncome>
+    <gdp>1108000000000</gdp>
+    <avgCountryIncome>5953</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4007,15 +4011,15 @@
 	  <!--- Sweden -->
   <country>
     <name>Sweden</name>
-    <population>9903000</population>
+    <population>10600000</population>
     <areaKM>447435</areaKM>
     <nationality>Swedish</nationality>
     <capital>Stockholm</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>511000000000</gdp>
-    <avgCountryIncome>30000</avgCountryIncome>
+    <gdp>584000000000</gdp>
+    <avgCountryIncome>30028</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4101,15 +4105,15 @@
   <!--- Mexico -->
   <country>
     <name>Mexico</name>
-    <population>127500000</population>
+    <population>130900000</population>
     <areaKM>1964000</areaKM>
     <nationality>Mexican</nationality>
     <capital>Mexico City</capital>
     <continent>North America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>8201000000</gdp>
-    <avgCountryIncome>10116</avgCountryIncome>
+    <gdp>1789000000000</gdp>
+    <avgCountryIncome>5983</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4195,15 +4199,15 @@
  <!--- New Zealand -->
   <country>
     <name>New Zealand</name>
-    <population>4693000</population>
+    <population>5300000</population>
     <areaKM>268021</areaKM>
     <nationality>Kiwi</nationality>
     <capital>Wellington</capital>
     <continent>Oceania</continent>
     <landLocked>False</landLocked>
 
-    <gdp>185000000000</gdp>
-    <avgCountryIncome>49000</avgCountryIncome>
+    <gdp>253000000000</gdp>
+    <avgCountryIncome>24149</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4286,15 +4290,15 @@
     <!--- Israel -->
   <country>
     <name>Israel</name>
-    <population>8547000</population>
+    <population>9900000</population>
     <areaKM>20770</areaKM>
     <nationality>Israeli</nationality>
     <capital>Jerusalem</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>318700000000</gdp>
-    <avgCountryIncome>30864</avgCountryIncome>
+    <gdp>509000000000</gdp>
+    <avgCountryIncome>26023</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4380,17 +4384,17 @@
   <!--- Afghanistan -->
   <country>
     <name>Afghanistan</name>
-    <population>34660000</population>
+    <population>42600000</population>
     <areaKM>652864</areaKM>
     <nationality>Afghan</nationality>
     <capital>Kabul</capital>
     <continent>Asia</continent>
     <landLocked>True</landLocked>
 
-    <gdp>19470000000</gdp>
-    <avgCountryIncome>410</avgCountryIncome>
+    <gdp>17000000000</gdp>
+    <avgCountryIncome>188</avgCountryIncome>
     
-    <governmentType>Democracy</governmentType>
+    <governmentType>Dictatorship</governmentType>
     <rogueState>False</rogueState>
 
     <reversedName>False</reversedName>
@@ -4474,15 +4478,15 @@
   <!--- Hungary -->
   <country>
     <name>Hungary</name>
-    <population>9818000</population>
+    <population>9600000</population>
     <areaKM>93030</areaKM>
     <nationality>Hungarian</nationality>
     <capital>Budapest</capital>
     <continent>Europe</continent>
     <landLocked>True</landLocked>
 
-    <gdp>124300000000</gdp>
-    <avgCountryIncome>16821</avgCountryIncome>
+    <gdp>212000000000</gdp>
+    <avgCountryIncome>10235</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4567,15 +4571,15 @@
 
 <country>
     <name>South Africa</name>
-    <population>55910000</population>
+    <population>64000000</population>
     <areaKM>1220000</areaKM>
     <nationality>South African</nationality>
     <capital>Cape Town</capital>
     <continent>Africa</continent>
     <landLocked>False</landLocked>
 
-    <gdp>294800000000</gdp>
-    <avgCountryIncome>28000</avgCountryIncome>
+    <gdp>377000000000</gdp>
+    <avgCountryIncome>3352</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4660,15 +4664,15 @@
 	
   <country>
     <name>Czech Republic</name>
-    <population>10560000</population>
+    <population>10900000</population>
     <areaKM>78866</areaKM>
     <nationality>Czech</nationality>
     <capital>Prague</capital>
     <continent>Europe</continent>
     <landLocked>True</landLocked>
 
-    <gdp>192900000000</gdp>
-    <avgCountryIncome>25000</avgCountryIncome>
+    <gdp>330000000000</gdp>
+    <avgCountryIncome>13731</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4754,15 +4758,15 @@
 <!--- Finland -->
   <country>
     <name>Finland</name>
-    <population>5495000</population>
+    <population>5600000</population>
     <areaKM>338424</areaKM>
     <nationality>Finnish</nationality>
     <capital>Helsinki</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>236800000000</gdp>
-    <avgCountryIncome>35000</avgCountryIncome>
+    <gdp>300000000000</gdp>
+    <avgCountryIncome>26874</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4848,15 +4852,15 @@
 <!--- Greece -->
   <country>
     <name>Greece</name>
-    <population>10750000</population>
+    <population>10400000</population>
     <areaKM>131957</areaKM>
     <nationality>Greek</nationality>
     <capital>Athens</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>194600000000</gdp>
-    <avgCountryIncome>11640</avgCountryIncome>
+    <gdp>243000000000</gdp>
+    <avgCountryIncome>10749</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -4942,15 +4946,15 @@
 	<!--- Romania -->
   <country>
     <name>Romania</name>
-    <population>19710000</population>
+    <population>19000000</population>
     <areaKM>238397</areaKM>
     <nationality>Romanian</nationality>
     <capital>Bucharest</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>23709349</gdp>
-    <avgCountryIncome>7560</avgCountryIncome>
+    <gdp>351000000000</gdp>
+    <avgCountryIncome>8490</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5036,15 +5040,15 @@
 	<!--- Lithuania -->
   <country>
     <name>Lithuania</name>
-    <population>2872000</population>
+    <population>2870000</population>
     <areaKM>65300</areaKM>
     <nationality>Lithuanian</nationality>
     <capital>Vilnius</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>14879</gdp>
-    <avgCountryIncome>10212</avgCountryIncome>
+    <gdp>79000000000</gdp>
+    <avgCountryIncome>12154</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5130,17 +5134,17 @@
 	<!--- Cuba -->
   <country>
     <name>Cuba</name>
-    <population>11480000</population>
+    <population>11000000</population>
     <areaKM>109884</areaKM>
     <nationality>Cuban</nationality>
     <capital>Havana</capital>
     <continent>North America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>87130000000</gdp>
-    <avgCountryIncome>360</avgCountryIncome>
+    <gdp>107000000000</gdp>
+    <avgCountryIncome>3956</avgCountryIncome>
     
-    <governmentType>Democracy</governmentType>
+    <governmentType>Dictatorship</governmentType>
     <rogueState>False</rogueState>
 
     <reversedName>False</reversedName>
@@ -5224,15 +5228,15 @@
 <!--- Chile -->
   <country>
     <name>Chile</name>
-    <population>17910000</population>
+    <population>19800000</population>
     <areaKM>756102</areaKM>
     <nationality>Chilean</nationality>
     <capital>Santiago</capital>
     <continent>South America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>247000000000</gdp>
-    <avgCountryIncome>10332</avgCountryIncome>
+    <gdp>336000000000</gdp>
+    <avgCountryIncome>7857</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5318,15 +5322,15 @@
 	<!--- Bahamas -->
   <country>
     <name>Bahamas</name>
-    <population>391232</population>
+    <population>400000</population>
     <areaKM>13878</areaKM>
     <nationality>Bahamian</nationality>
     <capital>Nassau</capital>
     <continent>North America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>9047000000</gdp>
-    <avgCountryIncome>21280</avgCountryIncome>
+    <gdp>14300000000</gdp>
+    <avgCountryIncome>16208</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5412,15 +5416,15 @@
 	  <!--- Haiti -->
   <country>
     <name>Haiti</name>
-    <population>10085000</population>
+    <population>11800000</population>
     <areaKM>27750</areaKM>
     <nationality>Haitian</nationality>
     <capital>Port-au-Prince</capital>
     <continent>North America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>8000230000</gdp>
-    <avgCountryIncome>409</avgCountryIncome>
+    <gdp>19800000000</gdp>
+    <avgCountryIncome>796</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5547,15 +5551,15 @@
 	  <!--- Costa Rica -->
   <country>
     <name>Costa Rica</name>
-    <population>4857000</population>
+    <population>5130000</population>
     <areaKM>51100</areaKM>
     <nationality>Costa Rican</nationality>
     <capital>San José</capital>
     <continent>North America</continent>
     <landLocked>False</landLocked>
 
-    <gdp>12880000000</gdp>
-    <avgCountryIncome>6810</avgCountryIncome>
+    <gdp>86000000000</gdp>
+    <avgCountryIncome>7095</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5640,15 +5644,15 @@
 	  <!--- Armenia -->
   <country>
     <name>Armenia</name>
-    <population>2925000</population>
+    <population>3000000</population>
     <areaKM>29743</areaKM>
     <nationality>Armenian</nationality>
     <capital>Yerevan</capital>
     <continent>Asia</continent>
     <landLocked>True</landLocked>
 
-    <gdp>10550000000</gdp>
-    <avgCountryIncome>1412</avgCountryIncome>
+    <gdp>24200000000</gdp>
+    <avgCountryIncome>3402</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5734,17 +5738,17 @@
 	  <!--- Vietnam -->
   <country>
     <name>Vietnam</name>
-    <population>92700000</population>
+    <population>100900000</population>
     <areaKM>331210</areaKM>
     <nationality>Vietnamese</nationality>
     <capital>Hanoi</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>202600000000</gdp>
-    <avgCountryIncome>1776</avgCountryIncome>
+    <gdp>430000000000</gdp>
+    <avgCountryIncome>2067</avgCountryIncome>
     
-    <governmentType>Democracy</governmentType>
+    <governmentType>Dictatorship</governmentType>
     <rogueState>False</rogueState>
 
     <reversedName>False</reversedName>
@@ -5828,15 +5832,15 @@
 <!--- Morocco -->
   <country>
     <name>Morocco</name>
-    <population>35280000</population>
+    <population>37800000</population>
     <areaKM>446550</areaKM>
     <nationality>Moroccan</nationality>
     <capital>Rabat</capital>
     <continent>Africa</continent>
     <landLocked>False</landLocked>
 
-    <gdp>101400000000</gdp>
-    <avgCountryIncome>4200</avgCountryIncome>
+    <gdp>141000000000</gdp>
+    <avgCountryIncome>1928</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -5922,17 +5926,17 @@
 	<!--- Egypt -->
   <country>
     <name>Egypt</name>
-    <population>95690000</population>
+    <population>116500000</population>
     <areaKM>1010000</areaKM>
     <nationality>Egyptian</nationality>
     <capital>Cairo</capital>
     <continent>North Africa</continent>
     <landLocked>False</landLocked>
 
-    <gdp>336300000000</gdp>
-    <avgCountryIncome>3600</avgCountryIncome>
+    <gdp>396000000000</gdp>
+    <avgCountryIncome>2077</avgCountryIncome>
     
-    <governmentType>Democracy</governmentType>
+    <governmentType>Dictatorship</governmentType>
     <rogueState>False</rogueState>
 
     <reversedName>False</reversedName>
@@ -6016,15 +6020,15 @@
 <!--- Thailand -->
   <country>
     <name>Thailand</name>
-    <population>65860000</population>
+    <population>71700000</population>
     <areaKM>513120</areaKM>
     <nationality>Thai</nationality>
     <capital>Bangkok</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>406800000000</gdp>
-    <avgCountryIncome>8200</avgCountryIncome>
+    <gdp>515000000000</gdp>
+    <avgCountryIncome>3550</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6110,15 +6114,15 @@
 	<!--- Singapore -->
   <country>
     <name>Singapore</name>
-    <population>5607000</population>
+    <population>5900000</population>
     <areaKM>720</areaKM>
     <nationality>Singaporean</nationality>
     <capital>Singapore</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>297000000000</gdp>
-    <avgCountryIncome>43964</avgCountryIncome>
+    <gdp>501000000000</gdp>
+    <avgCountryIncome>34903</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6205,15 +6209,15 @@
 	<!--- Zambia -->
   <country>
     <name>Zambia</name>
-    <population>16590000</population>
+    <population>21300000</population>
     <areaKM>752618</areaKM>
     <nationality>Zambian</nationality>
     <capital>Lusaka</capital>
     <continent>Africa</continent>
     <landLocked>True</landLocked>
 
-    <gdp>19550000000</gdp>
-    <avgCountryIncome>1</avgCountryIncome>
+    <gdp>27600000000</gdp>
+    <avgCountryIncome>643</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6300,15 +6304,15 @@
 <!--- Slovenia -->
   <country>
     <name>Slovenia</name>
-    <population>2065000</population>
+    <population>2120000</population>
     <areaKM>20273</areaKM>
     <nationality>Slovene</nationality>
     <capital>Ljubljana</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>43000000000</gdp>
-    <avgCountryIncome>25080</avgCountryIncome>
+    <gdp>69000000000</gdp>
+    <avgCountryIncome>15328</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6395,15 +6399,15 @@
 	<!--- Cyprus -->
   <country>
     <name>Cyprus</name>
-    <population>1170000</population>
+    <population>1360000</population>
     <areaKM>9251</areaKM>
     <nationality>Cypriot</nationality>
     <capital>Nicosia</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>19800000000</gdp>
-    <avgCountryIncome>1601</avgCountryIncome>
+    <gdp>32000000000</gdp>
+    <avgCountryIncome>16317</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6488,15 +6492,15 @@
 	<!--- Norway -->
   <country>
     <name>Norway</name>
-    <population>5233000</population>
+    <population>5570000</population>
     <areaKM>385203</areaKM>
     <nationality>Norwegian</nationality>
     <capital>Oslo</capital>
     <continent>Europe</continent>
     <landLocked>False</landLocked>
 
-    <gdp>370600000000</gdp>
-    <avgCountryIncome>18630</avgCountryIncome>
+    <gdp>486000000000</gdp>
+    <avgCountryIncome>44006</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6636,15 +6640,15 @@
 	<!--- Serbia -->
   <country>
     <name>Serbia</name>
-    <population>7057000</population>
+    <population>6600000</population>
     <areaKM>88361</areaKM>
     <nationality>Serbian</nationality>
     <capital>Belgrade</capital>
     <continent>Europe</continent>
     <landLocked>True</landLocked>
 
-    <gdp>37750000000</gdp>
-    <avgCountryIncome>4727</avgCountryIncome>
+    <gdp>75000000000</gdp>
+    <avgCountryIncome>5276</avgCountryIncome>
     
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6733,15 +6737,15 @@
   <!--- Philippines -->
   <country>
     <name>Philippines</name>
-    <population>103300000</population>
+    <population>115800000</population>
     <areaKM>300000</areaKM>
     <nationality>Filipino</nationality>
     <capital>Manila</capital>
     <continent>Asia</continent>
     <landLocked>False</landLocked>
 
-    <gdp>304900000000</gdp>
-    <avgCountryIncome>14548</avgCountryIncome>
+    <gdp>437000000000</gdp>
+    <avgCountryIncome>2092</avgCountryIncome>
 
     <governmentType>Democracy</governmentType>
     <rogueState>False</rogueState>
@@ -6868,15 +6872,15 @@
 
 <country>
  <name>Bulgaria</name>
- <population>7048000</population>
+ <population>6400000</population>
  <areaKM>110993</areaKM>
  <nationality>Bulgarian</nationality>
  <capital>Sofia</capital>
  <continent>Europe</continent>
  <landLocked>False</landLocked>
 
-<gdp>152000000000</gdp>
- <avgCountryIncome>21570</avgCountryIncome>
+<gdp>102000000000</gdp>
+ <avgCountryIncome>7150</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -6934,15 +6938,15 @@
   
 <country>
  <name>Pakistan</name>
- <population>212742631</population>
+ <population>251300000</population>
  <areaKM>881913</areaKM>
  <nationality>Pakistani</nationality>
  <capital>Islamabad</capital>
  <continent>Asia</continent>
  <landLocked>False</landLocked>
 
-<gdp>283700000000</gdp>
- <avgCountryIncome>463</avgCountryIncome>
+<gdp>338000000000</gdp>
+ <avgCountryIncome>742</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -6999,15 +7003,15 @@
 
 <country>
  <name>Switzerland</name>
- <population>8417700</population>
+ <population>8920000</population>
  <areaKM>41285</areaKM>
  <nationality>Swiss</nationality>
  <capital>Bern</capital>
  <continent>Europe</continent>
  <landLocked>True</landLocked>
 
-<gdp>659800000000</gdp>
- <avgCountryIncome>57000</avgCountryIncome>
+<gdp>885000000000</gdp>
+ <avgCountryIncome>48456</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -7064,7 +7068,7 @@
 	
 <country> 
 <name>Zimbabwe</name>
-<population>16813370</population>
+<population>16600000</population>
 <areaKM>390757</areaKM>
 <nationality>Zimbabwean</nationality>
 <capital>Harare</capital>
@@ -7072,8 +7076,8 @@
 <continent>Africa</continent>
 <landLocked>True</landLocked>
 
-<gdp>7438000</gdp>
-<avgCountryIncome>1229</avgCountryIncome>
+<gdp>35000000000</gdp>
+<avgCountryIncome>964</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
 <rogueState>False</rogueState>
@@ -7161,7 +7165,7 @@
 	
 <country> 
 <name>Iran</name>
-<population>81804191</population>
+<population>91600000</population>
 <areaKM>1648000</areaKM>
 <nationality>Persian</nationality>
 <capital>Tehran</capital>
@@ -7169,10 +7173,10 @@
 <continent>Asia</continent>
 <landLocked>False</landLocked>
 
-<gdp>393440000</gdp>
-<avgCountryIncome>470</avgCountryIncome>
+<gdp>404000000000</gdp>
+<avgCountryIncome>2284</avgCountryIncome>
 
-<governmentType>Democracy</governmentType>
+<governmentType>Dictatorship</governmentType>
 <rogueState>False</rogueState>
 
 <reversedName>False</reversedName>
@@ -7251,15 +7255,15 @@
 <country>
   
    <name>Andorra</name>
-   <population>77281</population>
+   <population>81000</population>
    <areaKM>467</areaKM>
    <nationality>Andorran</nationality>
    <capital>Andorra la Vella</capital>
    <continent>Europe</continent>
    <landLocked>True</landLocked>
 
-   <gdp>1430000000000</gdp>
-   <avgCountryIncome>24000</avgCountryIncome>
+   <gdp>3800000000</gdp>
+   <avgCountryIncome>22745</avgCountryIncome>
 
    <governmentType>Democracy</governmentType>
    <rogueState>False</rogueState>
@@ -7339,7 +7343,7 @@
 <country> 
   
   <name>Lesotho</name> 
-  <population>2203821</population>
+  <population>2340000</population>
   <areaKM>30355</areaKM> 
   <nationality>Mosotho</nationality>
   <capital>Maseru</capital> 
@@ -7347,8 +7351,8 @@
   <continent>Africa</continent>
   <landLocked>True</landLocked> 
   
-  <gdp>7448000000</gdp>
-  <avgCountryIncome>2</avgCountryIncome>
+  <gdp>2200000000</gdp>
+  <avgCountryIncome>593</avgCountryIncome>
   
   <governmentType>Democracy</governmentType> 
   <rogueState>False</rogueState>
@@ -7459,7 +7463,7 @@
 
   <country>
  <name>Kazakhstan</name>
- <population>18355199</population>
+ <population>20600000</population>
 
  <areaKM>2725000 </areaKM>
 
@@ -7468,10 +7472,10 @@
       <continent>Asia</continent>
       <landLocked>True</landLocked>
 
-      <gdp>133700000</gdp>
-      <avgCountryIncome>6696</avgCountryIncome>
+      <gdp>262000000000</gdp>
+      <avgCountryIncome>5563</avgCountryIncome>
 
-      <governmentType>Democracy</governmentType>
+      <governmentType>Dictatorship</governmentType>
       <rogueState>False</rogueState>
 
       <reversedName>False</reversedName>
@@ -7543,15 +7547,15 @@
   <country>
     
      <name>Kenya</name>
-     <population>50647656</population>
+     <population>56400000</population>
      <areaKM>569140</areaKM>
      <nationality>Kenyan</nationality>
      <capital>Nairobi</capital>
      <continent>Africa</continent>
      <landLocked>False</landLocked>
 
-     <gdp>37340000000</gdp>
-     <avgCountryIncome>912</avgCountryIncome>
+     <gdp>108000000000</gdp>
+     <avgCountryIncome>994</avgCountryIncome>
 
      <governmentType>Democracy</governmentType>
      <rogueState>False</rogueState>
@@ -7634,8 +7638,8 @@
  <continent>Europe</continent>
  <landLocked>True</landLocked>
 
-  <gdp>1900000000</gdp>
-  <avgCountryIncome>30357</avgCountryIncome>
+  <gdp>1860000000</gdp>
+  <avgCountryIncome>25712</avgCountryIncome>
 
    <governmentType>Democracy</governmentType>
    <rogueState>False</rogueState>
@@ -7697,15 +7701,15 @@
 	
   <country>
  <name>Latvia</name>
- <population>1934708</population>
+ <population>1870000</population>
  <areaKM>64589</areaKM>
  <nationality>Latvian</nationality>
  <capital>Riga</capital>
  <continent>Europe</continent>
  <landLocked>False</landLocked>
 
-<gdp>27680000</gdp>
-<avgCountryIncome>8952</avgCountryIncome>
+<gdp>43600000000</gdp>
+<avgCountryIncome>11397</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
 <rogueState>False</rogueState>
@@ -7789,15 +7793,15 @@
 
 <country>
  <name>Vanuatu</name>
- <population>270000</population>
+ <population>330000</population>
  <areaKM>12189</areaKM>
  <nationality>Vanuatuan</nationality>
  <capital>Port Vila</capital>
  <continent>Oceania</continent>
  <landLocked>False</landLocked>
 
-<gdp>773000000</gdp>
- <avgCountryIncome>30594</avgCountryIncome>
+<gdp>1100000000</gdp>
+ <avgCountryIncome>1706</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -7875,15 +7879,15 @@
   
 <country>
  <name>Mongolia</name>
- <population>3027000</population>
+ <population>3480000</population>
  <areaKM>604600</areaKM>
  <nationality>Mongolian</nationality>
  <capital>Ulaanbaatar</capital>
  <continent>Asia</continent>
  <landLocked>True</landLocked>
 
-<gdp>11160000000</gdp>
-<avgCountryIncome>1467</avgCountryIncome>
+<gdp>20300000000</gdp>
+<avgCountryIncome>2413</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
 <rogueState>False</rogueState>
@@ -7968,15 +7972,15 @@
 
 <country>
  <name>Malaysia</name>
- <population>32016341</population>
+ <population>35600000</population>
  <areaKM>330803</areaKM>
  <nationality>Malaysian</nationality>
  <capital>Kuala Lumpur</capital>
  <continent>Asia</continent>
  <landLocked>False</landLocked>
 
-<gdp>2960000000</gdp>
- <avgCountryIncome>5900</avgCountryIncome>
+<gdp>400000000000</gdp>
+ <avgCountryIncome>5919</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -8048,15 +8052,15 @@
  
  <country>
  <name>Slovakia</name>
- <population>5449725</population>
+ <population>5500000</population>
  <areaKM>49035</areaKM>
  <nationality>Slovakian</nationality>
  <capital>Bratislava</capital>
  <continent>Europe</continent>
  <landLocked>True</landLocked>
 
-<gdp>89550000000000</gdp>
-<avgCountryIncome>30563</avgCountryIncome>
+<gdp>133000000000</gdp>
+<avgCountryIncome>11956</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
 <rogueState>False</rogueState>
@@ -8140,15 +8144,15 @@
 
 <country>
  <name>New Caledonia</name>
- <population>268767</population>
+ <population>290000</population>
  <areaKM>18576</areaKM>
  <nationality>New Caledonian</nationality>
  <capital>Nouméa</capital>
  <continent>Oceania</continent>
  <landLocked>False</landLocked>
 
-<gdp>9000000000</gdp>
- <avgCountryIncome>38921</avgCountryIncome>
+<gdp>10000000000</gdp>
+ <avgCountryIncome>17306</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -8204,15 +8208,15 @@
 
  <country>
  <name>Albania</name>
- <population>2934363</population>
+ <population>2790000</population>
  <areaKM>28748</areaKM>
  <nationality>Albanian</nationality>
  <capital>Tirana</capital>
  <continent>Europe</continent>
  <landLocked>False</landLocked>
 
-<gdp>33190279056</gdp>
- <avgCountryIncome>590</avgCountryIncome>
+<gdp>23000000000</gdp>
+ <avgCountryIncome>3946</avgCountryIncome>
 <governmentType>Democracy</governmentType>
 
 <rogueState>False</rogueState>
@@ -8296,15 +8300,15 @@
   <country>
 
  <name>Estonia</name>
- <population>1307396</population>
+ <population>1360000</population>
  <areaKM>45227</areaKM>
  <nationality>Estonian</nationality>
  <capital>Tallinn</capital>
  <continent>Europe</continent>
  <landLocked>False</landLocked>
 
-<gdp>39135985954</gdp>
-<avgCountryIncome>4173</avgCountryIncome>
+<gdp>41000000000</gdp>
+<avgCountryIncome>14398</avgCountryIncome>
 <governmentType>Democracy</governmentType>
 
 <rogueState>False</rogueState>
@@ -8406,15 +8410,15 @@
   <country>
 
  <name>Georgia</name>
- <population>3908185</population>
+ <population>3800000</population>
 
  <areaKM>28748</areaKM>
  <nationality>Georgian</nationality>
  <capital>Tbilisi</capital>
  <continent>Asia</continent>
  <landLocked>False</landLocked>
- <gdp>37209842522</gdp>
- <avgCountryIncome>445</avgCountryIncome>
+ <gdp>30500000000</gdp>
+ <avgCountryIncome>3254</avgCountryIncome>
 
  <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -8496,15 +8500,15 @@
   
 <country>
  <name>Croatia</name>
- <population>4164738</population>
+ <population>3870000</population>
  <areaKM>56594</areaKM>
  <nationality>Croatian</nationality>
  <capital>Zagreb</capital>
  <continent>Europe</continent>
  <landLocked>False</landLocked>
 
- <gdp>58500000000000</gdp>
- <avgCountryIncome>4565</avgCountryIncome>
+ <gdp>82700000000</gdp>
+ <avgCountryIncome>10611</avgCountryIncome>
 
  <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -8589,15 +8593,15 @@
 
     <country>
    <name>Grenada</name>
-   <population>107317</population>
+   <population>117000</population>
    <areaKM>350</areaKM>
    <nationality>Grenadian</nationality>
    <capital>St. George's</capital>
    <continent>North America</continent>
    <landLocked>False</landLocked>
 
-   <gdp>1000000000</gdp>
-   <avgCountryIncome>15000</avgCountryIncome>
+   <gdp>1300000000</gdp>
+   <avgCountryIncome>5325</avgCountryIncome>
 
    <governmentType>Democracy</governmentType>
    <rogueState>False</rogueState>
@@ -8655,15 +8659,15 @@
 <country> 
   
   <name>Republic Of Macedonia</name>
-  <population>2084591</population> 
+  <population>1820000</population> 
   <areaKM>25713</areaKM>
   <nationality>Macedonian</nationality> 
   <capital>Skopje</capital>
   <continent>Europe</continent> 
   <landLocked>True</landLocked>
   
-  <gdp>11460000</gdp> 
-  <avgCountryIncome>8736</avgCountryIncome>
+  <gdp>15000000000</gdp> 
+  <avgCountryIncome>3585</avgCountryIncome>
   
   <governmentType>Democracy</governmentType>
   <rogueState>False</rogueState>
@@ -8750,15 +8754,15 @@
   
 <country>
  <name>Hong Kong</name>
- <population>7409800</population>
+ <population>7500000</population>
  <areaKM>2754</areaKM>
  <nationality>Hongkonger</nationality>
  <capital>Hong Kong</capital>
  <continent>Asia</continent>
  <landLocked>False</landLocked>
 
-<gdp>340100000000</gdp>
- <avgCountryIncome>46000</avgCountryIncome>
+<gdp>382000000000</gdp>
+ <avgCountryIncome>26859</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -8821,15 +8825,15 @@
 
 <country>
  <name>Suriname</name>
- <population>558368</population>
+ <population>630000</population>
  <areaKM>163821</areaKM>
  <nationality>Surinamese</nationality>
  <capital>Paramaribo</capital>
  <continent>South America</continent>
  <landLocked>False</landLocked>
 
-<gdp>7961000000</gdp>
- <avgCountryIncome>13934</avgCountryIncome>
+<gdp>3600000000</gdp>
+ <avgCountryIncome>2729</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -8893,15 +8897,15 @@
 
 <country>
  <name>Belgium</name>
- <population>11358357</population>
+ <population>11900000</population>
  <areaKM>30528</areaKM>
  <nationality>Belgian</nationality>
  <capital>Brussels</capital>
  <continent>Europe</continent>
  <landLocked>False</landLocked>
 
-<gdp>550664000000</gdp>
- <avgCountryIncome>47328</avgCountryIncome>
+<gdp>632000000000</gdp>
+ <avgCountryIncome>27244</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -8909,8 +8913,8 @@
 <reversedName>False</reversedName>
  <doubleBarrel>True</doubleBarrel>
 
-<retirementAgeMale>65</retirementAgeMale>
- <retirementAgeFemale>65</retirementAgeFemale>
+<retirementAgeMale>66</retirementAgeMale>
+ <retirementAgeFemale>66</retirementAgeFemale>
  <drivingAge>18</drivingAge>
 
 <allowProstitution>True</allowProstitution>
@@ -8973,15 +8977,15 @@
 
 <country>
  <name>Lebanon</name>
- <population>6006668</population>
+ <population>5800000</population>
  <areaKM>10452</areaKM>
  <nationality>Lebanese</nationality>
  <capital>Beirut</capital>
  <continent>Asia</continent>
  <landLocked>False</landLocked>
 
-<gdp> 53915000000</gdp>
- <avgCountryIncome>9000</avgCountryIncome>
+<gdp>18000000000</gdp>
+ <avgCountryIncome>1656</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -9050,15 +9054,15 @@
 
 <country>
   <name>Panama</name>
-  <population>4034119</population>
+  <population>4500000</population>
   <areaKM>75147</areaKM>
   <nationality>Panamanian</nationality>
   <capital>Panama City</capital>
   <continent>America</continent>
   <landLocked>False</landLocked>
 
-  <gdp> 103037000000</gdp>
-  <avgCountryIncome>8280</avgCountryIncome>
+  <gdp>83000000000</gdp>
+  <avgCountryIncome>8856</avgCountryIncome>
 
   <governmentType>Democracy</governmentType>
   <rogueState>False</rogueState>
@@ -9127,15 +9131,15 @@
   
   <country>
  <name>Cape Verde</name>
- <population>539560</population>
+ <population>520000</population>
  <areaKM>4033</areaKM>
  <nationality>Cape Verdean</nationality>
  <capital>Praia</capital>
  <continent>Africa</continent>
  <landLocked>False</landLocked>
 
-<gdp>3600000000</gdp>
- <avgCountryIncome>6800</avgCountryIncome>
+<gdp>2600000000</gdp>
+ <avgCountryIncome>2205</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -9192,15 +9196,15 @@
 
 <country>
  <name>Austria</name>
- <population>8756551</population>
+ <population>9100000</population>
  <areaKM>83879</areaKM>
  <nationality>Austrian</nationality>
  <capital>Vienna</capital>
  <continent>Europe</continent>
  <landLocked>True</landLocked>
 
-<gdp>385500000000</gdp>
- <avgCountryIncome>32544</avgCountryIncome>
+<gdp>516000000000</gdp>
+ <avgCountryIncome>28070</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -9287,15 +9291,15 @@
 
   <country>
  <name>Palestine</name>
- <population>4817000</population>
+ <population>5500000</population>
  <areaKM>6220</areaKM>
  <nationality>Palestinian</nationality>
  <capital>Ramallah</capital>
  <continent>Asia</continent>
  <landLocked>False</landLocked>
 
-<gdp>13400000000</gdp>
- <avgCountryIncome>24838</avgCountryIncome>
+<gdp>17400000000</gdp>
+ <avgCountryIncome>1978</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>True</rogueState>
@@ -9367,15 +9371,15 @@
 
 <country>
    <name>Luxembourg</name>
-   <population>582972</population>
+   <population>670000</population>
    <areaKM>2586</areaKM>
    <nationality>Luxembourger</nationality>
    <capital>Luxembourg City</capital>
    <continent>Europe</continent>
    <landLocked>True</landLocked>
 
-  <gdp>59950000000</gdp>
-   <avgCountryIncome>60000</avgCountryIncome>
+  <gdp>86000000000</gdp>
+   <avgCountryIncome>40051</avgCountryIncome>
 
   <governmentType>Democracy</governmentType>
    <rogueState>False</rogueState>
@@ -9463,15 +9467,15 @@
 	
 <country>
  <name>Monaco</name>
- <population>37308</population>
+ <population>38000</population>
  <areaKM>2</areaKM>
  <nationality>Monégasque</nationality>
  <capital>Monaco</capital>
  <continent>Europe</continent>
  <landLocked>False</landLocked>
 
-<gdp>6500000000</gdp>
-<avgCountryIncome>168000</avgCountryIncome>
+<gdp>9200000000</gdp>
+<avgCountryIncome>98891</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -9528,15 +9532,15 @@
 
 <country>
  <name>Timor-Leste</name>
- <population>1167242</population>
+ <population>1400000</population>
  <areaKM>15410</areaKM>
  <nationality>Timorese</nationality>
  <capital>Dili</capital>
  <continent>Asia</continent>
  <landLocked>False</landLocked>
 
-<gdp>4567000000</gdp>
- <avgCountryIncome>5479</avgCountryIncome>
+<gdp>2100000000</gdp>
+ <avgCountryIncome>791</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -9595,15 +9599,15 @@
 
 <country>
  <name>Bhutan</name>
- <population>797765</population>
+ <population>790000</population>
  <areaKM>38394</areaKM>
  <nationality>Bhutanese</nationality>
  <capital>Thimphu</capital>
  <continent>Asia</continent>
  <landLocked>True</landLocked>
 
-<gdp>8010000000</gdp>
- <avgCountryIncome>9805</avgCountryIncome>
+<gdp>2900000000</gdp>
+ <avgCountryIncome>1780</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
  <rogueState>False</rogueState>
@@ -9660,17 +9664,17 @@
 	
 <country>
  <name>Equatorial Guinea</name>
- <population>1221490</population>
+ <population>1890000</population>
  <areaKM>28050</areaKM>
  <nationality>Equatoguinean</nationality>
  <capital>Malabo</capital>
  <continent>Africa</continent>
  <landLocked>False</landLocked>
 
-<gdp>9900000000</gdp>
- <avgCountryIncome>11457</avgCountryIncome>
+<gdp>12100000000</gdp>
+ <avgCountryIncome>2571</avgCountryIncome>
 
-<governmentType>Democracy</governmentType>
+<governmentType>Dictatorship</governmentType>
  <rogueState>False</rogueState>
 
 <reversedName>False</reversedName>
@@ -9725,15 +9729,15 @@
 
 <country>
  <name>Belarus</name>
- <population>9491800</population>
+ <population>9100000</population>
  <areaKM>207595</areaKM>
  <nationality>Belarusian</nationality>
  <capital>Minsk</capital>
  <continent>Europe</continent>
  <landLocked>True</landLocked>
 
-<gdp>59000000000</gdp>
- <avgCountryIncome>6301</avgCountryIncome>
+<gdp>72000000000</gdp>
+ <avgCountryIncome>3758</avgCountryIncome>
 
 <governmentType>Dictatorship</governmentType>
 <rogueState>False</rogueState>
@@ -9790,17 +9794,17 @@
 	
 <country>
  <name>Mali</name>
- <population>14517176</population>
+ <population>24500000</population>
  <areaKM>1240192</areaKM>
  <nationality>Malian</nationality>
  <capital>Bamako</capital>
  <continent>Africa</continent>
  <landLocked>True</landLocked>
 
-<gdp>40000000000</gdp>
- <avgCountryIncome>2357</avgCountryIncome>
+<gdp>21000000000</gdp>
+ <avgCountryIncome>420</avgCountryIncome>
 
-<governmentType>Democracy</governmentType>
+<governmentType>Dictatorship</governmentType>
  <rogueState>False</rogueState>
 
 <reversedName>False</reversedName>
@@ -9855,15 +9859,15 @@
 
 <country>
 <name>Iceland</name>
-<population>338349</population>
+<population>390000</population>
 <areaKM>103000</areaKM>
 <nationality>Icelandic</nationality>
 <capital>Reykjavik</capital>
 <continent>Europe</continent>
 <landLocked>False</landLocked>
 
-<gdp>23910000000</gdp>
-<avgCountryIncome>61787</avgCountryIncome>
+<gdp>31000000000</gdp>
+<avgCountryIncome>38567</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
 <rogueState>False</rogueState>
@@ -9954,15 +9958,15 @@
 	
 <country>
 <name>Greenland</name>
-<population>56171</population>
+<population>56000</population>
 <areaKM>2166000</areaKM>
 <nationality>Greenlandic</nationality>
 <capital>Nuuk</capital>
 <continent>North America</continent>
 <landLocked>False</landLocked>
 
-<gdp>2706000000</gdp>
-<avgCountryIncome>33000</avgCountryIncome>
+<gdp>3300000000</gdp>
+<avgCountryIncome>26700</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
 <rogueState>False</rogueState>
@@ -10049,15 +10053,15 @@
 
 <country>
 <name>Faroe Islands</name>
-<population>49290</population>
+<population>55000</population>
 <areaKM>1399</areaKM>
 <nationality>Faroese</nationality>
 <capital>Tórshavn</capital>
 <continent>Europe</continent>
 <landLocked>False</landLocked>
 
-<gdp>2477000000</gdp>
-<avgCountryIncome>29644</avgCountryIncome>
+<gdp>3900000000</gdp>
+<avgCountryIncome>34117</avgCountryIncome>
 
 <governmentType>Democracy</governmentType>
 <rogueState>False</rogueState>

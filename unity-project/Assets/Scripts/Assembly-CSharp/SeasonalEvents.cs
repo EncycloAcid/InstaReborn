@@ -51,7 +51,7 @@ public class SeasonalEvents : MonoBehaviour
 			switch (UnityEngine.Random.Range(0, 5))
 			{
 			case 0:
-				if (You.instance.houses.Count > 0 && (You.instance.bankBalance > 0 || You.instance.currentJob.annualSalary >= You.instance.CountryLivingIn.avgCountryIncome || You.instance.famous))
+				if (You.instance.houses.Count > 0 && (You.instance.bankBalance > 0 || You.instance.currentJob.annualSalary >= Economy.Price(You.instance.CountryLivingIn.avgCountryIncome) || You.instance.famous))
 				{
 					Christmas_PresentBurglar();
 				}

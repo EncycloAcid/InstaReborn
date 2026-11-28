@@ -68,7 +68,7 @@ public class CosmeticSurgeryDashboard : MonoBehaviour
 
 	public void CosmeticProcedure(string procedure)
 	{
-		int procedurePrice = GetProcedurePrice(procedure);
+		int procedurePrice = Economy.Price(GetProcedurePrice(procedure));
 		if (player.bankBalance < procedurePrice)
 		{
 			MoneyHandler.instance.CantAfford(procedurePrice);

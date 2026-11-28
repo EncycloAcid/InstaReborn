@@ -40,11 +40,12 @@ public class DrivingHandler : MonoBehaviour
 
 	public void ExaminationButton()
 	{
-		if (You.instance.bankBalance >= testCost && !You.instance.drivingLicense)
+		int cost = Economy.Price(testCost);
+		if (You.instance.bankBalance >= cost && !You.instance.drivingLicense)
 		{
 			EventHandler.instance.GenericEvent("\nI took my driving test.", false);
 			testsTaken++;
-			You.instance.bankBalance -= testCost;
+			You.instance.bankBalance -= cost;
 			int num = Random.Range(0, 99);
 			int num2 = Random.Range(0, 99);
 			if (num2 <= 5)
@@ -66,7 +67,7 @@ public class DrivingHandler : MonoBehaviour
 		}
 		else
 		{
-			MoneyHandler.instance.CantAfford(testCost);
+			MoneyHandler.instance.CantAfford(cost);
 		}
 	}
 

@@ -367,7 +367,7 @@ public class ArtistHandler : MonoBehaviour
 		{
 			You.instance.artistReputation = You.instance.painting;
 		}
-		painting.value = (int)(painting.quality + painting.yearsToSpendPainting) * You.instance.artistReputation;
+		painting.value = Economy.Price((int)(painting.quality + painting.yearsToSpendPainting) * You.instance.artistReputation);
 		You.instance.artistReputation += (int)(painting.quality + painting.yearsToSpendPainting) * (10 * You.instance.painting);
 		CreatePaintingButton.interactable = false;
 	}

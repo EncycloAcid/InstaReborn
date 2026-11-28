@@ -582,7 +582,7 @@ public class You : Person
 		EventHandler.instance.GenericEvent("\nI am now named " + newName + ".", false);
 		if (type.Equals("leisure"))
 		{
-			instance.bankBalance -= 1500L;
+			instance.bankBalance -= Economy.Price(1500L);
 			MenuHandler.instance.OpenEventsPage();
 		}
 	}
@@ -783,7 +783,7 @@ public class You : Person
 
 	private void BornIntoWealth()
 	{
-		int num = UnityEngine.Random.Range(25000, 5000000);
+		int num = Economy.Price(UnityEngine.Random.Range(25000, 5000000));
 		newLifeBonusesString.Add("born into wealth");
 		instance.wealthyFamily = true;
 		instance.bankBalance += num;
@@ -791,7 +791,7 @@ public class You : Person
 
 	private void BornIntoPoverty()
 	{
-		int num = UnityEngine.Random.Range(-25000, 0);
+		int num = Economy.Price(UnityEngine.Random.Range(-25000, 0));
 		newLifeBonusesString.Add("born into poverty");
 		instance.bankBalance += num;
 	}

@@ -341,6 +341,7 @@ public class VicesHandler : MonoBehaviour
 	{
 		Drug tempDrug = default(Drug);
 		tempDrug = drugs[UnityEngine.Random.Range(0, drugs.Count)];
+		tempDrug.streetPrice = Economy.Price(tempDrug.streetPrice); // struct copy: the base price list is untouched
 		Dialog dialog = viceDialog.Clone();
 		string title = "Drugs";
 		string message = "You have been offered " + tempDrug.name + ", will you take it?";
@@ -448,7 +449,7 @@ public class VicesHandler : MonoBehaviour
 		player.timesDrunk++;
 		if (!player.prisoner)
 		{
-			player.bankBalance -= 3L;
+			player.bankBalance -= Economy.Price(3L);
 		}
 		if (player.partner != null && player.timesDrunk >= 5 && UnityEngine.Random.Range(0, 100) <= 50)
 		{
@@ -514,7 +515,7 @@ public class VicesHandler : MonoBehaviour
 		player.timesSmoked++;
 		if (!player.prisoner)
 		{
-			player.bankBalance -= 10L;
+			player.bankBalance -= Economy.Price(10L);
 		}
 		if (player.partner != null && player.timesSmoked >= 5 && UnityEngine.Random.Range(0, 100) <= 50)
 		{
@@ -527,6 +528,7 @@ public class VicesHandler : MonoBehaviour
 	{
 		Drug tempDrug = default(Drug);
 		tempDrug = drugs[UnityEngine.Random.Range(0, drugs.Count)];
+		tempDrug.streetPrice = Economy.Price(tempDrug.streetPrice); // struct copy: the base price list is untouched
 		Dialog dialog = viceDialog.Clone();
 		string title = "Drugs";
 		string message = "You have been offered " + tempDrug.name + ", it will cost " + tempDrug.streetPrice.ToString("N0") + ".\n\nWill you take it?";

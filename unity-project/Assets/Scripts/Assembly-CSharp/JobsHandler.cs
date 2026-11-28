@@ -445,7 +445,7 @@ public class JobsHandler : MonoBehaviour
 				Job item = new Job
 				{
 					jobTitle = regularJob.jobTitle,
-					annualSalary = UnityEngine.Random.Range(regularJob.minAnnualSalary, regularJob.maxAnnualSalary)
+					annualSalary = Economy.Price(UnityEngine.Random.Range(regularJob.minAnnualSalary, regularJob.maxAnnualSalary))
 				};
 				if (regularJob.companyName.Equals("random"))
 				{
@@ -488,7 +488,7 @@ public class JobsHandler : MonoBehaviour
 			{
 				item2.jobTitle = string.Concat(FirstPart.GetValue(index), " ", SecondPart.GetValue(index2), " ", ThirdPart.GetValue(index3));
 			}
-			item2.annualSalary = getSalary(item2.jobTitle);
+			item2.annualSalary = Economy.Price(getSalary(item2.jobTitle));
 			item2.company.name = companies[UnityEngine.Random.Range(0, companies.Count)].name;
 			item2.role = GetJobRole(item2.jobTitle);
 			item2.requirements = GetRoleRequirements(item2.jobTitle);
@@ -515,7 +515,7 @@ public class JobsHandler : MonoBehaviour
 			{
 				item.jobTitle = string.Concat(FirstPart.GetValue(index), " ", SecondPart.GetValue(index2), " ", ThirdPart.GetValue(index3));
 			}
-			item.annualSalary = getSalary(item.jobTitle);
+			item.annualSalary = Economy.Price(getSalary(item.jobTitle));
 			item.company.name = companies[UnityEngine.Random.Range(0, companies.Count)].name;
 			item.role = GetJobRole(item.jobTitle);
 			item.requirements = GetRoleRequirements(item.jobTitle);
@@ -553,7 +553,7 @@ public class JobsHandler : MonoBehaviour
 			{
 				item.jobTitle = string.Concat(FirstPart.GetValue(index), " ", SecondPart.GetValue(index2), " ", ThirdPart.GetValue(index3));
 			}
-			item.annualSalary = getSalary(item.jobTitle);
+			item.annualSalary = Economy.Price(getSalary(item.jobTitle));
 			item.company = companies[UnityEngine.Random.Range(0, companies.Count)];
 			item.role = GetJobRole(item.jobTitle);
 			item.requirements = GetRoleRequirements(item.jobTitle);
@@ -1951,7 +1951,7 @@ public class JobsHandler : MonoBehaviour
 		_CEO.health = UnityEngine.Random.Range(1, 100);
 		_CEO.unemployed = false;
 		_CEO.currentJob.company = company;
-		_CEO.currentJob.annualSalary = UnityEngine.Random.Range(100000, 175000);
+		_CEO.currentJob.annualSalary = Economy.Price(UnityEngine.Random.Range(100000, 175000));
 		_CEO.currentJob.internalRank = 7;
 		_CEO.currentJob.jobTitle = company.name + " CEO";
 		_CEO.currentJob.requirements = Job.jobRequirements.Xtreme;

@@ -148,7 +148,7 @@ public class WeddingPlanner : MonoBehaviour
 		num2 += num * 2;
 		int num3 = 87 * hotelRatingSpin.Value;
 		num2 += num3;
-		weddingCost = num2;
+		weddingCost = Economy.Price(num2);
 	}
 
 	public void getCountry()

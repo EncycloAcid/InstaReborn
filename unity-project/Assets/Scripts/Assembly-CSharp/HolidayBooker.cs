@@ -243,7 +243,7 @@ public class HolidayBooker : MonoBehaviour
 		}
 		int num3 = 87 * hotelRatingSpin.Value;
 		num2 += num3;
-		cost = num2;
+		cost = Economy.Price(num2);
 	}
 
 	public void getCountry()

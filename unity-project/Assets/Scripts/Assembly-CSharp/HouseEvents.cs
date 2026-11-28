@@ -224,6 +224,7 @@ public class HouseEvents : MonoBehaviour
 			num = Random.Range(700, 5500);
 			break;
 		}
+		num = Economy.Price(num);
 		EventHandler.instance.GenericEvent("\nI had to pay " + num.ToString("N0") + " to repair the property from " + damageType + " damage.", false);
 		player.bankBalance -= num;
 	}
@@ -342,7 +343,7 @@ public class HouseEvents : MonoBehaviour
 		int num = Random.Range(0, 2);
 		int num2 = Random.Range(1, 5);
 		EventHandler.instance.GenericEvent("\nI called a plumber to repair the pipe.", false);
-		player.bankBalance -= 80L;
+		player.bankBalance -= Economy.Price(80L);
 		switch (num)
 		{
 		case 0:
@@ -410,7 +411,7 @@ public class HouseEvents : MonoBehaviour
 		int num = Random.Range(0, 2);
 		int num2 = Random.Range(1, 5);
 		EventHandler.instance.GenericEvent("\nI called an electrician to turn the power back on.", false);
-		player.bankBalance -= 80L;
+		player.bankBalance -= Economy.Price(80L);
 		switch (num)
 		{
 		case 0:

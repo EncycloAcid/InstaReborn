@@ -159,6 +159,9 @@ public class HouseHandler : MonoBehaviour
 			item.bills = item.value / 1000;
 			item.taxBand = GetTaxBand(item.value);
 			item.annualTax = GetAnnualTax(item.taxBand);
+			item.value = Economy.Price(item.value); // inflation (band chosen from base-year value)
+			item.bills = item.value / 1000;
+			item.annualTax = Economy.Price(item.annualTax);
 			houses.Add(item);
 		}
 		You.instance.father.houses.Add(houses[UnityEngine.Random.Range(0, houses.Count)]);
@@ -225,6 +228,9 @@ public class HouseHandler : MonoBehaviour
 		item.bills = item.value / 1000;
 		item.taxBand = GetTaxBand(item.value);
 		item.annualTax = GetAnnualTax(item.taxBand);
+		item.value = Economy.Price(item.value); // inflation (band chosen from base-year value)
+		item.bills = item.value / 1000;
+		item.annualTax = Economy.Price(item.annualTax);
 		houses.Add(item);
 		int num6 = item.value / 1000;
 		houseList.DataSource.Add(item.name + " (" + num6 + "k)");
@@ -271,6 +277,9 @@ public class HouseHandler : MonoBehaviour
 		item.bills = item.value / 1000;
 		item.taxBand = GetTaxBand(item.value);
 		item.annualTax = GetAnnualTax(item.taxBand);
+		item.value = Economy.Price(item.value); // inflation (band chosen from base-year value)
+		item.bills = item.value / 1000;
+		item.annualTax = Economy.Price(item.annualTax);
 		houses.Add(item);
 		int value = item.value;
 		string empty = string.Empty;
@@ -309,6 +318,9 @@ public class HouseHandler : MonoBehaviour
 		item.bills = item.value / 1000;
 		item.taxBand = GetTaxBand(item.value);
 		item.annualTax = GetAnnualTax(item.taxBand);
+		item.value = Economy.Price(item.value); // inflation (band chosen from base-year value)
+		item.bills = item.value / 1000;
+		item.annualTax = Economy.Price(item.annualTax);
 		houses.Add(item);
 		int value = item.value;
 		string empty = string.Empty;

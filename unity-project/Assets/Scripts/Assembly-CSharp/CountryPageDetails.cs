@@ -54,7 +54,7 @@ public class CountryPageDetails : MonoBehaviour
 	public void ApplyForCitizenship()
 	{
 		EventHandler.instance.GenericEvent("\nI applied for citizenship in " + You.instance.CountryLivingIn.countryName + ".", false);
-		if (You.instance.university || You.instance.jobHistory.Count >= 5 || You.instance.currentJob.annualSalary >= You.instance.CountryLivingIn.avgCountryIncome * 2 || You.instance.netWorth >= You.instance.CountryLivingIn.avgCountryIncome * 12)
+		if (You.instance.university || You.instance.jobHistory.Count >= 5 || You.instance.currentJob.annualSalary >= Economy.Price(You.instance.CountryLivingIn.avgCountryIncome) * 2 || You.instance.netWorth >= Economy.Price(You.instance.CountryLivingIn.avgCountryIncome) * 12)
 		{
 			EventHandler.instance.GenericEvent("\nI became a " + You.instance.CountryLivingIn.nationality + " citizen!", false);
 			EventHandler.instance.GeneralAlert("Application Accepted", "\nYou are now a " + You.instance.CountryLivingIn.nationality + " citizen!");

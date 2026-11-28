@@ -232,7 +232,7 @@ public class SocialHandler : MonoBehaviour
 			}
 			return;
 		case 3:
-			if (player.houses.Count > 0 && You.instance.age >= 16 && (player.bankBalance > 0 || player.currentJob.annualSalary >= player.CountryLivingIn.avgCountryIncome || player.famous))
+			if (player.houses.Count > 0 && You.instance.age >= 16 && (player.bankBalance > 0 || player.currentJob.annualSalary >= Economy.Price(player.CountryLivingIn.avgCountryIncome) || player.famous))
 			{
 				Burglary();
 			}
@@ -490,7 +490,7 @@ public class SocialHandler : MonoBehaviour
 
 	private bool PocketTheMoney(MoneyItem tempMoneyItem)
 	{
-		int num = UnityEngine.Random.Range(tempMoneyItem.minAmount, tempMoneyItem.maxAmount);
+		int num = Economy.Price(UnityEngine.Random.Range(tempMoneyItem.minAmount, tempMoneyItem.maxAmount));
 		EventHandler.instance.GenericEvent("\nI kept a " + tempMoneyItem.name + " that I found, it contained " + num.ToString("N0") + ".", false);
 		player.bankBalance += num;
 		int num2 = UnityEngine.Random.Range(1, 10);
@@ -510,7 +510,7 @@ public class SocialHandler : MonoBehaviour
 	{
 		EventHandler.instance.GenericEvent("\nI handed in the " + tempMoneyItem.name + " I found to the police.", false);
 		int num = UnityEngine.Random.Range(1, 10);
-		int num2 = UnityEngine.Random.Range(tempMoneyItem.minAmount, tempMoneyItem.maxAmount);
+		int num2 = Economy.Price(UnityEngine.Random.Range(tempMoneyItem.minAmount, tempMoneyItem.maxAmount));
 		if (num >= 7 && num < 10)
 		{
 			EventHandler.instance.GenericEvent("\nThe owner of the " + tempMoneyItem.name + " contacted me to say thank you, they gave me " + num2.ToString("N0") + ".", false);
@@ -522,7 +522,7 @@ public class SocialHandler : MonoBehaviour
 	private void MusicFestival()
 	{
 		string festivalName = GameObject.Find("Handlers").GetComponent<BandHandler>().GetFestivalName();
-		int festivalCost = UnityEngine.Random.Range(50, 750);
+		int festivalCost = Economy.Price(UnityEngine.Random.Range(50, 750));
 		Dialog dialog = festivalDialog.Clone();
 		string title = "Festival Season";
 		string message = "Your friends are going to " + festivalName + ", the ticket price is " + festivalCost.ToString("N0") + ".\n\nWill you go?";
@@ -2062,7 +2062,7 @@ public class SocialHandler : MonoBehaviour
 		string[] array = new string[3] { "online", "in a magazine", "on a bus" };
 		string text = array[UnityEngine.Random.Range(0, array.Length)];
 		int amountOfNights = UnityEngine.Random.Range(5, 14);
-		int cost = amountOfNights * 188;
+		int cost = Economy.Price(amountOfNights * 188);
 		Dialog dialog = cruiseDialog.Clone();
 		string title = "Cruise";
 		string message = "You have seen an advert for a cruise " + text + ", for " + amountOfNights + " nights. \n\nIt costs " + cost.ToString("N0") + ", will you go?";
@@ -2411,7 +2411,7 @@ public class SocialHandler : MonoBehaviour
 	private bool SolicitProstitute(Person prostitute)
 	{
 		int num = UnityEngine.Random.Range(0, 2);
-		player.bankBalance -= UnityEngine.Random.Range(150, 500);
+		player.bankBalance -= Economy.Price(UnityEngine.Random.Range(150, 500));
 		switch (num)
 		{
 		case 0:
@@ -3242,7 +3242,7 @@ public class SocialHandler : MonoBehaviour
 	{
 		CountryHandler.Country countryOfWork = CountryHandler.instance.country[UnityEngine.Random.Range(0, CountryHandler.instance.country.Count)];
 		JobsHandler.Job offeredJob = JobsHandler.instance.jobs[UnityEngine.Random.Range(0, JobsHandler.instance.jobs.Count)];
-		int incentiveBonus = UnityEngine.Random.Range(10000, 35000);
+		int incentiveBonus = Economy.Price(UnityEngine.Random.Range(10000, 35000));
 		int num = 0;
 		if (!You.instance.unemployed)
 		{
@@ -3286,7 +3286,7 @@ public class SocialHandler : MonoBehaviour
 	private void PetVetTrip()
 	{
 		PetsManager.Pet selectedPet = You.instance.ownedPets[UnityEngine.Random.Range(0, You.instance.ownedPets.Count)];
-		int vetCosts = UnityEngine.Random.Range(250, 6000);
+		int vetCosts = Economy.Price(UnityEngine.Random.Range(250, 6000));
 		EventHandler.instance.GenericEvent("\nMy " + PetsManager.instance.GetPetName(selectedPet) + " was diagnosed with a mysterious illness.", false);
 		Dialog dialog = PetVetTripDialog.Clone();
 		string title = "Vet Time";

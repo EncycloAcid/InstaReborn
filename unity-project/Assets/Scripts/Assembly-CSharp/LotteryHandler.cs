@@ -44,7 +44,7 @@ public class LotteryHandler : MonoBehaviour
 	{
 		lotteryWinningChance = Random.Range(0, 150);
 		participants = Random.Range(250000, You.instance.CountryLivingIn.population);
-		prizeMoney = participants;
+		prizeMoney = Economy.Price(participants);
 		playedThisYear = true;
 		if (lotteryWinningChance < 2)
 		{

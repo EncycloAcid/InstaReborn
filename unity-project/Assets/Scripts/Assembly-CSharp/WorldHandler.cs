@@ -725,31 +725,31 @@ public class WorldHandler : MonoBehaviour
 		person.monthlyOutgoings = 0;
 		if (!person.unemployed && person.movedOutOfParents)
 		{
-			int num = Random.Range(400, 600);
+			int num = Economy.Price(Random.Range(400, 600));
 			person.monthlyOutgoings += num;
 			person.outgoingsDetail.Add("Cost of Living (Alone): " + num.ToString("N0"));
 		}
 		else if (!person.unemployed && person.parentsAlive)
 		{
-			int num2 = Random.Range(200, 300);
+			int num2 = Economy.Price(Random.Range(200, 300));
 			person.monthlyOutgoings += num2;
 			person.outgoingsDetail.Add("Cost of Living (With Parents): " + num2.ToString("N0"));
 		}
 		if (person.partner != null)
 		{
-			int num3 = Random.Range(100, 200);
+			int num3 = Economy.Price(Random.Range(100, 200));
 			person.monthlyOutgoings += num3;
 			person.outgoingsDetail.Add("Having a Partner: " + num3.ToString("N0"));
 		}
 		if (person.partner != null && person.livingWithPartner)
 		{
-			int num4 = Random.Range(100, 200);
+			int num4 = Economy.Price(Random.Range(100, 200));
 			person.monthlyOutgoings += num4;
 			person.outgoingsDetail.Add("Having a Partner (Living Together): " + num4.ToString("N0"));
 		}
 		if (!person.unemployed && !person.movedOutOfParents && person.parentsAlive)
 		{
-			int num5 = 200;
+			int num5 = Economy.Price(200);
 			person.monthlyOutgoings += num5;
 			person.outgoingsDetail.Add("Living With Parents (Rent): " + num5.ToString("N0"));
 		}
@@ -758,8 +758,9 @@ public class WorldHandler : MonoBehaviour
 		{
 			if (!person.children[i].movedOutOfParents)
 			{
-				person.monthlyOutgoings += 200;
-				num6 += 200;
+				int childCost = Economy.Price(200);
+				person.monthlyOutgoings += childCost;
+				num6 += childCost;
 			}
 		}
 		if (person.children.Count == 1)
@@ -780,8 +781,8 @@ public class WorldHandler : MonoBehaviour
 			}
 			else
 			{
-				num7 += 750;
-				person.monthlyOutgoings += 750;
+				num7 += Economy.Price(750);
+				person.monthlyOutgoings += Economy.Price(750);
 				person.outgoingsDetail.Add("University Fees: " + num7.ToString("N0"));
 			}
 		}

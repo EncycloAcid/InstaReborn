@@ -240,7 +240,7 @@ public class MilitaryHandler : MonoBehaviour
 		JobsHandler.Job job = new JobsHandler.Job
 		{
 			jobTitle = ranks[militaryRank].rankName,
-			annualSalary = UnityEngine.Random.Range(ranks[militaryRank].minimumSalary, ranks[militaryRank].maximumSalary),
+			annualSalary = Economy.Price(UnityEngine.Random.Range(ranks[militaryRank].minimumSalary, ranks[militaryRank].maximumSalary)),
 			role = JobsHandler.Job.Role.Military,
 			company = 
 			{

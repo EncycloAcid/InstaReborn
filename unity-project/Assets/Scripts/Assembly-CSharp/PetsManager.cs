@@ -156,7 +156,7 @@ public class PetsManager : MonoBehaviour
 			Pet pet2 = default(Pet);
 			pet2 = pet;
 			pet2.lifespan = UnityEngine.Random.Range(pet2.minLifespan, pet2.maxLifespan);
-			pet2.cost = UnityEngine.Random.Range(pet2.minCost, pet2.maxCost);
+			pet2.cost = Economy.Price(UnityEngine.Random.Range(pet2.minCost, pet2.maxCost));
 			pet2.age = UnityEngine.Random.Range(0, pet2.minLifespan / 2);
 			if (pet2.displayVariationOnly)
 			{

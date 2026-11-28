@@ -103,7 +103,7 @@ public class EmigrationHandler : MonoBehaviour
 
 	public void FullEmigration(CountryHandler.Country country)
 	{
-		if (You.instance.university || You.instance.jobHistory.Count >= 5 || You.instance.currentJob.annualSalary >= country.avgCountryIncome || You.instance.netWorth >= country.avgCountryIncome * 12)
+		if (You.instance.university || You.instance.jobHistory.Count >= 5 || You.instance.currentJob.annualSalary >= Economy.Price(country.avgCountryIncome) || You.instance.netWorth >= Economy.Price(country.avgCountryIncome) * 12)
 		{
 			if (!You.instance.unemployed && !You.instance.retired)
 			{

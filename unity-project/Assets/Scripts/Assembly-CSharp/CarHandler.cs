@@ -133,7 +133,7 @@ public class CarHandler : MonoBehaviour
 		{
 			car.name = car.numberOfDoors + " door " + car.vehicleType.ToLower();
 		}
-		car.value = num + num2 + num3;
+		car.value = Economy.Price(num + num2 + num3);
 		cars.Add(car);
 		int num4 = car.value / 1000;
 		carList.DataSource.Add(car.name + " (" + num4 + "k)");
@@ -179,7 +179,7 @@ public class CarHandler : MonoBehaviour
 		{
 			car.name = car.numberOfDoors + " door " + car.vehicleType;
 		}
-		car.value = num + num2 + num3;
+		car.value = Economy.Price(num + num2 + num3);
 		cars.Add(car);
 		int num4 = car.value / 1000;
 		carList.DataSource.Add(car.name + " (" + num4 + "k)");
@@ -225,7 +225,7 @@ public class CarHandler : MonoBehaviour
 		{
 			car.name = car.numberOfDoors + " door " + car.vehicleType;
 		}
-		car.value = num + num2 + num3;
+		car.value = Economy.Price(num + num2 + num3);
 		cars.Add(car);
 		int num4 = car.value / 1000;
 		carList.DataSource.Add(car.name + " (" + num4 + "k)");
@@ -271,7 +271,7 @@ public class CarHandler : MonoBehaviour
 		{
 			car.name = car.numberOfDoors + " door " + car.vehicleType.ToLower();
 		}
-		car.value = num + num2 + num3;
+		car.value = Economy.Price(num + num2 + num3);
 		cars.Add(car);
 		int num4 = car.value / 1000;
 		carList.DataSource.Add(car.name + " (" + num4 + "k)");
