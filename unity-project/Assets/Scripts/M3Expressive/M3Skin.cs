@@ -157,6 +157,10 @@ public static class M3Skin
 		{
 			ListRow(b, p);
 			ApplyRole(b, p);
+			if (b.GetComponent<M3DisabledFade>() == null)
+			{
+				b.gameObject.AddComponent<M3DisabledFade>();
+			}
 		}
 		GroupLists(listButtons);
 		StyleSwitches(p);
@@ -1039,5 +1043,43 @@ public class M3Role : MonoBehaviour
 		{
 			M3Skin.PaintRole(b, Fill, Ink, Quiet);
 		}
+	}
+}
+
+// M3 disabled state: a button that can't be pressed fades (the original drew it like an enabled
+// one, so e.g. "Quit Job" looked tappable with no job). Follows interactable changes live.
+public class M3DisabledFade : MonoBehaviour
+{
+	private const float DisabledAlpha = 0.42f;
+	private Selectable sel;
+	private CanvasGroup group;
+	private int state = -1;
+
+	private void Awake()
+	{
+		sel = GetComponent<Selectable>();
+	}
+
+	private void LateUpdate()
+	{
+		if (sel == null)
+		{
+			return;
+		}
+		int now = sel.IsInteractable() ? 1 : 0;
+		if (now == state)
+		{
+			return;
+		}
+		state = now;
+		if (group == null)
+		{
+			group = GetComponent<CanvasGroup>();
+			if (group == null)
+			{
+				group = gameObject.AddComponent<CanvasGroup>();
+			}
+		}
+		group.alpha = now == 1 ? 1f : DisabledAlpha;
 	}
 }
