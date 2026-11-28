@@ -43,6 +43,7 @@ public class M3EventsFeed : MonoBehaviour
 	private Card current;
 	private readonly List<Card> cards = new List<Card>();
 
+	private bool shown;
 	private float scrollTimer;   // >0 while easing to the newest entry
 	private bool jumpToEnd;
 
@@ -99,7 +100,8 @@ public class M3EventsFeed : MonoBehaviour
 	// Called by EventHandler after it adds to, loads or clears the log.
 	public static void Changed(bool reset)
 	{
-		if (instance == null || !instance.isActiveAndEnabled)
+		// The Life page may be closed (feed inactive): build anyway so nothing is missed.
+		if (instance == null || !instance.shown)
 		{
 			return;
 		}
@@ -138,8 +140,15 @@ public class M3EventsFeed : MonoBehaviour
 
 	private void Show(bool on)
 	{
+		shown = on;
 		gameObject.SetActive(on);
-		oldContent.gameObject.SetActive(!on);
+		// Keep the old list active (EventHandler reads its pages with GetComponentInChildren, which
+		// skips inactive objects) but invisible and out of the way.
+		CanvasGroup g = oldContent.GetComponent<CanvasGroup>();
+		if (g == null) g = oldContent.gameObject.AddComponent<CanvasGroup>();
+		g.alpha = on ? 0f : 1f;
+		g.blocksRaycasts = !on;
+		g.interactable = !on;
 		scroll.content = on ? feed : oldContent;
 		// The cards sit directly on the page; the old single card behind the log goes away.
 		Transform card = scroll.transform.parent;
@@ -153,7 +162,7 @@ public class M3EventsFeed : MonoBehaviour
 	// ApplyTheme resets the old card's colour the first time the page opens.
 	public static void AfterApplyTheme(ApplyTheme at)
 	{
-		if (instance != null && instance.isActiveAndEnabled && instance.scroll != null && at.transform == instance.scroll.transform.parent)
+		if (instance != null && instance.shown && instance.scroll != null && at.transform == instance.scroll.transform.parent)
 		{
 			Image bg = at.GetComponent<Image>();
 			if (bg != null) bg.color = new Color(0f, 0f, 0f, 0f);
