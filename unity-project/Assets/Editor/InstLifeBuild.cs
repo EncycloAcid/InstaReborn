@@ -39,6 +39,26 @@ public static class InstLifeBuild
 		});
 	}
 
+	// Desktop Linux build used by the cloud "UI screenshots" workflow (runs the -uitour dev tool).
+	public static void BuildLinux()
+	{
+		PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+		PlayerSettings.defaultScreenWidth = 1080;
+		PlayerSettings.defaultScreenHeight = 2400;
+		PlayerSettings.resizableWindow = true;
+		PlayerSettings.runInBackground = true;
+		PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
+		string path = Path.Combine(OutputRoot, "linux", "InstLife.x86_64");
+		Run(new BuildPlayerOptions
+		{
+			scenes = Scenes,
+			locationPathName = path,
+			target = BuildTarget.StandaloneLinux64,
+			targetGroup = BuildTargetGroup.Standalone,
+			options = BuildOptions.None,
+		});
+	}
+
 	public static void BuildAndroid()
 	{
 		NamedBuildTarget android = NamedBuildTarget.Android;

@@ -20,7 +20,10 @@ public class UITour : MonoBehaviour
 		int i = System.Array.IndexOf(args, "-scheme");
 		if (i >= 0 && i + 1 < args.Length)
 		{
-			PlayerPrefs.SetString("Colour Scheme", args[i + 1]);
+			string scheme = args[i + 1];
+			if (scheme == "light") scheme = M3Palette.LightName;   // short forms for scripts
+			else if (scheme == "dark") scheme = M3Palette.DarkName;
+			PlayerPrefs.SetString("Colour Scheme", scheme);
 			PlayerPrefs.SetInt("M3SchemeMigrated", 1);
 		}
 	}
@@ -46,6 +49,15 @@ public class UITour : MonoBehaviour
 		yield return Shot("start");
 		CloseDialogs();
 		yield return new WaitForSecondsRealtime(1f);
+		// Live a few years so the events log has content.
+		for (int i = 0; i < 6; i++)
+		{
+			TapAge();
+			yield return new WaitForSecondsRealtime(0.6f);
+			CloseDialogs();
+		}
+		yield return new WaitForSecondsRealtime(1f);
+		yield return Shot("events_after_aging");
 
 		string[] nav = { "Events Button", "Education Button", "Job Button", "Romance Button", "Home Button", "Personal Button", "Settings Button" };
 		foreach (string name in nav)
@@ -70,6 +82,28 @@ public class UITour : MonoBehaviour
 				break;
 			}
 		}
+		// The rebuild's own full-screen pages.
+		AchievementsPage.Show();
+		yield return new WaitForSecondsRealtime(1f);
+		yield return Shot("achievements");
+		ClosePage("AchievementsPage");
+		SaveSlotsPage.Show(true);
+		yield return new WaitForSecondsRealtime(1f);
+		yield return Shot("save_slots");
+		ClosePage("SaveSlotsPage");
+		TimelinePage.Show();
+		yield return new WaitForSecondsRealtime(1f);
+		yield return Shot("timeline");
+		ClosePage("TimelinePage");
+		if (You.instance != null)
+		{
+			You.instance.age = Mathf.Max(You.instance.age, StockMarket.MinAge); // investing is 18+
+			You.instance.bankBalance = Mathf.Max(1, (int)You.instance.bankBalance) + 50000;
+		}
+		InvestmentsPage.Show();
+		yield return new WaitForSecondsRealtime(1f);
+		yield return Shot("investments");
+		ClosePage("InvestmentsPage");
 		Debug.Log("[UITour] done, " + shot + " screenshots in " + outDir);
 		Application.Quit();
 	}
@@ -140,6 +174,27 @@ public class UITour : MonoBehaviour
 					break;
 				}
 			}
+		}
+	}
+
+	private static void TapAge()
+	{
+		foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+		{
+			if (b.name == "Age Button" && b.interactable)
+			{
+				b.onClick.Invoke();
+				return;
+			}
+		}
+	}
+
+	private static void ClosePage(string name)
+	{
+		GameObject page = GameObject.Find("Canvas/" + name);
+		if (page != null)
+		{
+			Destroy(page);
 		}
 	}
 

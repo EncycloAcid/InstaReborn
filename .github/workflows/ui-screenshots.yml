@@ -1,0 +1,97 @@
+# Takes screenshots of every screen without a phone: builds a desktop Linux version of the game,
+# runs the -uitour dev tool (Assets/Scripts/DevTools/UITour.cs) on a 1080x2400 virtual screen in the
+# dark and light themes, and publishes the PNGs to the "ui-screenshots" branch (replaced each run).
+# Start it from Actions > UI screenshots > Run workflow. Uses the same Unity secrets as build-apk.yml.
+
+name: UI screenshots
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ui-screenshots
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # to publish the screenshots branch
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: true
+
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Restore Unity Library cache
+        uses: actions/cache@v4
+        with:
+          path: unity-project/Library
+          key: Library-Linux-${{ hashFiles('unity-project/Assets/**', 'unity-project/Packages/**', 'unity-project/ProjectSettings/**') }}
+          restore-keys: |
+            Library-Linux-
+
+      - name: Build the desktop version
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity-project
+          unityVersion: 6000.5.6f1
+          targetPlatform: StandaloneLinux64
+          buildMethod: InstLifeBuild.BuildLinux
+          versioning: None
+
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglu1-mesa
+
+      - name: Run the UI tour (dark and light)
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set +e
+          game="$(ls builds/linux/*.x86_64 | head -1)"
+          sudo chmod -R a+rwx builds/linux
+          mkdir -p shots/dark shots/light
+          run_tour() {
+            rm -rf "$HOME/.config/unity3d"   # fresh PlayerPrefs each run
+            timeout 600 xvfb-run -a -s "-screen 0 1080x2400x24" "$game" \
+              -screen-width 1080 -screen-height 2400 -screen-fullscreen 0 -force-glcore \
+              -uitour "$PWD/shots/$1" $2 -logFile "$PWD/shots/$1/player.log"
+            echo "tour $1 exited with $?"
+          }
+          run_tour dark "-scheme dark"
+          run_tour light "-scheme light"
+          ls -la shots/dark shots/light
+
+      - name: Publish to the ui-screenshots branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd shots
+          {
+            echo "UI screenshots from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}, run ${GITHUB_RUN_NUMBER}."
+            echo "1080x2400 virtual screen, software rendering. dark/ = default theme, light/ = M3 Expressive Light."
+          } > README.md
+          git init -q
+          git checkout -q -b ui-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "UI screenshots: run ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})"
+          git push -fq "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ui-screenshots
