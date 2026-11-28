@@ -31,6 +31,28 @@ and the signing folder (`instlife-offline.keystore` + `keystore.properties`) kep
 Output: `builds\android\InstLife-1.2.3-offline.apk` (package `com.instlife.offline`, ARM64, Android 8.0+).
 Updates must be signed with the **same key** to install over an existing copy without losing saves.
 
+## Building in the cloud (no PC needed)
+
+`.github/workflows/build-apk.yml` builds the signed APK on GitHub's servers (GameCI, Unity 6000.5.6f1) for every
+push that touches `unity-project/`, and attaches it to a release named **InstLife APK #N**. To install, open the
+repository's Releases on your phone and download the .apk. You can also start a build by hand from
+Actions > Build APK > Run workflow. The first build takes longest because it imports the project; later builds
+reuse a cache.
+
+One-time setup, from the PC that has Unity and the signing folder (repository Settings > Secrets and variables >
+Actions > New repository secret):
+
+| Secret | Value | How to copy it (PowerShell) |
+| --- | --- | --- |
+| `UNITY_LICENSE` | Unity license file contents | `Get-Content 'C:\ProgramData\Unity\Unity_lic.ulf' -Raw \| Set-Clipboard` |
+| `UNITY_EMAIL` / `UNITY_PASSWORD` | Unity account login | |
+| `ANDROID_KEYSTORE_BASE64` | the keystore, base64 | `[Convert]::ToBase64String([IO.File]::ReadAllBytes('<signing>\instlife-offline.keystore')) \| Set-Clipboard` |
+| `ANDROID_KEYSTORE_PASS` | `password=` line of keystore.properties | |
+| `ANDROID_KEY_ALIAS` | `alias=` line of keystore.properties | |
+
+The workflow refuses to build without the real key (a debug-signed APK would not update the installed game).
+The key is written to `signing/` (git-ignored) only for the build and deleted afterwards.
+
 ## What was changed from the original
 
 - **64-bit:** IL2CPP ARM64 build in Unity 6, 16 KB page-size aligned.

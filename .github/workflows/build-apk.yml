@@ -1,0 +1,134 @@
+# Builds the signed Android APK in the cloud on every push that touches the game, and attaches it to a
+# GitHub release ("InstLife APK #N") so it can be downloaded straight to a phone. No PC needed.
+#
+# One-time setup (repository Settings > Secrets and variables > Actions > New repository secret):
+#   UNITY_LICENSE           contents of your Unity license file (Unity_lic.ulf)
+#   UNITY_EMAIL             Unity account email
+#   UNITY_PASSWORD          Unity account password
+#   ANDROID_KEYSTORE_BASE64 instlife-offline.keystore encoded as base64
+#   ANDROID_KEYSTORE_PASS   keystore password (the "password" line of keystore.properties)
+#   ANDROID_KEY_ALIAS       key alias (the "alias" line of keystore.properties)
+# The keystore and passwords only exist on the build machine for the length of the build.
+
+name: Build APK
+
+on:
+  push:
+    paths:
+      - 'unity-project/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # to publish the release with the APK
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check secrets are set
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          missing=""
+          for v in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD KEYSTORE KEYSTORE_PASS KEY_ALIAS; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing secrets:$missing (see the setup notes at the top of build-apk.yml)."
+            echo "::error::Not building: without your own key the APK could not update the installed game."
+            exit 1
+          fi
+
+      - name: Free disk space (the Unity Android image is ~8 GB)
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: true
+
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Restore Unity Library cache
+        uses: actions/cache@v4
+        with:
+          path: unity-project/Library
+          key: Library-Android-${{ hashFiles('unity-project/Assets/**', 'unity-project/Packages/**', 'unity-project/ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Write signing files (git-ignored, deleted after the build)
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          mkdir -p signing
+          printf '%s' "$KEYSTORE" | tr -d '\r\n ' | base64 -d > signing/instlife-offline.keystore
+          {
+            echo "keystore=instlife-offline.keystore"
+            echo "alias=$KEY_ALIAS"
+            echo "password=$KEYSTORE_PASS"
+          } > signing/keystore.properties
+          test -s signing/instlife-offline.keystore
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity-project
+          unityVersion: 6000.5.6f1
+          targetPlatform: Android
+          buildMethod: InstLifeBuild.BuildAndroid
+          versioning: None
+
+      - name: Remove signing files
+        if: always()
+        run: sudo rm -rf signing
+
+      - name: Find the APK
+        id: apk
+        run: |
+          apk=$(ls builds/android/*.apk | head -1)
+          test -n "$apk"
+          echo "path=$apk" >> "$GITHUB_OUTPUT"
+          echo "size=$(du -h "$apk" | cut -f1)" >> "$GITHUB_OUTPUT"
+          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the APK as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: InstLife-apk-${{ github.run_number }}
+          path: ${{ steps.apk.outputs.path }}
+          retention-days: 14
+
+      - name: Publish the APK as a release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: InstLife APK #${{ github.run_number }} (${{ github.ref_name }})
+          prerelease: true
+          body: |
+            Built from `${{ github.ref_name }}` at ${{ steps.apk.outputs.sha }} (${{ steps.apk.outputs.size }}).
+            Install by downloading the .apk below on your phone. Signed with your key, so it updates the
+            installed game and keeps your saves.
+          files: ${{ steps.apk.outputs.path }}

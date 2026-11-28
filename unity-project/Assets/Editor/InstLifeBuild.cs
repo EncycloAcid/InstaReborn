@@ -139,9 +139,28 @@ public static class InstLifeBuild
 	}
 
 	// Signing key is passed in via environment variables so no password lives in project settings.
+	// Without them, <repo>/signing/keystore.properties is used if present (the cloud build writes it
+	// from GitHub secrets for the duration of the build; it's git-ignored and never committed).
 	private static void ApplyKeystoreFromEnvironment()
 	{
 		string keystore = Environment.GetEnvironmentVariable("INSTLIFE_KEYSTORE");
+		string alias = Environment.GetEnvironmentVariable("INSTLIFE_KEY_ALIAS");
+		string pass = Environment.GetEnvironmentVariable("INSTLIFE_KEYSTORE_PASS");
+		string propsPath = Path.Combine(ProjectRoot, "..", "signing", "keystore.properties");
+		if (string.IsNullOrEmpty(keystore) && File.Exists(propsPath))
+		{
+			foreach (string line in File.ReadAllLines(propsPath))
+			{
+				int eq = line.IndexOf('=');
+				if (eq <= 0) continue;
+				string key = line.Substring(0, eq).Trim();
+				string value = line.Substring(eq + 1).Trim();
+				if (key == "keystore") keystore = Path.IsPathRooted(value) ? value : Path.GetFullPath(Path.Combine(Path.GetDirectoryName(propsPath), value));
+				else if (key == "alias") alias = value;
+				else if (key == "password") pass = value;
+			}
+			Debug.Log("[InstLifeBuild] Signing details from signing/keystore.properties.");
+		}
 		if (string.IsNullOrEmpty(keystore))
 		{
 			Debug.Log("[InstLifeBuild] No INSTLIFE_KEYSTORE set; Unity will sign with its debug key.");
@@ -150,9 +169,9 @@ public static class InstLifeBuild
 		}
 		PlayerSettings.Android.useCustomKeystore = true;
 		PlayerSettings.Android.keystoreName = keystore;
-		PlayerSettings.Android.keystorePass = Environment.GetEnvironmentVariable("INSTLIFE_KEYSTORE_PASS");
-		PlayerSettings.Android.keyaliasName = Environment.GetEnvironmentVariable("INSTLIFE_KEY_ALIAS");
-		PlayerSettings.Android.keyaliasPass = Environment.GetEnvironmentVariable("INSTLIFE_KEYSTORE_PASS");
+		PlayerSettings.Android.keystorePass = pass;
+		PlayerSettings.Android.keyaliasName = alias;
+		PlayerSettings.Android.keyaliasPass = pass;
 	}
 
 	private static void Run(BuildPlayerOptions options)
