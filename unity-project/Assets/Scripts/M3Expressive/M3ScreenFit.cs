@@ -49,7 +49,7 @@ public class M3ScreenFit : MonoBehaviour
 	// M3 Expressive floating navigation bar at the bottom (set by M3Skin for the M3 schemes).
 	public static bool NavAtBottom;
 	public const float FloatSide = 30f;   // gap to the screen sides (~11dp)
-	public const float FloatGap = 22f;    // gap above the gesture bar / screen bottom
+	public const float FloatGap = 34f;    // gap above the gesture bar / screen bottom
 	private const float FloatAbovePages = 18f;
 
 	// Height taken at the bottom by the floating nav bar (0 when the nav is at the top), so
@@ -181,7 +181,7 @@ public class M3ScreenFit : MonoBehaviour
 			{
 				continue;
 			}
-			if (r.anchorMin == Vector2.zero && r.anchorMax == Vector2.one && r != navShadow)
+			if (r.anchorMin == Vector2.zero && r.anchorMax == Vector2.one && r != navShadow && r.name != "M3Backdrop")
 			{
 				bool navPage = System.Array.IndexOf(NavPages, r.name) >= 0;
 				float top = TopInset + (navPage ? NavExtra : 0f);
@@ -251,25 +251,90 @@ public class M3ScreenFit : MonoBehaviour
 		}
 		if (navShadow == null)
 		{
-			GameObject go = new GameObject("M3NavShadow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+			// Soft elevation: a few stacked, faint, slightly larger rounded layers (no blur in uGUI).
+			GameObject go = new GameObject("M3NavShadow", typeof(RectTransform), typeof(LayoutElement));
 			go.layer = navBar.gameObject.layer;
 			go.GetComponent<LayoutElement>().ignoreLayout = true;
 			navShadow = (RectTransform)go.transform;
 			navShadow.SetParent(transform, false);
 			navShadow.SetSiblingIndex(navBar.GetSiblingIndex()); // drawn just before (under) the bar
-			Image img = go.GetComponent<Image>();
-			img.raycastTarget = false;
-			img.color = new Color(0f, 0f, 0f, 0.28f);
-			M3Shape.Apply(img, M3Shape.ShapeMode.Radius, 68f);
+			for (int k = 0; k < ShadowLayers; k++)
+			{
+				GameObject layer = new GameObject("Layer" + k, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+				layer.layer = go.layer;
+				RectTransform lr = (RectTransform)layer.transform;
+				lr.SetParent(navShadow, false);
+				float grow = 2f + 5f * k;
+				lr.anchorMin = Vector2.zero;
+				lr.anchorMax = Vector2.one;
+				lr.offsetMin = new Vector2(-grow, -grow - 3f - 2f * k);
+				lr.offsetMax = new Vector2(grow, grow - 3f - 2f * k);
+				Image img = layer.GetComponent<Image>();
+				img.raycastTarget = false;
+				img.color = new Color(0f, 0f, 0f, 0.075f - 0.015f * k);
+				M3Shape.Apply(img, M3Shape.ShapeMode.Radius, 68f + grow);
+			}
 		}
 		navShadow.anchorMin = navBar.anchorMin;
 		navShadow.anchorMax = navBar.anchorMax;
 		navShadow.pivot = navBar.pivot;
-		navShadow.offsetMin = new Vector2(FloatSide - 4f, 0f);
-		navShadow.offsetMax = new Vector2(-FloatSide + 4f, 0f);
-		navShadow.sizeDelta = new Vector2(navShadow.sizeDelta.x, navH + 6f);
-		navShadow.anchoredPosition = new Vector2(0f, BottomInset + FloatGap - 9f);
+		navShadow.offsetMin = new Vector2(FloatSide, 0f);
+		navShadow.offsetMax = new Vector2(-FloatSide, 0f);
+		navShadow.sizeDelta = new Vector2(navShadow.sizeDelta.x, navH);
+		navShadow.anchoredPosition = navBar.anchoredPosition;
 	}
+
+	private const int ShadowLayers = 4;
+
+	// M3 schemes: a full-screen backdrop in the scheme's background colour, so the strip around the
+	// floating nav bar (below the pages) isn't the camera's clear colour. null removes it.
+	public static void SetBackdrop(Transform canvas, Color? colour)
+	{
+		if (canvas == null)
+		{
+			return;
+		}
+		M3ScreenFit fit = canvas.GetComponent<M3ScreenFit>();
+		Transform existing = canvas.Find("M3Backdrop");
+		if (colour == null)
+		{
+			if (existing != null) existing.gameObject.SetActive(false);
+			if (fit != null && fit.cam != null && fit.hasCamColour) fit.cam.backgroundColor = fit.camColour;
+			return;
+		}
+		RectTransform bd;
+		if (existing == null)
+		{
+			GameObject go = new GameObject("M3Backdrop", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+			go.layer = canvas.gameObject.layer;
+			go.GetComponent<LayoutElement>().ignoreLayout = true;
+			go.GetComponent<Image>().raycastTarget = false;
+			bd = (RectTransform)go.transform;
+			bd.SetParent(canvas, false);
+		}
+		else
+		{
+			bd = (RectTransform)existing;
+			bd.gameObject.SetActive(true);
+		}
+		bd.SetAsFirstSibling();
+		bd.anchorMin = Vector2.zero;
+		bd.anchorMax = Vector2.one;
+		bd.offsetMin = bd.offsetMax = Vector2.zero;
+		bd.GetComponent<Image>().color = colour.Value;
+		if (fit != null && fit.cam != null)
+		{
+			if (!fit.hasCamColour)
+			{
+				fit.camColour = fit.cam.backgroundColor;
+				fit.hasCamColour = true;
+			}
+			fit.cam.backgroundColor = colour.Value;
+		}
+	}
+
+	private Color camColour;
+	private bool hasCamColour;
 
 	// A "page" fills the 1920px design height, pinned to the bottom of its parent.
 	private static bool IsFullPage(RectTransform r)
@@ -421,7 +486,9 @@ public class M3ScreenFit : MonoBehaviour
 			{
 				continue;
 			}
-			float x = (i + 0.5f) / n;
+			// Floating bar: keep the outer labels clear of its rounded ends.
+			float pad = NavAtBottom ? 0.022f : 0f;
+			float x = pad + (1f - 2f * pad) * (i + 0.5f) / n;
 			b.anchorMin = new Vector2(x, b.anchorMin.y);
 			b.anchorMax = new Vector2(x, b.anchorMax.y);
 			b.anchoredPosition = new Vector2(0f, b.anchoredPosition.y);

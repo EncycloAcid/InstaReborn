@@ -29,9 +29,11 @@ public static class M3Skin
 		M3ScreenFit.Install(FindCanvas(mgr));
 		if (!Active || mgr == null)
 		{
+			M3ScreenFit.SetBackdrop(FindCanvas(mgr), null);
 			return;
 		}
 		M3Palette p = M3Palette.For(cs.schemeName);
+		M3ScreenFit.SetBackdrop(FindCanvas(mgr), p.Surface);
 		Current = p;
 		Font emphasis = FindFont("Semibold") ?? FindFont("Bold");
 		Transform canvas = FindCanvas(mgr);
