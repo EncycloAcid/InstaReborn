@@ -30,6 +30,7 @@ public static class M3Skin
 		if (!Active || mgr == null)
 		{
 			M3ScreenFit.SetBackdrop(FindCanvas(mgr), null);
+			M3EventsFeed.Uninstall();
 			return;
 		}
 		M3Palette p = M3Palette.For(cs.schemeName);
@@ -172,6 +173,7 @@ public static class M3Skin
 		StyleScrollbars(p);
 		StyleLists(p);
 		StyleEventsLog();
+		M3EventsFeed.Install(p);
 		CleanBackgrounds();
 		AddPageMotion(canvas);
 	}
@@ -705,6 +707,7 @@ public static class M3Skin
 		{
 			FloatingNavSurface(at.GetComponent<Image>(), Current); // ApplyTheme just reset its colour
 		}
+		M3EventsFeed.AfterApplyTheme(at);
 		M3Role role = at.GetComponent<M3Role>();
 		if (role != null)
 		{

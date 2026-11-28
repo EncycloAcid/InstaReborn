@@ -87,6 +87,7 @@ public class EventHandler : MonoBehaviour
 		Canvas.ForceUpdateCanvases();
 		eventsScroll.velocity += new Vector2(0f, settingsH.eventsLogSpeed.value);
 		Canvas.ForceUpdateCanvases();
+		M3EventsFeed.Changed(false);
 	}
 
 	public void GenericEvent(string eventMessage, bool birth)
@@ -115,6 +116,7 @@ public class EventHandler : MonoBehaviour
 			MoveEventsLogPaddingToBottom();
 		}
 		instance.AddEventToArray(eventMessage.TrimStart());
+		M3EventsFeed.Changed(false);
 		if (!birth)
 		{
 			if (eventsScroll.enabled)
@@ -181,6 +183,7 @@ public class EventHandler : MonoBehaviour
 		EventLogTextObjects.Clear();
 		section = 0;
 		events.gameObject.GetComponent<RectTransform>().offsetMax = new Vector2(events.gameObject.GetComponent<RectTransform>().offsetMax.x, 0f);
+		M3EventsFeed.Changed(true);
 		MenuHandler.instance.OpenEventsPage();
 	}
 
@@ -219,5 +222,6 @@ public class EventHandler : MonoBehaviour
 			num++;
 		}
 		section = num - 1;
+		M3EventsFeed.Changed(true);
 	}
 }
