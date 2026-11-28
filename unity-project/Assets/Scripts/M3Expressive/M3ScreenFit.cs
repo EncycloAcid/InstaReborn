@@ -43,6 +43,13 @@ public class M3ScreenFit : MonoBehaviour
 	private Image navImage;
 	private Image statusFill;
 
+	// Extra nav-bar height (M3 labels under the icons); the main pages start that much lower.
+	public static float NavExtra;
+
+	// The pages the nav bar switches between (they sit under the nav bar).
+	private static readonly string[] NavPages = { "Agent / Events Page", "Education Page", "Work Page", "Family Page", "Luxury Page", "Personal Page", "Settings Page" };
+	private float navBaseH;
+
 	// Notch / status bar (top) and gesture bar (bottom) in canvas units, from Screen.safeArea.
 	public static float TopInset { get; private set; }
 	public static float BottomInset { get; private set; }
@@ -96,6 +103,7 @@ public class M3ScreenFit : MonoBehaviour
 		if (navBar != null)
 		{
 			navBaseY = navBar.anchoredPosition.y;
+			navBaseH = navBar.sizeDelta.y;
 			navImage = navBar.GetComponent<Image>();
 		}
 	}
@@ -163,15 +171,17 @@ public class M3ScreenFit : MonoBehaviour
 			}
 			if (r.anchorMin == Vector2.zero && r.anchorMax == Vector2.one)
 			{
+				float top = TopInset + (System.Array.IndexOf(NavPages, r.name) >= 0 ? NavExtra : 0f);
 				r.offsetMin = new Vector2(r.offsetMin.x, BottomInset);
-				r.offsetMax = new Vector2(r.offsetMax.x, -TopInset);
+				r.offsetMax = new Vector2(r.offsetMax.x, -top);
 			}
 		}
 		if (navBar == null)
 		{
 			return;
 		}
-		navBar.anchoredPosition = new Vector2(navBar.anchoredPosition.x, navBaseY - TopInset);
+		navBar.sizeDelta = new Vector2(navBar.sizeDelta.x, navBaseH + NavExtra);
+		navBar.anchoredPosition = new Vector2(navBar.anchoredPosition.x, navBaseY - TopInset - NavExtra * 0.5f);
 		if (statusFill == null && TopInset > 0f)
 		{
 			GameObject go = new GameObject("M3StatusBarFill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
@@ -220,8 +230,19 @@ public class M3ScreenFit : MonoBehaviour
 		page.anchorMax = new Vector2(page.anchorMax.x, 1f);
 		page.offsetMin = new Vector2(oMin.x, bottom);
 		page.offsetMax = new Vector2(oMax.x, top - DesignHeight);
-		if (page.GetComponent<LayoutGroup>() != null)
+		LayoutGroup layout = page.GetComponent<LayoutGroup>();
+		if (layout != null && layout.enabled)
 		{
+			// The page's layout places its children; only stop scaled stretched cards growing with
+			// the taller page (they'd grow by their scale too and push the rest off the screen).
+			foreach (Transform t in page)
+			{
+				RectTransform child = t as RectTransform;
+				if (child != null && !Mathf.Approximately(child.anchorMin.y, child.anchorMax.y) && Mathf.Abs(child.localScale.y - 1f) > 0.01f)
+				{
+					FreezeHeight(child);
+				}
+			}
 			return;
 		}
 		foreach (Transform t in page)
@@ -251,13 +272,7 @@ public class M3ScreenFit : MonoBehaviour
 		{
 			// A stretched element drawn at a scale (e.g. 2.5x cards on the country page): growing its
 			// rect would grow it by that scale too, so freeze its design height and pin it instead.
-			float h = (c.anchorMax.y - c.anchorMin.y) * D + c.sizeDelta.y;
-			float bottom = c.anchorMin.y * D + c.offsetMin.y;
-			float pivotAt = bottom + c.pivot.y * h;
-			c.anchorMin = new Vector2(c.anchorMin.x, 0.5f);
-			c.anchorMax = new Vector2(c.anchorMax.x, 0.5f);
-			c.sizeDelta = new Vector2(c.sizeDelta.x, h);
-			c.anchoredPosition = new Vector2(c.anchoredPosition.x, pivotAt - D * 0.5f);
+			FreezeHeight(c);
 		}
 		if (!Mathf.Approximately(c.anchorMin.y, c.anchorMax.y))
 		{
@@ -279,6 +294,19 @@ public class M3ScreenFit : MonoBehaviour
 		c.anchorMin = new Vector2(c.anchorMin.x, edge);
 		c.anchorMax = new Vector2(c.anchorMax.x, edge);
 		c.anchoredPosition = new Vector2(c.anchoredPosition.x, pivotY - edge * D);
+	}
+
+	// Turns a vertically stretched element into a fixed-height one at the same design position.
+	private static void FreezeHeight(RectTransform c)
+	{
+		const float D = DesignHeight;
+		float h = (c.anchorMax.y - c.anchorMin.y) * D + c.sizeDelta.y;
+		float bottom = c.anchorMin.y * D + c.offsetMin.y;
+		float pivotAt = bottom + c.pivot.y * h;
+		c.anchorMin = new Vector2(c.anchorMin.x, 0.5f);
+		c.anchorMax = new Vector2(c.anchorMax.x, 0.5f);
+		c.sizeDelta = new Vector2(c.sizeDelta.x, h);
+		c.anchoredPosition = new Vector2(c.anchoredPosition.x, pivotAt - D * 0.5f);
 	}
 
 	// Panels exactly as wide as the 1080px design (e.g. the partner page) touch both screen edges;

@@ -7,14 +7,24 @@ public class M3NavIndicator : MonoBehaviour
 {
 	private static readonly string[,] NavToPage =
 	{
-		{ "Events Button", "Agent / Events Page" },
-		{ "Education Button", "Education Page" },
-		{ "Job Button", "Work Page" },
-		{ "Romance Button", "Family Page" },
-		{ "Home Button", "Luxury Page" },
-		{ "Personal Button", "Personal Page" },
-		{ "Settings Button", "Settings Page" },
+		{ "Events Button", "Agent / Events Page", "Life" },
+		{ "Education Button", "Education Page", "School" },
+		{ "Job Button", "Work Page", "Work" },
+		{ "Romance Button", "Family Page", "Family" },
+		{ "Home Button", "Luxury Page", "Assets" },
+		{ "Personal Button", "Personal Page", "You" },
+		{ "Settings Button", "Settings Page", "Settings" },
 	};
+
+	// Extra nav-bar height for the M3 labels under the icons (canvas units, ~21dp).
+	public const float LabelSpace = 56f;
+	private const float IconLift = 18f;     // icon + pill move up to make room
+	private const float LabelY = -58f;      // label centre, relative to the bar's centre
+	private const int LabelSize = 30;       // ~12sp, M3 "label medium"
+
+	private Text[] labels;
+	private Color32 labelActive;
+	private Color32 labelIdle;
 
 	private GameObject[] pages;
 	private RectTransform[] pills;
@@ -30,7 +40,11 @@ public class M3NavIndicator : MonoBehaviour
 		pillColor = palette.SecondaryContainer;
 		iconActive = palette.OnSecondaryContainer;
 		iconIdle = palette.OnSurfaceVariant;
+		labelActive = palette.OnSurface;
+		labelIdle = palette.OnSurfaceVariant;
 		int n = NavToPage.GetLength(0);
+		labels = new Text[n];
+		Font font = LabelFont();
 		icons = new M3Icon[n];
 		pages = new GameObject[n];
 		pills = new RectTransform[n];
@@ -68,10 +82,54 @@ public class M3NavIndicator : MonoBehaviour
 			{
 				icons[i] = M3Icon.Apply(iconT.GetComponent<Image>(), iconIdle, glyph);
 			}
+			labels[i] = Label(button as RectTransform, NavToPage[i, 2], font);
 			bool active = pages[i] != null && pages[i].activeInHierarchy;
 			springs[i] = M3Spring.FastSpatial(active ? 1f : 0f);
 			Paint(i);
 		}
+	}
+
+	// Label under a destination's icon. A child of the bar (not the 3x-scaled button) so the text
+	// is rasterised at its real size and stays sharp; it shares the button's horizontal anchor.
+	private Text Label(RectTransform button, string text, Font font)
+	{
+		if (button == null)
+		{
+			return null;
+		}
+		button.anchoredPosition = new Vector2(button.anchoredPosition.x, IconLift);
+		Transform existing = transform.Find("M3NavLabel " + text);
+		GameObject go = existing != null ? existing.gameObject : new GameObject("M3NavLabel " + text, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(LayoutElement));
+		go.layer = gameObject.layer;
+		go.GetComponent<LayoutElement>().ignoreLayout = true;
+		RectTransform rt = (RectTransform)go.transform;
+		rt.SetParent(transform, false);
+		rt.anchorMin = new Vector2(button.anchorMin.x, 0.5f);
+		rt.anchorMax = new Vector2(button.anchorMax.x, 0.5f);
+		rt.pivot = new Vector2(0.5f, 0.5f);
+		rt.sizeDelta = new Vector2(170f, 44f);
+		rt.anchoredPosition = new Vector2(0f, LabelY);
+		Text t = go.GetComponent<Text>();
+		t.font = font;
+		t.fontSize = LabelSize;
+		t.alignment = TextAnchor.MiddleCenter;
+		t.horizontalOverflow = HorizontalWrapMode.Overflow;
+		t.verticalOverflow = VerticalWrapMode.Overflow;
+		t.raycastTarget = false;
+		t.text = text;
+		return t;
+	}
+
+	private static Font LabelFont()
+	{
+		Font fallback = null;
+		foreach (Font f in Resources.FindObjectsOfTypeAll<Font>())
+		{
+			if (!f.name.Contains("OpenSans")) continue;
+			if (f.name.Contains("Semibold")) return f;
+			if (fallback == null && !f.name.Contains("Italic")) fallback = f;
+		}
+		return fallback != null ? fallback : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 	}
 
 	private static GameObject FindChild(Transform parent, string name)
@@ -122,6 +180,10 @@ public class M3NavIndicator : MonoBehaviour
 		if (icons[i] != null)
 		{
 			icons[i].SetColor(Color32.Lerp(iconIdle, iconActive, Mathf.Clamp01(v)));
+		}
+		if (labels != null && labels[i] != null)
+		{
+			labels[i].color = Color32.Lerp(labelIdle, labelActive, Mathf.Clamp01(v));
 		}
 	}
 }

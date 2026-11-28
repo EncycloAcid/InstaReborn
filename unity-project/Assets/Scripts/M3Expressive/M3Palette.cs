@@ -15,6 +15,7 @@ public sealed class M3Palette
 	public Color32 Surface, SurfaceContainerLow, SurfaceContainer, SurfaceContainerHigh, SurfaceContainerHighest;
 	public Color32 OnSurface, OnSurfaceVariant, Outline, OutlineVariant;
 	public Color32 Scrim;
+	public Color32 Error, ErrorContainer, OnErrorContainer;
 
 	public static bool IsM3(string schemeName)
 	{
@@ -75,6 +76,7 @@ public sealed class M3Palette
 			OnSurface = Hex(0xE2E2E9), OnSurfaceVariant = Hex(0xC4C6D0),
 			Outline = Hex(0x8E9099), OutlineVariant = Hex(0x44474E),
 			Scrim = new Color32(0, 0, 0, 140),
+			Error = Hex(0xFFB4AB), ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
 		};
 	}
 
@@ -91,6 +93,7 @@ public sealed class M3Palette
 			OnSurface = Hex(0x191C20), OnSurfaceVariant = Hex(0x44474E),
 			Outline = Hex(0x74777F), OutlineVariant = Hex(0xC4C6D0),
 			Scrim = new Color32(0, 0, 0, 110),
+			Error = Hex(0xBA1A1A), ErrorContainer = Hex(0xFFDAD6), OnErrorContainer = Hex(0x410002),
 		};
 	}
 }

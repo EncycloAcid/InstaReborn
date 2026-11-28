@@ -30,6 +30,17 @@ public class ApplyTheme : MonoBehaviour
 
 	private void Start()
 	{
+		ApplyThemeColours();
+		// Offline rebuild: re-apply an M3 role colour (quiet/destructive) this just reset.
+		M3Role role = GetComponent<M3Role>();
+		if (role != null)
+		{
+			role.Apply();
+		}
+	}
+
+	private void ApplyThemeColours()
+	{
 		if (UIType == _UIType.NavBar)
 		{
 			GetComponent<Image>().color = ColourSchemeManager.instance.selectedScheme.NavBar;

@@ -20,8 +20,9 @@ public static class M3Skin
 	public static void OnSchemeApplied(ColourSchemeManager mgr, ColourSchemeManager.ColourScheme cs)
 	{
 		StripAdLabels();
-		M3ScreenFit.Install(FindCanvas(mgr));
 		Active = cs != null && M3Palette.IsM3(cs.schemeName);
+		M3ScreenFit.NavExtra = Active ? M3NavIndicator.LabelSpace : 0f; // labelled M3 nav bar is taller
+		M3ScreenFit.Install(FindCanvas(mgr));
 		if (!Active || mgr == null)
 		{
 			return;
@@ -30,6 +31,7 @@ public static class M3Skin
 		Font emphasis = FindFont("Semibold") ?? FindFont("Bold");
 		Transform canvas = FindCanvas(mgr);
 		HashSet<Button> handled = new HashSet<Button>();
+		List<Button> listButtons = new List<Button>();
 
 		HashSet<Button> themed = new HashSet<Button>();
 		AddAll(themed, mgr.Buttons);
@@ -86,6 +88,7 @@ public static class M3Skin
 				}
 			}
 			AddPress(b.gameObject);
+			listButtons.Add(b);
 		}
 
 		ShapeAll(mgr.Panels, M3Shape.ShapeMode.Radius, CardRadius);
@@ -148,7 +151,13 @@ public static class M3Skin
 			}
 		}
 		StyleIcons(canvas, p);
+		foreach (Button b in listButtons)
+		{
+			ListRow(b);
+			ApplyRole(b, p);
+		}
 		StyleScrollbars(p);
+		StyleLists(p);
 		StyleEventsLog();
 		CleanBackgrounds();
 		AddPageMotion(canvas);
@@ -325,6 +334,144 @@ public static class M3Skin
 		hero.offsetMin = new Vector2(card.offsetMin.x, HeroBottom);
 		hero.offsetMax = new Vector2(card.offsetMax.x, HeroBottom + HeroHeight);
 		card.offsetMin = new Vector2(card.offsetMin.x, HeroBottom + HeroHeight + HeroGap);
+	}
+
+	// M3 list row: wide buttons with a leading icon get a left-aligned label right after the icon
+	// (the original centred the label while the icon sat at the far left, which looked unbalanced).
+	private static void ListRow(Button b)
+	{
+		RectTransform br = (RectTransform)b.transform;
+		float w = br.rect.width;
+		if (w < 300f)
+		{
+			return;
+		}
+		RectTransform icon = null;
+		foreach (Transform c in b.transform)
+		{
+			if (c.GetComponent<M3Icon>() != null)
+			{
+				icon = (RectTransform)c;
+				break;
+			}
+		}
+		if (icon == null || icon.anchorMin != new Vector2(0.5f, 0.5f) || icon.anchorMax != new Vector2(0.5f, 0.5f) || icon.anchoredPosition.x > -w * 0.2f)
+		{
+			return;
+		}
+		float iconRight = icon.anchoredPosition.x + icon.rect.width * (1f - icon.pivot.x) * icon.localScale.x;
+		float left = w * 0.5f + iconRight + 30f;
+		foreach (Transform c in b.transform)
+		{
+			Text t = c.GetComponent<Text>();
+			if (t == null || t.font == M3Icon.IconFont)
+			{
+				continue;
+			}
+			RectTransform tr = t.rectTransform;
+			if (tr.anchorMin != Vector2.zero || tr.anchorMax != Vector2.one)
+			{
+				continue;
+			}
+			tr.offsetMin = new Vector2(left, tr.offsetMin.y);
+			tr.offsetMax = new Vector2(-36f, tr.offsetMax.y);
+			t.alignment = TextAnchor.MiddleLeft;
+		}
+	}
+
+	// Colour by meaning (M3 emphasis): "Close"/"Cancel" become quiet text buttons in the primary
+	// colour; destructive actions use the error container colours.
+	private static readonly string[] Destructive =
+	{
+		"Quit Job", "Force Quit Job", "Dropout", "Abandon", "Kick Out", "Assault", "Leave Partner", "End Game",
+		"Suicide", "Exit Game", "Disband", "AWOL", "Start a Riot", "Attempt to Escape", "Retire", "Divorce", "Break Up"
+	};
+
+	private static void ApplyRole(Button b, M3Palette p)
+	{
+		string label = LabelOf(b);
+		if (string.IsNullOrEmpty(label))
+		{
+			return;
+		}
+		bool quiet = label.StartsWith("Close") || label == "Cancel" || label == "Back";
+		bool danger = false;
+		foreach (string d in Destructive)
+		{
+			danger |= label.StartsWith(d);
+		}
+		if (!quiet && !danger)
+		{
+			return;
+		}
+		Color fill = quiet ? new Color(1f, 1f, 1f, 0f) : (Color)p.ErrorContainer;
+		Color ink = quiet ? (Color)p.Primary : (Color)p.OnErrorContainer;
+		M3Role role = b.GetComponent<M3Role>();
+		if (role == null)
+		{
+			role = b.gameObject.AddComponent<M3Role>();
+		}
+		role.Fill = fill;
+		role.Ink = ink;
+		role.Quiet = quiet;
+		role.Apply();
+	}
+
+	// Paints a button for its role. Kept on the button so it can be re-applied after the game's own
+	// ApplyTheme.Start, which resets button colours the first time a page opens.
+	public static void PaintRole(Button b, Color fill, Color ink, bool quiet)
+	{
+		Color overlay = quiet ? new Color(ink.r, ink.g, ink.b, 0.12f) : Color.Lerp(fill, ink, 0.12f);
+		ColorBlock cb = b.colors;
+		cb.normalColor = fill;
+		cb.selectedColor = fill;
+		cb.highlightedColor = quiet ? overlay : Color.Lerp(fill, ink, 0.08f);
+		cb.pressedColor = overlay;
+		cb.colorMultiplier = 1f;
+		b.colors = cb;
+		Image img = b.targetGraphic as Image;
+		if (img != null)
+		{
+			img.color = Color.white; // the colour block above is the fill
+		}
+		foreach (Text t in b.GetComponentsInChildren<Text>(true))
+		{
+			if (t.font != M3Icon.IconFont)
+			{
+				t.color = ink;
+			}
+		}
+		foreach (M3Icon icon in b.GetComponentsInChildren<M3Icon>(true))
+		{
+			icon.SetColor(ink);
+		}
+	}
+
+	private static string LabelOf(Button b)
+	{
+		foreach (Text t in b.GetComponentsInChildren<Text>(true))
+		{
+			if (t.font != M3Icon.IconFont && !string.IsNullOrEmpty(t.text))
+			{
+				return t.text.Trim();
+			}
+		}
+		return null;
+	}
+
+	// Every list in M3 surface colours. The scheme code only themed some lists, so others (e.g.
+	// siblings) kept the library's white rows with pale text.
+	private static void StyleLists(M3Palette p)
+	{
+		foreach (ListView lv in All<ListView>())
+		{
+			lv.BackgroundColor = p.SurfaceContainerHigh;
+			lv.TextColor = p.OnSurface;
+			lv.HighlightedBackgroundColor = p.SurfaceContainerHighest;
+			lv.HighlightedTextColor = p.OnSurface;
+			lv.SelectedBackgroundColor = p.SecondaryContainer;
+			lv.SelectedTextColor = p.OnSecondaryContainer;
+		}
 	}
 
 	// Scrollbars: a subtle handle with no track, hidden when the content fits (they showed as a
@@ -607,5 +754,40 @@ public static class M3Skin
 			}
 		}
 		return null;
+	}
+}
+
+// A button's M3 role colours (see M3Skin.ApplyRole).
+public class M3Role : MonoBehaviour
+{
+	public Color Fill;
+	public Color Ink;
+	public bool Quiet;
+
+	private bool pending = true;
+
+	// Re-apply once at the end of the frame a page opens, after every ApplyTheme.Start has run
+	// (text labels have their own ApplyTheme that resets their colour too).
+	private void OnEnable()
+	{
+		pending = true;
+	}
+
+	private void LateUpdate()
+	{
+		if (pending)
+		{
+			pending = false;
+			Apply();
+		}
+	}
+
+	public void Apply()
+	{
+		Button b = GetComponent<Button>();
+		if (b != null && M3Skin.Active)
+		{
+			M3Skin.PaintRole(b, Fill, Ink, Quiet);
+		}
 	}
 }
