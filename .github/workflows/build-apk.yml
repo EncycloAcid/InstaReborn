@@ -125,7 +125,7 @@ jobs:
         with:
           tag_name: apk-build-${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: InstLife APK #${{ github.run_number }} (${{ github.ref_name }})
+          name: "InstLife APK #${{ github.run_number }} (${{ github.ref_name }})"
           prerelease: true
           body: |
             Built from `${{ github.ref_name }}` at ${{ steps.apk.outputs.sha }} (${{ steps.apk.outputs.size }}).
