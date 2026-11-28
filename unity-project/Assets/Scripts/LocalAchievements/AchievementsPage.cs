@@ -12,12 +12,12 @@ public class AchievementsPage : MonoBehaviour
 	private const string LockGlyph = "";   // lock
 	private const string CloseGlyph = "";  // close
 
-	private const float Margin = 40f;
-	private const float BarHeight = 168f;
+	internal const float Margin = 40f;
+	internal const float BarHeight = 168f;
 
 	private static AchievementsPage open;
 
-	private struct Theme
+	internal struct Theme
 	{
 		public Color Background, Card, OnBackground, OnBackgroundDim, Accent, IconOn, IconOnGlyph, IconOff, IconOffGlyph, Track;
 	}
@@ -216,14 +216,14 @@ public class AchievementsPage : MonoBehaviour
 		Stretch(val.rectTransform, 560f, 40f, 0f, 0f);
 	}
 
-	private static void SectionHeader(Transform parent, string text, Theme t)
+	internal static void SectionHeader(Transform parent, string text, Theme t)
 	{
 		Text h = NewText("Section", parent, text, 36, t.Accent, true, TextAnchor.LowerLeft);
 		LayoutElement le = h.gameObject.AddComponent<LayoutElement>();
 		le.preferredHeight = 110f;
 	}
 
-	private static RectTransform Card(Transform parent, string name, float height, Theme t)
+	internal static RectTransform Card(Transform parent, string name, float height, Theme t)
 	{
 		RectTransform row = NewRect(name, parent);
 		Image img = row.gameObject.AddComponent<Image>();
@@ -294,7 +294,7 @@ public class AchievementsPage : MonoBehaviour
 
 	// ---- Helpers ----
 
-	private static Theme CurrentTheme()
+	internal static Theme CurrentTheme()
 	{
 		ColourSchemeManager mgr = ColourSchemeManager.instance;
 		ColourSchemeManager.ColourScheme cs = mgr != null ? mgr.selectedScheme : null;
@@ -330,7 +330,7 @@ public class AchievementsPage : MonoBehaviour
 		};
 	}
 
-	private static Transform FindCanvas()
+	internal static Transform FindCanvas()
 	{
 		foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
 		{
@@ -345,7 +345,7 @@ public class AchievementsPage : MonoBehaviour
 	private static Font regular;
 	private static Font semibold;
 
-	private static Font GetFont(bool bold)
+	internal static Font GetFont(bool bold)
 	{
 		if (regular == null)
 		{
@@ -363,7 +363,7 @@ public class AchievementsPage : MonoBehaviour
 		return bold && semibold != null ? semibold : regular;
 	}
 
-	private static RectTransform NewRect(string name, Transform parent)
+	internal static RectTransform NewRect(string name, Transform parent)
 	{
 		GameObject go = new GameObject(name, typeof(RectTransform));
 		go.layer = parent.gameObject.layer;
@@ -373,7 +373,7 @@ public class AchievementsPage : MonoBehaviour
 		return rt;
 	}
 
-	private static Text NewText(string name, Transform parent, string text, int size, Color color, bool bold, TextAnchor align)
+	internal static Text NewText(string name, Transform parent, string text, int size, Color color, bool bold, TextAnchor align)
 	{
 		RectTransform rt = NewRect(name, parent);
 		Text t = rt.gameObject.AddComponent<Text>();
@@ -389,7 +389,7 @@ public class AchievementsPage : MonoBehaviour
 		return t;
 	}
 
-	private static Text NewGlyph(Transform parent, string glyph, int size, Color color)
+	internal static Text NewGlyph(Transform parent, string glyph, int size, Color color)
 	{
 		RectTransform rt = NewRect("Glyph", parent);
 		Text t = rt.gameObject.AddComponent<Text>();
@@ -405,7 +405,7 @@ public class AchievementsPage : MonoBehaviour
 		return t;
 	}
 
-	private static void Stretch(RectTransform rt, float left = 0f, float right = 0f, float bottom = 0f, float top = 0f)
+	internal static void Stretch(RectTransform rt, float left = 0f, float right = 0f, float bottom = 0f, float top = 0f)
 	{
 		rt.anchorMin = Vector2.zero;
 		rt.anchorMax = Vector2.one;
@@ -414,7 +414,7 @@ public class AchievementsPage : MonoBehaviour
 	}
 
 	// A full-width band (inside the side margins) at a fixed distance from the top.
-	private static void TopBand(RectTransform rt, float fromTop, float height)
+	internal static void TopBand(RectTransform rt, float fromTop, float height)
 	{
 		rt.anchorMin = new Vector2(0f, 1f);
 		rt.anchorMax = new Vector2(1f, 1f);

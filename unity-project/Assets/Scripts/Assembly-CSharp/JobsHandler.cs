@@ -634,6 +634,7 @@ public class JobsHandler : MonoBehaviour
 		if (YearHandler.instance != null)
 		{
 			RealCompanies.FillForYear(this, YearHandler.instance.currentYear);
+			StockMarket.Reset(YearHandler.instance.currentYear); // new life: no investments yet
 		}
 	}
 
@@ -2124,14 +2125,17 @@ public class JobsHandler : MonoBehaviour
 			case "2-for-1":
 				company.sharePrice /= 2f;
 				company.sharesOutstanding *= 2;
+				StockMarket.OnSplit(company.name, 2f);
 				break;
 			case "3-for-1":
 				company.sharePrice /= 3f;
 				company.sharesOutstanding *= 3;
+				StockMarket.OnSplit(company.name, 3f);
 				break;
 			case "3-for-2":
 				company.sharePrice /= 1.5f;
 				company.sharesOutstanding = (int)((float)company.sharesOutstanding * 1.5f);
+				StockMarket.OnSplit(company.name, 1.5f);
 				break;
 			}
 			EventHandler.instance.GeneralAlert("Approved", "The board of directors approved a " + splitSituation + " stock split.");
@@ -2163,6 +2167,7 @@ public class JobsHandler : MonoBehaviour
 		{
 			company.sharePrice *= 2f;
 			company.sharesOutstanding /= 2;
+			StockMarket.OnSplit(company.name, 0.5f);
 			EventHandler.instance.GeneralAlert("Approved", "The board of directors approved a " + text + " reverse stock split.");
 			EventHandler.instance.GenericEvent("\nThe board of directors approved a " + text + " reverse stock split.", false);
 			for (int num = 0; num < companies.Count; num++)

@@ -104,6 +104,7 @@ public static class RealCompanies
 			{
 				jobs.companies.RemoveAt(index);
 				EventHandler.instance.GenericEvent("\n" + company.name + " has gone out of business.", false);
+				StockMarket.OnCompanyClosed(company.name);
 				if (WorksAt(company.name))
 				{
 					jobs.CompanyClosed(company.name);
@@ -126,6 +127,7 @@ public static class RealCompanies
 					You.instance.currentJob.company.name = e.renamedTo;
 				}
 				EventHandler.instance.GenericEvent("\n" + old + " has renamed itself " + e.renamedTo + ".", false);
+				StockMarket.OnCompanyRenamed(old, e.renamedTo);
 			}
 		}
 	}

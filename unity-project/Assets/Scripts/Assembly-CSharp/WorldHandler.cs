@@ -886,6 +886,10 @@ public class WorldHandler : MonoBehaviour
 		person.netWorth = 0L;
 		person.netWorth += person.bankBalance;
 		person.netWorth += person.currentJob.annualSalary;
+		if (person == You.instance)
+		{
+			person.netWorth += (long)StockMarket.PortfolioValue();
+		}
 		if (person.houses.Count > 0)
 		{
 			for (int i = 0; i < person.houses.Count; i++)

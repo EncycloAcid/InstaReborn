@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 
 [Serializable]
 internal class SaveFormat
@@ -9,4 +10,11 @@ internal class SaveFormat
 	public List<string> eventList;
 
 	public List<ObituaryEventsHandler.ObituaryEvent> obituaryEventList;
+
+	// Added in the offline rebuild; optional so older saves still load.
+	[OptionalField]
+	public List<StockHolding> holdings;
+
+	[OptionalField]
+	public double bitcoinPrice;
 }

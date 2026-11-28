@@ -569,6 +569,10 @@ public class BasePerson : MonoBehaviour
 
 	private void deathStats(Person player)
 	{
+		if (player == You.instance)
+		{
+			StockMarket.Liquidate(); // investments are cashed in for the estate
+		}
 		LocalAchievements.ReportScore(player.age, "CgkI_7LkieQEEAIQAw", (bool success) =>
 		{
 		});
