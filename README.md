@@ -65,12 +65,27 @@ Updates must be signed with the **same key** to install over an existing copy wi
   to X) and closures (Lehman Brothers 2008, Blockbuster 2010, Toys R Us 2018) happen as the years pass and show
   in the events log. Working for a company that closes costs you the job. CEOs stay fictional.
 
-## Safer saves
+## Saves
 
-`SaveHandler` serialises in memory, writes `InstLifeSave.dat.tmp`, reads it back to verify, then rotates the
-previous save into `.bak1`/`.bak2` and swaps the new file in. Loading falls back to the newest readable backup
-(with a "Save Restored" message). The original wrote straight over its only save file, so a crash or error
-mid-save could lose the life. Dying still deletes the save and its backups. The format is still BinaryFormatter.
+Three save slots (Settings > Save Game / Load Game opens a slot picker) stored as JSON in
+`<persistentDataPath>/saves/slotN.json`, with a small `slotN.meta.json` for the picker. `SaveJson` keeps the object
+graph (people reference each other) and stores enums by name. Every write is crash-safe: serialise, write a temp
+file, read it back, rotate the old file into `.bak1`/`.bak2`, swap in. Loading falls back to the newest readable
+backup. The old single binary `InstLifeSave.dat` is converted into slot 1 once and kept as `*.migrated`.
+Autosave and Exit save to the current slot; dying clears that slot.
+
+## Economy, investing and timeline
+
+- **Inflation:** `Economy` converts the game's ~2018 prices to the in-game year (real US CPI 1970-2025, 2.5%/yr
+  after) wherever salaries and prices are created.
+- **Countries:** population, GDP and income refreshed (~2023-24, approximate); clear dictatorships marked as such;
+  retirement ages updated for recent reforms.
+- **Investing:** Personal > Misc Actions > Investments (18+). Buy/sell shares in public companies and Bitcoin;
+  the market follows real S&P 500 years 1970-2025, dividends, splits and closures affect holdings.
+- **Life Timeline:** Personal > Personal Stats > Life Timeline: happiness/health/net worth charts and the life year
+  by year.
+- **Settings clean-up:** dead links and services hidden, What's New, automatic notch/gesture-bar insets,
+  Android share sheet.
 
 ## M3 Expressive UI (work in progress)
 
