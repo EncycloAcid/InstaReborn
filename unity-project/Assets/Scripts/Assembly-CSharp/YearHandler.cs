@@ -151,6 +151,7 @@ public class YearHandler : MonoBehaviour
 		{
 			SpaceTourism();
 		}
+		RealCompanies.YearlyUpdate(JobsHandler.instance, currentYear);
 		foreach (Milestone m in milestones)
 		{
 			if (currentYear == m.year && unlocked.Add(m.key))

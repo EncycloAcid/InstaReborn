@@ -150,6 +150,7 @@ public class SaveHandler : MonoBehaviour
 				YearHandler.instance.currentYear = You.instance.birthYear + You.instance.age;
 				CustomCharacterHandler.instance.generationNumber = You.instance.generationNumber;
 				YearHandler.instance.InitialUnlockCheck();
+				RealCompanies.FillForYear(JobsHandler.instance, YearHandler.instance.currentYear);
 				You.instance.SetIcon();
 				EducationHandler.instance.GetQualifications();
 				RomanceHandler.instance.PPH.ButtonCheck();

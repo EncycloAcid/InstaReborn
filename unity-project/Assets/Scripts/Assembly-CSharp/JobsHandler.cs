@@ -631,6 +631,10 @@ public class JobsHandler : MonoBehaviour
 			company.playerOwnedBusiness = false;
 			companies.Add(company);
 		}
+		if (YearHandler.instance != null)
+		{
+			RealCompanies.FillForYear(this, YearHandler.instance.currentYear);
+		}
 	}
 
 	private void MakeCompaniesUnique()
@@ -1446,6 +1450,22 @@ public class JobsHandler : MonoBehaviour
 			EventHandler.instance.GeneralAlert("Finally", "You quit your job.");
 			player.previousJob = player.currentJob.jobTitle;
 			EventHandler.instance.GenericEvent("\nI left my job working as a " + player.currentJob.jobTitle + " because " + reason + ".", false);
+			player.SetUnemployed(player);
+			quitJob.interactable = false;
+			raiseButton.interactable = false;
+			viewCompanyDeets.interactable = false;
+			CJH.HidePanel();
+		}
+	}
+
+	// A real company the player works for went under (RealCompanies).
+	public void CompanyClosed(string companyName)
+	{
+		if (!player.unemployed && player.currentJob.company.name == companyName)
+		{
+			EventHandler.instance.GeneralAlert("Out of Business", companyName + " has gone out of business, so you've lost your job.");
+			player.previousJob = player.currentJob.jobTitle;
+			EventHandler.instance.GenericEvent("\nI lost my job as " + GrammarHandler.instance.AorAn(player.currentJob.jobTitle) + player.currentJob.jobTitle + " when " + companyName + " shut down.", false);
 			player.SetUnemployed(player);
 			quitJob.interactable = false;
 			raiseButton.interactable = false;

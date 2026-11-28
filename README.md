@@ -59,6 +59,12 @@ Updates must be signed with the **same key** to install over an existing copy wi
   until its milestone has happened (Bitcoin Miner now waits for Bitcoin). `ModernCareers` gives them promotion
   ladders, and creator jobs get swinging income, follower growth and the odd viral hit.
 
+- **Real companies:** 82 real companies (Apple, Google, Tesco, Toyota, McDonald's, HSBC, Pfizer, ...) in
+  `Assets/Resources/RealCompanies/real_companies.txt`, mixed 22 per life into the generated company list by
+  `RealCompanies`. Era-correct: founded year, IPO year (real ticker after it), renames (Facebook to Meta, Twitter
+  to X) and closures (Lehman Brothers 2008, Blockbuster 2010, Toys R Us 2018) happen as the years pass and show
+  in the events log. Working for a company that closes costs you the job. CEOs stay fictional.
+
 ## Safer saves
 
 `SaveHandler` serialises in memory, writes `InstLifeSave.dat.tmp`, reads it back to verify, then rotates the
