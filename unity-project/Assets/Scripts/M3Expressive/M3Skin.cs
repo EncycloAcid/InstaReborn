@@ -177,6 +177,13 @@ public static class M3Skin
 		CleanBackgrounds();
 		ClearPageCards(canvas, cs);
 		AddPageMotion(canvas);
+		// Last: re-rasterise text that sits in the old 2x-2.5x scaled containers at full resolution.
+		HashSet<Text> keep = new HashSet<Text>();
+		foreach (Changelog c in All<Changelog>())
+		{
+			if (c.changelogLocation != null) keep.Add(c.changelogLocation); // sizes itself from fontSize
+		}
+		M3SharpText.SharpenAll(canvas, All<Text>(), keep);
 	}
 
 	// M3 label emphasis: medium-weight button labels that shrink to fit instead of overflowing.
@@ -417,8 +424,10 @@ public static class M3Skin
 			{
 				continue;
 			}
+			M3SharpText.Unfit(tr); // sharpened on an earlier pass: work in its on-screen box
 			tr.offsetMin = new Vector2(left, tr.offsetMin.y);
 			tr.offsetMax = new Vector2(-36f, tr.offsetMax.y);
+			M3SharpText.Refit(tr);
 			t.alignment = TextAnchor.MiddleLeft;
 		}
 	}
