@@ -745,7 +745,7 @@ public static class M3Skin
 
 	// The pages drew their content on a big rounded "card" in the panel colour, a box inside the
 	// page. M3 pages put content straight on the surface (like the Leisure screen), so those cards
-	// become transparent. Covering panels and sub-pages use the page colour and stay opaque.
+	// take the page colour: the box disappears, but the card still covers anything beneath it.
 	private static void ClearPageCards(Transform canvas, ColourSchemeManager.ColourScheme cs)
 	{
 		if (canvas == null || cs == null)
@@ -753,6 +753,11 @@ public static class M3Skin
 			return;
 		}
 		float rootScale = canvas.lossyScale.x;
+		// Cards blended earlier follow the new scheme's page colour.
+		foreach (M3ClearedCard done in canvas.GetComponentsInChildren<M3ClearedCard>(true))
+		{
+			M3ClearedCard.Clear(done.GetComponent<Image>());
+		}
 		foreach (Transform page in canvas)
 		{
 			if (System.Array.IndexOf(M3ScreenFit.NavPages, page.name) < 0)
@@ -1192,8 +1197,9 @@ public class M3DisabledFade : MonoBehaviour
 	}
 }
 
-// Marks a page "card" that the M3 skin made transparent, so it can be cleared again after the
-// game's ApplyTheme repaints it.
+// Marks a page "card" that the M3 skin blended into the page: it is painted in the page colour, so
+// the box disappears but it still covers what's beneath (sub-pages like Partner or Medical sit on
+// top of another page and rely on their card for that). Re-applied after the game repaints it.
 public class M3ClearedCard : MonoBehaviour
 {
 	public static void Clear(Image img)
@@ -1202,15 +1208,31 @@ public class M3ClearedCard : MonoBehaviour
 		{
 			return;
 		}
-		Color c = img.color;
-		c.a = 0f;
-		img.color = c;
+		Color page;
+		if (M3Skin.Current != null)
+		{
+			page = M3Skin.Current.Surface; // the resolved palette (handles the Auto scheme)
+		}
+		else if (ColourSchemeManager.instance != null && ColourSchemeManager.instance.selectedScheme != null)
+		{
+			page = ColourSchemeManager.instance.selectedScheme.PageBackground;
+		}
+		else
+		{
+			return;
+		}
+		page.a = 1f;
 		M3Surface ms = img.GetComponent<M3Surface>();
 		if (ms != null && ms.Surface != null)
 		{
-			Color s = ms.Surface.color;
-			s.a = 0f;
-			ms.Surface.color = s;
+			Color h = img.color;
+			h.a = 0f;
+			img.color = h;
+			ms.Surface.color = page;
+		}
+		else
+		{
+			img.color = page;
 		}
 	}
 }
