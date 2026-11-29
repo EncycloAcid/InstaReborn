@@ -182,7 +182,12 @@ public static class M3Skin
 		M3EventsFeed.Install(p);
 		CleanBackgrounds();
 		ClearPageCards(canvas, cs);
+		ClearDefaultGreyPanels(canvas);
 		CoverPanels(canvas, p);
+		foreach (InputField f in All<InputField>())
+		{
+			StyleInput(f, p);
+		}
 		AddPageMotion(canvas);
 		// Last: re-rasterise text that sits in the old 2x-2.5x scaled containers at full resolution.
 		HashSet<Text> keep = new HashSet<Text>();
@@ -450,7 +455,8 @@ public static class M3Skin
 	{
 		foreach (Toggle t in All<Toggle>())
 		{
-			if (t.GetComponentInParent<Dialog>(true) == null)
+			// Dialog checkboxes and dropdown list items keep their own look.
+			if (t.GetComponentInParent<Dialog>(true) == null && t.GetComponentInParent<Dropdown>(true) == null)
 			{
 				M3Switch.Install(t, p);
 			}
@@ -735,6 +741,10 @@ public static class M3Skin
 		{
 			StyleDropdown(at.GetComponent<Dropdown>(), Current); // ApplyTheme just reset its colours
 		}
+		if (Active && Current != null && (at.UIType == ApplyTheme._UIType.Textfield || at.UIType == ApplyTheme._UIType.Textbox))
+		{
+			StyleInput(at.GetComponent<InputField>(), Current);
+		}
 		if (Active && (at.UIType == ApplyTheme._UIType.Panel || at.GetComponent<M3ClearedCard>() != null))
 		{
 			// ApplyTheme just repainted it in the panel colour.
@@ -794,6 +804,79 @@ public static class M3Skin
 			{
 				TryClearCard(img, cs.PanelBackground, rootScale);
 			}
+		}
+	}
+
+	// Text and number fields: M3 filled field colours (some spinners were solid black).
+	private static void StyleInput(InputField f, M3Palette p)
+	{
+		if (f == null)
+		{
+			return;
+		}
+		if (f.targetGraphic != null)
+		{
+			f.targetGraphic.color = Color.white; // colour comes from the tint
+		}
+		ColorBlock cb = f.colors;
+		cb.normalColor = p.SurfaceContainerHighest;
+		cb.highlightedColor = Color.Lerp(p.SurfaceContainerHighest, p.OnSurface, 0.06f);
+		cb.pressedColor = Color.Lerp(p.SurfaceContainerHighest, p.OnSurface, 0.1f);
+		cb.selectedColor = Color.Lerp(p.SurfaceContainerHighest, p.Primary, 0.12f);
+		cb.disabledColor = Color.Lerp(p.SurfaceContainerHighest, p.Surface, 0.5f);
+		cb.colorMultiplier = 1f;
+		f.colors = cb;
+		if (f.textComponent != null)
+		{
+			f.textComponent.color = p.OnSurface;
+		}
+		Text hint = f.placeholder as Text;
+		if (hint != null)
+		{
+			hint.color = p.OnSurfaceVariant;
+		}
+		f.selectionColor = new Color(p.Primary.r / 255f, p.Primary.g / 255f, p.Primary.b / 255f, 0.35f);
+		f.caretColor = p.Primary;
+		f.customCaretColor = true;
+	}
+
+	// Some panels were never themed by the game and kept Unity's default light grey (e.g. the
+	// Settings > Settings card), which in the dark scheme put pale text on a light box. Paint those
+	// in the page colour; they stay opaque, so anything they covered stays covered.
+	private static void ClearDefaultGreyPanels(Transform canvas)
+	{
+		if (canvas == null)
+		{
+			return;
+		}
+		Color grey = new Color(0.8784314f, 0.8784314f, 0.8784314f, 1f);
+		float rootScale = canvas.lossyScale.x;
+		foreach (Image img in canvas.GetComponentsInChildren<Image>(true))
+		{
+			if (img.GetComponent<ApplyTheme>() != null || img.GetComponent<Selectable>() != null || img.GetComponent<Mask>() != null
+				|| img.name.StartsWith("M3") || img.GetComponentInParent<ListViewItem>(true) != null
+				|| img.GetComponentInParent<Dialog>(true) != null || img.GetComponentInParent<Dropdown>(true) != null)
+			{
+				continue;
+			}
+			M3Surface ms = img.GetComponent<M3Surface>();
+			Color c = ms != null && ms.Surface != null ? ms.Surface.color : img.color;
+			if (img.GetComponent<M3ClearedCard>() == null
+				&& (Mathf.Abs(c.r - grey.r) > 0.01f || Mathf.Abs(c.g - grey.g) > 0.01f || Mathf.Abs(c.b - grey.b) > 0.01f || c.a < 0.99f))
+			{
+				continue;
+			}
+			float k = rootScale > 1e-6f ? Mathf.Abs(img.transform.lossyScale.x) / rootScale : 1f;
+			Vector2 size = img.rectTransform.rect.size * k;
+			if (size.x < 300f || size.y < 300f)
+			{
+				continue;
+			}
+			if (img.GetComponent<M3ClearedCard>() == null)
+			{
+				img.gameObject.AddComponent<M3ClearedCard>();
+			}
+			M3ClearedCard.Clear(img);
 		}
 	}
 

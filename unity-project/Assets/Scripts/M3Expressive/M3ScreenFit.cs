@@ -452,6 +452,17 @@ public class M3ScreenFit : MonoBehaviour
 		LayoutGroup layout = o.GetComponent<LayoutGroup>();
 		if (layout != null && layout.enabled)
 		{
+			// Most dashboards stack their children with a layout: only stop the scaled content box
+			// growing with the taller screen (it pushed the buttons below it off the bottom).
+			foreach (Transform t in o)
+			{
+				RectTransform child = t as RectTransform;
+				if (child != null && !Mathf.Approximately(child.anchorMin.y, child.anchorMax.y) && Mathf.Abs(child.localScale.y - 1f) > 0.01f)
+				{
+					FreezeHeight(child);
+				}
+			}
+			o.gameObject.AddComponent<M3FittedOverlay>();
 			return;
 		}
 		foreach (Transform t in o)

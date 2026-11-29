@@ -201,5 +201,28 @@ public class M3Widened : MonoBehaviour
 			}
 		}
 		br.gameObject.AddComponent<M3Widened>();
+		// A layout that lines rows up from the left would push the wider row to the right: move its
+		// left margin out by half the extra width (once per layout) so the rows stay centred.
+		if (lg != null && lg.enabled && lg.GetComponent<M3WidenedLayout>() == null)
+		{
+			float shift = delta * br.localScale.x * 0.5f; // in the layout's units
+			HorizontalOrVerticalLayoutGroup hv = lg as HorizontalOrVerticalLayoutGroup;
+			EasyLayoutNS.EasyLayout easy = lg as EasyLayoutNS.EasyLayout;
+			if (hv != null && !hv.childAlignment.ToString().Contains("Center"))
+			{
+				hv.padding.left -= Mathf.RoundToInt(shift);
+				LayoutRebuilder.MarkLayoutForRebuild((RectTransform)hv.transform);
+			}
+			else if (easy != null && !easy.GroupPosition.ToString().Contains("Center"))
+			{
+				easy.MarginLeft -= shift;
+			}
+			lg.gameObject.AddComponent<M3WidenedLayout>();
+		}
 	}
+}
+
+// Marks a layout whose left margin was adjusted for widened rows.
+public class M3WidenedLayout : MonoBehaviour
+{
 }
