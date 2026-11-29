@@ -59,7 +59,7 @@ public class M3ScreenFit : MonoBehaviour
 	private RectTransform navShadow;
 
 	// The pages the nav bar switches between (they sit under the nav bar).
-	private static readonly string[] NavPages = { "Agent / Events Page", "Education Page", "Work Page", "Family Page", "Luxury Page", "Personal Page", "Settings Page" };
+	internal static readonly string[] NavPages = { "Agent / Events Page", "Education Page", "Work Page", "Family Page", "Luxury Page", "Personal Page", "Settings Page" };
 	private float navBaseH;
 
 	// Notch / status bar (top) and gesture bar (bottom) in canvas units, from Screen.safeArea.

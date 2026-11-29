@@ -13,6 +13,7 @@ public class M3Surface : MonoBehaviour
 	public Image Surface;
 	public M3Shape Shape;
 	public float InsetRef; // vertical inset in canvas reference px, for breathing room between stacked items
+	public bool TintedBySelectable; // a Selectable tints the surface itself (targetGraphic moved to it)
 
 	[System.NonSerialized]
 	private bool registered;
@@ -85,6 +86,7 @@ public class M3Surface : MonoBehaviour
 			if (sel != null && sel.targetGraphic == host)
 			{
 				sel.targetGraphic = Surface;
+				TintedBySelectable = true;
 				ColorBlock cb = sel.colors;
 				Color tint = (sel.interactable ? cb.normalColor : cb.disabledColor) * cb.colorMultiplier;
 				Surface.CrossFadeColor(tint, 0f, true, true);
@@ -150,6 +152,22 @@ public class M3Surface : MonoBehaviour
 			Surface.color = c;
 			c.a = 0f;
 			Host.color = c; // re-enters Sync once with alpha 0, which is a no-op
+		}
+	}
+
+	// List rows (UIWidgets ListView) tint their background with CrossFadeColor, which changes the
+	// host's CanvasRenderer colour rather than Image.color. The host is invisible, so pass that
+	// tint on to the surface (otherwise rows showed as plain white pills).
+	private void LateUpdate()
+	{
+		if (Host == null || Surface == null || TintedBySelectable)
+		{
+			return;
+		}
+		Color tint = Host.canvasRenderer.GetColor();
+		if (Surface.canvasRenderer.GetColor() != tint)
+		{
+			Surface.canvasRenderer.SetColor(tint);
 		}
 	}
 

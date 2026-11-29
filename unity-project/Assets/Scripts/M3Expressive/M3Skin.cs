@@ -175,6 +175,7 @@ public static class M3Skin
 		StyleEventsLog();
 		M3EventsFeed.Install(p);
 		CleanBackgrounds();
+		ClearPageCards(canvas, cs);
 		AddPageMotion(canvas);
 	}
 
@@ -708,6 +709,19 @@ public static class M3Skin
 			FloatingNavSurface(at.GetComponent<Image>(), Current); // ApplyTheme just reset its colour
 		}
 		M3EventsFeed.AfterApplyTheme(at);
+		if (Active && (at.UIType == ApplyTheme._UIType.Panel || at.GetComponent<M3ClearedCard>() != null))
+		{
+			// ApplyTheme just repainted it in the panel colour.
+			Transform canvas = at.GetComponentInParent<Canvas>() != null ? at.GetComponentInParent<Canvas>().rootCanvas.transform : null;
+			if (at.GetComponent<M3ClearedCard>() != null)
+			{
+				M3ClearedCard.Clear(at.GetComponent<Image>());
+			}
+			else if (canvas != null && OnNavPage(at.transform, canvas) && ColourSchemeManager.instance != null)
+			{
+				TryClearCard(at.GetComponent<Image>(), ColourSchemeManager.instance.selectedScheme.PanelBackground, canvas.lossyScale.x);
+			}
+		}
 		M3Role role = at.GetComponent<M3Role>();
 		if (role != null)
 		{
@@ -727,6 +741,72 @@ public static class M3Skin
 				img.color = new Color(0f, 0f, 0f, 0f);
 			}
 		}
+	}
+
+	// The pages drew their content on a big rounded "card" in the panel colour, a box inside the
+	// page. M3 pages put content straight on the surface (like the Leisure screen), so those cards
+	// become transparent. Covering panels and sub-pages use the page colour and stay opaque.
+	private static void ClearPageCards(Transform canvas, ColourSchemeManager.ColourScheme cs)
+	{
+		if (canvas == null || cs == null)
+		{
+			return;
+		}
+		float rootScale = canvas.lossyScale.x;
+		foreach (Transform page in canvas)
+		{
+			if (System.Array.IndexOf(M3ScreenFit.NavPages, page.name) < 0)
+			{
+				continue;
+			}
+			foreach (Image img in page.GetComponentsInChildren<Image>(true))
+			{
+				TryClearCard(img, cs.PanelBackground, rootScale);
+			}
+		}
+	}
+
+	private static bool OnNavPage(Transform t, Transform canvas)
+	{
+		for (Transform p = t; p != null && p != canvas; p = p.parent)
+		{
+			if (p.parent == canvas)
+			{
+				return System.Array.IndexOf(M3ScreenFit.NavPages, p.name) >= 0;
+			}
+		}
+		return false;
+	}
+
+	private static void TryClearCard(Image img, Color panel, float rootScale)
+	{
+		if (img == null || img.name.StartsWith("M3") || img.GetComponent<Mask>() != null
+			|| img.GetComponent<Selectable>() != null || img.GetComponentInParent<ListViewItem>(true) != null)
+		{
+			return;
+		}
+		ApplyTheme at = img.GetComponent<ApplyTheme>();
+		if (at != null && at.UIType != ApplyTheme._UIType.Panel)
+		{
+			return;
+		}
+		float k = rootScale > 1e-6f ? img.transform.lossyScale.x / rootScale : 1f;
+		Vector2 size = img.rectTransform.rect.size * k;
+		if (size.x < 700f || size.y < 450f)
+		{
+			return;
+		}
+		M3Surface ms = img.GetComponent<M3Surface>();
+		Color c = ms != null && ms.Surface != null ? ms.Surface.color : img.color;
+		if (c.a < 0.5f || Mathf.Abs(c.r - panel.r) > 0.03f || Mathf.Abs(c.g - panel.g) > 0.03f || Mathf.Abs(c.b - panel.b) > 0.03f)
+		{
+			return;
+		}
+		if (img.GetComponent<M3ClearedCard>() == null)
+		{
+			img.gameObject.AddComponent<M3ClearedCard>();
+		}
+		M3ClearedCard.Clear(img);
 	}
 
 	private static readonly string[] InnerBoxes = { "QualSpec", "RelationshipOptionsPanel", "ChildrenOptionsPanel" };
@@ -1109,5 +1189,28 @@ public class M3DisabledFade : MonoBehaviour
 			}
 		}
 		group.alpha = now == 1 ? 1f : DisabledAlpha;
+	}
+}
+
+// Marks a page "card" that the M3 skin made transparent, so it can be cleared again after the
+// game's ApplyTheme repaints it.
+public class M3ClearedCard : MonoBehaviour
+{
+	public static void Clear(Image img)
+	{
+		if (img == null)
+		{
+			return;
+		}
+		Color c = img.color;
+		c.a = 0f;
+		img.color = c;
+		M3Surface ms = img.GetComponent<M3Surface>();
+		if (ms != null && ms.Surface != null)
+		{
+			Color s = ms.Surface.color;
+			s.a = 0f;
+			ms.Surface.color = s;
+		}
 	}
 }
