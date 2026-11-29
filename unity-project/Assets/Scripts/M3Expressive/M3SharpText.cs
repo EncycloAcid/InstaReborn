@@ -195,6 +195,13 @@ public class M3SharpText : MonoBehaviour
 		}
 	}
 
+	// 0..1 position of the text's alignment within its box (x: left..right, y: bottom..top).
+	private static Vector2 AlignFraction(TextAnchor a)
+	{
+		int i = (int)a; // UpperLeft=0 .. LowerRight=8
+		return new Vector2((i % 3) * 0.5f, 1f - (i / 3) * 0.5f);
+	}
+
 	private static string ScaleTags(string s, float k)
 	{
 		return SizeTag.Replace(s, m => "<size=" + Mathf.RoundToInt(int.Parse(m.Groups[1].Value) * k) + ">");
@@ -214,7 +221,12 @@ public class M3SharpText : MonoBehaviour
 		if (mr.pivot != orr.pivot) mr.pivot = orr.pivot;
 		Vector3 scale = new Vector3(1f / K, 1f / K, 1f);
 		if (mr.localScale != scale) mr.localScale = scale;
-		if (mr.anchoredPosition != Vector2.zero) mr.anchoredPosition = Vector2.zero;
+		// Keep the edge the text is aligned to where the original's was, so the slack only extends
+		// away from it (centred slack pushed left-aligned labels past the edge of their pop-up).
+		Vector2 align = AlignFraction(o.alignment);
+		Vector2 osize = orr.rect.size;
+		Vector2 shift = new Vector2((align.x - orr.pivot.x) * osize.x * (1f - Slack), (align.y - orr.pivot.y) * osize.y * (1f - Slack));
+		if (mr.anchoredPosition != shift) mr.anchoredPosition = shift;
 
 		string s = o.text;
 		if (!ReferenceEquals(s, lastIn))
