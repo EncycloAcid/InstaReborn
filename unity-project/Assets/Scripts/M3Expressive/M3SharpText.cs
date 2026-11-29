@@ -17,6 +17,7 @@ using UnityEngine.UI;
 public class M3SharpText : MonoBehaviour
 {
 	private const float MinScale = 1.2f;
+	private const float Slack = 1.04f; // mirrored label box, relative
 
 	private static readonly Regex SizeTag = new Regex(@"<size=(\d+)>", RegexOptions.Compiled);
 
@@ -94,11 +95,11 @@ public class M3SharpText : MonoBehaviour
 		// Grow the box around its pivot, then scale it down: same place and size on screen.
 		rt.sizeDelta += rt.rect.size * (k - 1f);
 		rt.localScale = new Vector3(rt.localScale.x / k, rt.localScale.y / k, rt.localScale.z);
-		t.fontSize = Mathf.Max(1, Mathf.RoundToInt(t.fontSize * k));
+		t.fontSize = Mathf.Max(1, Mathf.FloorToInt(t.fontSize * k));
 		if (t.resizeTextForBestFit)
 		{
-			t.resizeTextMinSize = Mathf.Max(1, Mathf.RoundToInt(t.resizeTextMinSize * k));
-			t.resizeTextMaxSize = Mathf.Max(1, Mathf.RoundToInt(t.resizeTextMaxSize * k));
+			t.resizeTextMinSize = Mathf.Max(1, Mathf.FloorToInt(t.resizeTextMinSize * k));
+			t.resizeTextMaxSize = Mathf.Max(1, Mathf.FloorToInt(t.resizeTextMaxSize * k));
 		}
 		foreach (Shadow s in t.GetComponents<Shadow>())
 		{
@@ -202,7 +203,9 @@ public class M3SharpText : MonoBehaviour
 		// Same box as the original, k times larger, scaled back down around the same pivot.
 		RectTransform orr = o.rectTransform;
 		RectTransform mr = m.rectTransform;
-		Vector2 grow = orr.rect.size * (K - 1f);
+		// A little slack: glyph widths at the larger size don't scale exactly, and a word that just
+		// fitted could otherwise wrap its last letters out of view ("Okay" -> "Oka").
+		Vector2 grow = orr.rect.size * (K * Slack - 1f);
 		if (mr.sizeDelta != grow) mr.sizeDelta = grow;
 		if (mr.pivot != orr.pivot) mr.pivot = orr.pivot;
 		Vector3 scale = new Vector3(1f / K, 1f / K, 1f);
@@ -218,7 +221,7 @@ public class M3SharpText : MonoBehaviour
 		}
 		if (m.font != o.font) m.font = o.font;
 		if (m.fontStyle != o.fontStyle) m.fontStyle = o.fontStyle;
-		int size = Mathf.Max(1, Mathf.RoundToInt(o.fontSize * K));
+		int size = Mathf.Max(1, Mathf.FloorToInt(o.fontSize * K));
 		if (m.fontSize != size) m.fontSize = size;
 		if (m.alignment != o.alignment) m.alignment = o.alignment;
 		if (m.alignByGeometry != o.alignByGeometry) m.alignByGeometry = o.alignByGeometry;
@@ -229,8 +232,8 @@ public class M3SharpText : MonoBehaviour
 		if (m.resizeTextForBestFit != o.resizeTextForBestFit) m.resizeTextForBestFit = o.resizeTextForBestFit;
 		if (o.resizeTextForBestFit)
 		{
-			int min = Mathf.Max(1, Mathf.RoundToInt(o.resizeTextMinSize * K));
-			int max = Mathf.Max(1, Mathf.RoundToInt(o.resizeTextMaxSize * K));
+			int min = Mathf.Max(1, Mathf.FloorToInt(o.resizeTextMinSize * K));
+			int max = Mathf.Max(1, Mathf.FloorToInt(o.resizeTextMaxSize * K));
 			if (m.resizeTextMinSize != min) m.resizeTextMinSize = min;
 			if (m.resizeTextMaxSize != max) m.resizeTextMaxSize = max;
 		}
