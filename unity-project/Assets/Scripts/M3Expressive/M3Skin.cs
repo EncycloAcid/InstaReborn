@@ -179,6 +179,7 @@ public static class M3Skin
 		EmphasizeHeadings(FindFont("Bold"));
 		StyleScrollbars(p);
 		StyleLists(p);
+		ContainerRows(canvas);
 		StyleEventsLog();
 		M3EventsFeed.Install(p);
 		CleanBackgrounds();
@@ -1111,6 +1112,31 @@ public static class M3Skin
 		}
 	}
 
+	// List rows taller than most of the screen are containers (the whole Settings > Settings tab is
+	// one such row), not list items: keep their background in the page colour, whatever the list
+	// does with it.
+	private static void ContainerRows(Transform canvas)
+	{
+		if (canvas == null)
+		{
+			return;
+		}
+		float rootScale = canvas.lossyScale.x;
+		foreach (ListViewItem item in canvas.GetComponentsInChildren<ListViewItem>(true))
+		{
+			float k = rootScale > 1e-6f ? Mathf.Abs(item.transform.lossyScale.y) / rootScale : 1f;
+			if (((RectTransform)item.transform).rect.height * k < 900f)
+			{
+				continue;
+			}
+			Image img = item.GetComponent<Image>();
+			if (img != null && img.GetComponent<M3PageColour>() == null)
+			{
+				img.gameObject.AddComponent<M3PageColour>();
+			}
+		}
+	}
+
 	private static void SetListColour(object list, string name, Color c)
 	{
 		System.Type t = list.GetType();
@@ -1517,6 +1543,47 @@ public class M3ClearedCard : MonoBehaviour
 		else
 		{
 			img.color = page;
+		}
+	}
+}
+
+// Keeps an image (and its M3 surface) in the page colour every frame, for containers that a list
+// or other code keeps recolouring.
+public class M3PageColour : MonoBehaviour
+{
+	private Image img;
+
+	private void LateUpdate()
+	{
+		if (img == null)
+		{
+			img = GetComponent<Image>();
+			if (img == null)
+			{
+				enabled = false;
+				return;
+			}
+		}
+		if (!M3Skin.Active || M3Skin.Current == null)
+		{
+			return;
+		}
+		Color page = M3Skin.Current.Surface;
+		M3Surface ms = img.GetComponent<M3Surface>();
+		Graphic target = ms != null && ms.Surface != null ? (Graphic)ms.Surface : img;
+		if (target.color != page)
+		{
+			target.color = page;
+		}
+		if (ms != null && ms.Surface != null && img.color.a > 0f)
+		{
+			Color h = img.color;
+			h.a = 0f;
+			img.color = h;
+		}
+		if (target.canvasRenderer.GetColor() != Color.white)
+		{
+			target.canvasRenderer.SetColor(Color.white); // no highlight tint on a container
 		}
 	}
 }
