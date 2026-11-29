@@ -1548,51 +1548,31 @@ public class M3ClearedCard : MonoBehaviour
 	}
 
 	// A covering panel narrower than the screen (e.g. the Leisure dashboard, 900 of 1080 units)
-	// let what's behind it show at the sides once rows elsewhere went full width. A page-coloured
-	// strip behind its content, across the full width of the screen, hides that.
+	// let the page beneath show at the sides once rows there went full width. While such a panel
+	// is open, a page-coloured screen-sized cover sits just behind it (as its sibling, outside any
+	// scaled layout), hiding the page beneath.
 	private static void SideCover(Image img, Color page)
 	{
-		// img.canvas is null while the panel is hidden (most overlays are, when the skin runs).
 		Canvas c = img.GetComponentInParent<Canvas>(true);
 		while (c != null && c.transform.parent != null && c.transform.parent.GetComponentInParent<Canvas>(true) != null)
 		{
 			c = c.transform.parent.GetComponentInParent<Canvas>(true);
 		}
 		RectTransform root = c != null ? c.transform as RectTransform : null;
-		if (root == null)
+		if (root == null || img.transform.parent == null)
 		{
 			return;
 		}
 		float k = root.lossyScale.x > 1e-6f ? Mathf.Abs(img.transform.lossyScale.x) / root.lossyScale.x : 1f;
-		RectTransform r = img.rectTransform;
-		float visual = r.rect.width * k;
-		Transform existing = r.Find("M3SideCover");
-		if (visual >= root.rect.width - 2f || visual < root.rect.width * 0.6f || k < 1e-4f)
+		float visual = img.rectTransform.rect.width * k;
+		if (k < 1e-4f || visual >= root.rect.width - 2f || visual < root.rect.width * 0.6f)
 		{
 			return;
 		}
-		Image cover;
-		if (existing == null)
-		{
-			GameObject go = new GameObject("M3SideCover", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
-			go.layer = img.gameObject.layer;
-			go.GetComponent<LayoutElement>().ignoreLayout = true;
-			RectTransform cr = (RectTransform)go.transform;
-			cr.SetParent(r, false);
-			cr.SetAsFirstSibling();
-			cr.anchorMin = new Vector2(0.5f, 0f);
-			cr.anchorMax = new Vector2(0.5f, 1f);
-			cr.pivot = new Vector2(0.5f, 0.5f);
-			cr.sizeDelta = new Vector2(root.rect.width * 1.5f / k, 0f);
-			cr.anchoredPosition = Vector2.zero;
-			cover = go.GetComponent<Image>();
-			cover.raycastTarget = true; // taps at the sides don't reach what's behind
-		}
-		else
-		{
-			cover = existing.GetComponent<Image>();
-		}
-		cover.color = page;
+		M3OverlayCover oc = img.GetComponent<M3OverlayCover>() ?? img.gameObject.AddComponent<M3OverlayCover>();
+		oc.Colour = page;
+		oc.Root = root;
+		oc.Sync();
 	}
 }
 
@@ -1633,6 +1613,74 @@ public class M3PageColour : MonoBehaviour
 		if (target.canvasRenderer.GetColor() != Color.white)
 		{
 			target.canvasRenderer.SetColor(Color.white); // no highlight tint on a container
+		}
+	}
+}
+
+// Keeps a page-coloured, screen-sized cover right behind an overlay panel while it is open.
+public class M3OverlayCover : MonoBehaviour
+{
+	public Color Colour;
+	public RectTransform Root;
+	private Image cover;
+
+	private void OnEnable()
+	{
+		Sync();
+	}
+
+	private void OnDisable()
+	{
+		if (cover != null)
+		{
+			cover.gameObject.SetActive(false);
+		}
+	}
+
+	private void OnDestroy()
+	{
+		if (cover != null)
+		{
+			Destroy(cover.gameObject);
+		}
+	}
+
+	public void Sync()
+	{
+		Transform parent = transform.parent;
+		if (parent == null || Root == null)
+		{
+			return;
+		}
+		if (cover == null)
+		{
+			GameObject go = new GameObject("M3OverlayCover " + name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+			go.layer = gameObject.layer;
+			go.GetComponent<LayoutElement>().ignoreLayout = true;
+			cover = go.GetComponent<Image>();
+			cover.raycastTarget = true; // taps around the panel don't reach the page beneath
+			go.transform.SetParent(parent, false);
+		}
+		RectTransform cr = cover.rectTransform;
+		float pk = Root.lossyScale.x > 1e-6f ? Mathf.Abs(parent.lossyScale.x) / Root.lossyScale.x : 1f;
+		if (pk < 1e-4f) pk = 1f;
+		cr.anchorMin = cr.anchorMax = new Vector2(0.5f, 0.5f);
+		cr.pivot = new Vector2(0.5f, 0.5f);
+		cr.sizeDelta = new Vector2(Root.rect.width * 2f, Root.rect.height * 2f) / pk;
+		// Centre it on the screen, in the parent's space.
+		Vector3 centre = Root.TransformPoint(Root.rect.center);
+		Vector3 local = ((RectTransform)parent).InverseTransformPoint(centre);
+		cr.localPosition = new Vector3(local.x, local.y, 0f);
+		cover.color = Colour;
+		bool on = isActiveAndEnabled;
+		if (cover.gameObject.activeSelf != on)
+		{
+			cover.gameObject.SetActive(on);
+		}
+		int i = transform.GetSiblingIndex();
+		if (cover.transform.GetSiblingIndex() != i - 1)
+		{
+			cover.transform.SetSiblingIndex(Mathf.Max(0, cover.transform.GetSiblingIndex() < i ? i - 1 : i));
 		}
 	}
 }
