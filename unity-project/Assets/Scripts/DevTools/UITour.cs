@@ -69,6 +69,18 @@ public class UITour : MonoBehaviour
 				yield return SubTabs(name);
 			}
 		}
+		// The Leisure dashboard (an overlay on the You page).
+		if (Tap("Canvas/NavBar/Personal Button"))
+		{
+			yield return new WaitForSecondsRealtime(1f);
+			if (TapLabel("Leisure Time"))
+			{
+				yield return new WaitForSecondsRealtime(1f);
+				yield return Shot("personal_leisure");
+				TapLabel("Close Leisure Dashboard");
+				yield return new WaitForSecondsRealtime(0.5f);
+			}
+		}
 		// A dialog: "Get 25k" pops the game's standard alert.
 		foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
 		{
@@ -323,6 +335,20 @@ public class UITour : MonoBehaviour
 		{
 			Destroy(page);
 		}
+	}
+
+	private static bool TapLabel(string label)
+	{
+		foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+		{
+			Text t = b.GetComponentInChildren<Text>(true);
+			if (t != null && t.text.Trim() == label && b.interactable)
+			{
+				b.onClick.Invoke();
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private bool Tap(string path)

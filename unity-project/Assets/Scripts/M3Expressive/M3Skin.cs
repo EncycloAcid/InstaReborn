@@ -1544,6 +1544,50 @@ public class M3ClearedCard : MonoBehaviour
 		{
 			img.color = page;
 		}
+		SideCover(img, page);
+	}
+
+	// A covering panel narrower than the screen (e.g. the Leisure dashboard, 900 of 1080 units)
+	// let what's behind it show at the sides once rows elsewhere went full width. A page-coloured
+	// strip behind its content, across the full width of the screen, hides that.
+	private static void SideCover(Image img, Color page)
+	{
+		Canvas c = img.canvas;
+		RectTransform root = c != null ? c.rootCanvas.transform as RectTransform : null;
+		if (root == null)
+		{
+			return;
+		}
+		float k = root.lossyScale.x > 1e-6f ? Mathf.Abs(img.transform.lossyScale.x) / root.lossyScale.x : 1f;
+		RectTransform r = img.rectTransform;
+		float visual = r.rect.width * k;
+		Transform existing = r.Find("M3SideCover");
+		if (visual >= root.rect.width - 2f || visual < root.rect.width * 0.6f || k < 1e-4f)
+		{
+			return;
+		}
+		Image cover;
+		if (existing == null)
+		{
+			GameObject go = new GameObject("M3SideCover", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+			go.layer = img.gameObject.layer;
+			go.GetComponent<LayoutElement>().ignoreLayout = true;
+			RectTransform cr = (RectTransform)go.transform;
+			cr.SetParent(r, false);
+			cr.SetAsFirstSibling();
+			cr.anchorMin = new Vector2(0.5f, 0f);
+			cr.anchorMax = new Vector2(0.5f, 1f);
+			cr.pivot = new Vector2(0.5f, 0.5f);
+			cr.sizeDelta = new Vector2(root.rect.width * 1.5f / k, 0f);
+			cr.anchoredPosition = Vector2.zero;
+			cover = go.GetComponent<Image>();
+			cover.raycastTarget = true; // taps at the sides don't reach what's behind
+		}
+		else
+		{
+			cover = existing.GetComponent<Image>();
+		}
+		cover.color = page;
 	}
 }
 
