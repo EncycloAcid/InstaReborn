@@ -226,6 +226,29 @@ public class UITour : MonoBehaviour
 			}
 			yield return new WaitForSecondsRealtime(0.8f);
 			yield return Shot("x_" + g.name.Replace(" ", "").Replace("/", "").Replace("(Clone)", ""));
+			// Open each dropdown on this screen too.
+			int dd = 0;
+			foreach (Dropdown menu in Object.FindObjectsByType<Dropdown>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+			{
+				if (dd >= 3 || !menu.IsActive() || (dialog == null && !menu.transform.IsChildOf(g.transform)))
+				{
+					continue;
+				}
+				try
+				{
+					menu.Show();
+				}
+				catch (System.Exception e)
+				{
+					Debug.LogWarning("[UITour] dropdown failed: " + e.Message);
+					continue;
+				}
+				yield return new WaitForSecondsRealtime(0.6f);
+				yield return Shot("x_" + g.name.Replace(" ", "") + "_menu" + dd);
+				menu.Hide();
+				yield return new WaitForSecondsRealtime(0.4f);
+				dd++;
+			}
 			if (dialog == null)
 			{
 				g.SetActive(false);

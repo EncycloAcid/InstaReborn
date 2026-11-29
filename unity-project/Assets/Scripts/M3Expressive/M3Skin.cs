@@ -127,6 +127,7 @@ public static class M3Skin
 		foreach (Dropdown d in All<Dropdown>())
 		{
 			ShapeOne(d.targetGraphic as Image ?? d.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
+			StyleDropdown(d, p);
 		}
 		foreach (Scrollbar s in All<Scrollbar>())
 		{
@@ -730,6 +731,10 @@ public static class M3Skin
 			FloatingNavSurface(at.GetComponent<Image>(), Current); // ApplyTheme just reset its colour
 		}
 		M3EventsFeed.AfterApplyTheme(at);
+		if (Active && Current != null && at.UIType == ApplyTheme._UIType.Dropdown)
+		{
+			StyleDropdown(at.GetComponent<Dropdown>(), Current); // ApplyTheme just reset its colours
+		}
 		if (Active && (at.UIType == ApplyTheme._UIType.Panel || at.GetComponent<M3ClearedCard>() != null))
 		{
 			// ApplyTheme just repainted it in the panel colour.
@@ -788,6 +793,82 @@ public static class M3Skin
 			foreach (Image img in page.GetComponentsInChildren<Image>(true))
 			{
 				TryClearCard(img, cs.PanelBackground, rootScale);
+			}
+		}
+	}
+
+	// M3 menus: a tonal field with a muted arrow; the open list is a rounded surface with on-surface
+	// items, a tinted highlight/selection and a primary check mark.
+	private static void StyleDropdown(Dropdown d, M3Palette p)
+	{
+		if (d == null)
+		{
+			return;
+		}
+		Graphic field = d.targetGraphic;
+		if (field != null)
+		{
+			field.color = Color.white; // the colour comes from the tint below
+		}
+		ColorBlock cb = d.colors;
+		cb.normalColor = p.SurfaceContainerHighest;
+		cb.highlightedColor = Color.Lerp(p.SurfaceContainerHighest, p.OnSurface, 0.08f);
+		cb.pressedColor = Color.Lerp(p.SurfaceContainerHighest, p.OnSurface, 0.14f);
+		cb.selectedColor = p.SurfaceContainerHighest;
+		cb.disabledColor = Color.Lerp(p.SurfaceContainerHighest, p.Surface, 0.5f);
+		cb.colorMultiplier = 1f;
+		d.colors = cb;
+		if (d.captionText != null)
+		{
+			d.captionText.color = p.OnSurface;
+		}
+		Transform arrow = d.transform.Find("Arrow");
+		if (arrow != null && arrow.GetComponent<Image>() != null)
+		{
+			arrow.GetComponent<Image>().color = p.OnSurfaceVariant;
+		}
+		RectTransform tpl = d.template;
+		if (tpl == null)
+		{
+			return;
+		}
+		Image list = tpl.GetComponent<Image>();
+		if (list != null)
+		{
+			list.color = p.SurfaceContainerHigh;
+			M3Shape.Apply(list, M3Shape.ShapeMode.Radius, FieldRadius);
+		}
+		if (d.itemText != null)
+		{
+			d.itemText.color = p.OnSurface;
+		}
+		foreach (Toggle item in tpl.GetComponentsInChildren<Toggle>(true))
+		{
+			if (item.targetGraphic != null)
+			{
+				item.targetGraphic.color = Color.white;
+			}
+			ColorBlock ic = item.colors;
+			ic.normalColor = p.SurfaceContainerHigh;
+			ic.highlightedColor = Color.Lerp(p.SurfaceContainerHigh, p.OnSurface, 0.08f);
+			ic.pressedColor = p.SecondaryContainer;
+			ic.selectedColor = p.SurfaceContainerHigh;
+			ic.colorMultiplier = 1f;
+			item.colors = ic;
+			if (item.graphic != null)
+			{
+				item.graphic.color = p.Primary; // check mark
+			}
+		}
+		foreach (Scrollbar sb in tpl.GetComponentsInChildren<Scrollbar>(true))
+		{
+			Image bar = sb.GetComponent<Image>();
+			if (bar != null) bar.color = new Color(0f, 0f, 0f, 0f);
+			if (sb.targetGraphic != null)
+			{
+				Color h = p.OnSurfaceVariant;
+				h.a = 0.4f;
+				sb.targetGraphic.color = h;
 			}
 		}
 	}
