@@ -10,6 +10,7 @@ public static class M3Skin
 {
 	// Corner radii in canvas reference pixels (1080 px wide reference, ~2.6 px per dp).
 	private const float CardRadius = 72f;   // ~28dp: cards, dialogs
+	private const int DialogPad = 20;       // dialog content side padding (dialog units, ~19dp)
 	private const float FieldRadius = 40f;  // ~16dp: text fields, dropdowns, text boxes
 	private const float ItemGap = 4f;       // vertical inset per stacked item, ~3dp gap between pills
 
@@ -252,6 +253,14 @@ public static class M3Skin
 	{
 		foreach (Dialog dialog in All<Dialog>())
 		{
+			// M3 dialogs keep their content ~24dp in from the edges; the game's content column had
+			// 5 units, so labels sat against the rounded edge.
+			Transform content = dialog.transform.Find("Content");
+			HorizontalOrVerticalLayoutGroup column = content != null ? content.GetComponent<HorizontalOrVerticalLayoutGroup>() : null;
+			if (column != null && column.childControlWidth && column.padding.left < DialogPad)
+			{
+				column.padding = new RectOffset(DialogPad, DialogPad, column.padding.top, column.padding.bottom);
+			}
 			Image window = dialog.GetComponent<Image>();
 			if (IsRect(window))
 			{
@@ -849,11 +858,11 @@ public static class M3Skin
 		{
 			return;
 		}
-		Color grey = new Color(0.8784314f, 0.8784314f, 0.8784314f, 1f);
 		float rootScale = canvas.lossyScale.x;
 		foreach (Image img in canvas.GetComponentsInChildren<Image>(true))
 		{
-			if (img.GetComponent<ApplyTheme>() != null || img.GetComponent<Selectable>() != null || img.GetComponent<Mask>() != null
+			Mask mask = img.GetComponent<Mask>();
+			if (img.GetComponent<ApplyTheme>() != null || img.GetComponent<Selectable>() != null || (mask != null && !mask.showMaskGraphic)
 				|| img.name.StartsWith("M3") || img.GetComponentInParent<ListViewItem>(true) != null
 				|| img.GetComponentInParent<Dialog>(true) != null || img.GetComponentInParent<Dropdown>(true) != null)
 			{
@@ -861,8 +870,9 @@ public static class M3Skin
 			}
 			M3Surface ms = img.GetComponent<M3Surface>();
 			Color c = ms != null && ms.Surface != null ? ms.Surface.color : img.color;
-			if (img.GetComponent<M3ClearedCard>() == null
-				&& (Mathf.Abs(c.r - grey.r) > 0.01f || Mathf.Abs(c.g - grey.g) > 0.01f || Mathf.Abs(c.b - grey.b) > 0.01f || c.a < 0.99f))
+			// Untouched panels are a pure, light grey (no theme tint): Unity's default 0.878 or similar.
+			bool pureGrey = Mathf.Abs(c.r - c.g) < 0.01f && Mathf.Abs(c.g - c.b) < 0.01f && c.r >= 0.65f && c.r <= 0.95f && c.a >= 0.99f;
+			if (img.GetComponent<M3ClearedCard>() == null && !pureGrey)
 			{
 				continue;
 			}

@@ -215,6 +215,16 @@ public class M3Widened : MonoBehaviour
 			}
 			else if (easy != null && !easy.GroupPosition.ToString().Contains("Center"))
 			{
+				if (easy.Symmetric)
+				{
+					// Symmetric margins ignore MarginLeft: switch to per-side margins, same values.
+					float ml = easy.GetMarginLeft(), mr = easy.GetMarginRight(), mt = easy.GetMarginTop(), mb = easy.GetMarginBottom();
+					easy.Symmetric = false;
+					easy.MarginLeft = ml;
+					easy.MarginRight = mr;
+					easy.MarginTop = mt;
+					easy.MarginBottom = mb;
+				}
 				easy.MarginLeft -= shift;
 			}
 			lg.gameObject.AddComponent<M3WidenedLayout>();
