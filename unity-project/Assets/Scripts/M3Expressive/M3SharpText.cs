@@ -123,6 +123,10 @@ public class M3SharpText : MonoBehaviour
 		Mirror.raycastTarget = false;
 		foreach (Shadow s in t.GetComponents<Shadow>())
 		{
+			if (!s.enabled)
+			{
+				continue; // switched off by the game: don't bring it back on the copy
+			}
 			Shadow copy = (Shadow)go.AddComponent(s.GetType());
 			copy.effectColor = s.effectColor;
 			copy.effectDistance = s.effectDistance * K;
