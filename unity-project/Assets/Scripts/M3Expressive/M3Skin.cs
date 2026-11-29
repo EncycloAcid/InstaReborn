@@ -1565,6 +1565,7 @@ public class M3ClearedCard : MonoBehaviour
 		}
 		float k = root.lossyScale.x > 1e-6f ? Mathf.Abs(img.transform.lossyScale.x) / root.lossyScale.x : 1f;
 		float visual = img.rectTransform.rect.width * k;
+		Debug.Log("M3 SideCover " + img.name + " k=" + k + " visual=" + visual + " root=" + root.rect.width);
 		if (k < 1e-4f || visual >= root.rect.width - 2f || visual < root.rect.width * 0.6f)
 		{
 			return;
