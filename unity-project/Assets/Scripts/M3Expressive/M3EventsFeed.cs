@@ -18,6 +18,7 @@ public class M3EventsFeed : MonoBehaviour
 	private static readonly Regex Segment = new Regex(
 		@"\n*<b><color=#[0-9A-Fa-f]{6,8}>(?<h>.*?)</color></b>|\n<color=#[0-9A-Fa-f]{6,8}>(?<e>.*?)</color>(?=\n|$)",
 		RegexOptions.Singleline | RegexOptions.Compiled);
+	private static readonly Regex SubItem = new Regex(@"^(?<tags>(?:\s*<[^>]+>)*)\s*-\s+", RegexOptions.Compiled);
 	private static readonly Regex HeaderParts = new Regex(@"^\s*(?<age>\d+)[^-]*?(?:-\s*(?<year>\d{3,4}))?\s*$", RegexOptions.Compiled);
 
 	private const float CardRadius = 56f;
@@ -151,21 +152,36 @@ public class M3EventsFeed : MonoBehaviour
 		g.interactable = !on;
 		scroll.content = on ? feed : oldContent;
 		// The cards sit directly on the page; the old single card behind the log goes away.
-		Transform card = scroll.transform.parent;
-		Image bg = card != null ? card.GetComponent<Image>() : null;
-		if (bg != null && on)
+		if (on)
 		{
-			bg.color = new Color(0f, 0f, 0f, 0f);
+			ClearBox(scroll.transform.parent);
+			ClearBox(scroll.transform);
+		}
+	}
+
+	// The old card behind the log (and the scroll view's own fill) would box the year cards in.
+	private static void ClearBox(Transform t)
+	{
+		Image bg = t != null ? t.GetComponent<Image>() : null;
+		if (bg == null || bg.GetComponent<Mask>() != null)
+		{
+			return;
+		}
+		bg.color = new Color(0f, 0f, 0f, 0f);
+		M3Surface s = bg.GetComponent<M3Surface>();
+		if (s != null && s.Surface != null)
+		{
+			s.Surface.color = new Color(0f, 0f, 0f, 0f);
 		}
 	}
 
 	// ApplyTheme resets the old card's colour the first time the page opens.
 	public static void AfterApplyTheme(ApplyTheme at)
 	{
-		if (instance != null && instance.shown && instance.scroll != null && at.transform == instance.scroll.transform.parent)
+		if (instance != null && instance.shown && instance.scroll != null
+			&& (at.transform == instance.scroll.transform.parent || at.transform == instance.scroll.transform))
 		{
-			Image bg = at.GetComponent<Image>();
-			if (bg != null) bg.color = new Color(0f, 0f, 0f, 0f);
+			ClearBox(at.transform);
 		}
 	}
 
@@ -251,7 +267,7 @@ public class M3EventsFeed : MonoBehaviour
 		Match hm = HeaderParts.Match(header);
 		string age = hm.Success ? hm.Groups["age"].Value : header.Trim();
 		string year = hm.Success && hm.Groups["year"].Success ? hm.Groups["year"].Value : null;
-		current = NewCard(age, year, false, animate);
+		current = age == "0" ? NewCard(null, year, true, animate) : NewCard(age, year, false, animate); // "0 Years Old" = born
 	}
 
 	private void AddEvent(string message, bool animate)
@@ -271,8 +287,19 @@ public class M3EventsFeed : MonoBehaviour
 		{
 			return;
 		}
-		EventRow(current, body);
-		current.Events++;
+		// "-  In the military" lines continue the event before them (a list): indent, no dot,
+		// and don't count them as events of their own.
+		Match sub = SubItem.Match(body);
+		bool isSub = sub.Success && current.Events > 0;
+		if (isSub)
+		{
+			body = sub.Groups["tags"].Value + body.Substring(sub.Length);
+		}
+		EventRow(current, body, isSub);
+		if (!isSub)
+		{
+			current.Events++;
+		}
 		UpdateMeta(current);
 	}
 
@@ -354,11 +381,15 @@ public class M3EventsFeed : MonoBehaviour
 		return c;
 	}
 
-	private void EventRow(Card c, string message)
+	private void EventRow(Card c, string message, bool sub)
 	{
 		c.Body.gameObject.SetActive(true);
 		RectTransform row = NewRect("Event", c.Body);
 		HorizontalLayoutGroup h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+		if (sub)
+		{
+			h.padding = new RectOffset(34, 0, -8, 0); // nested under the line above, a little tighter
+		}
 		h.spacing = 22f;
 		h.childAlignment = TextAnchor.UpperLeft;
 		h.childControlWidth = true;
@@ -369,15 +400,16 @@ public class M3EventsFeed : MonoBehaviour
 		RectTransform cell = NewRect("Dot", row);
 		LayoutElement le = cell.gameObject.AddComponent<LayoutElement>();
 		float line = BodySize * 1.36f * BodyLineSpacing;
+		float d = sub ? 9f : 12f;
 		le.minWidth = le.preferredWidth = 12f;
 		le.minHeight = le.preferredHeight = line;
 		RectTransform dot = NewRect("Shape", cell);
 		dot.anchorMin = dot.anchorMax = new Vector2(0.5f, 0.5f);
-		dot.sizeDelta = new Vector2(12f, 12f);
+		dot.sizeDelta = new Vector2(d, d);
 		Image di = dot.gameObject.AddComponent<Image>();
 		di.sprite = M3Shape.Circle;
 		di.raycastTarget = false;
-		di.color = p.Primary;
+		di.color = sub ? (Color)p.Outline : (Color)p.Primary;
 		Text t = NewText(NewRect("Text", row), message, BodySize, regular, TextAnchor.UpperLeft);
 		t.horizontalOverflow = HorizontalWrapMode.Wrap;
 		t.lineSpacing = BodyLineSpacing;
