@@ -31,34 +31,79 @@ public class M3SharpText : MonoBehaviour
 		{
 			return;
 		}
+		int done = 0, small = 0, skipped = 0;
+		string examples = "";
 		foreach (Text t in texts)
 		{
 			if (t != null && (skip == null || !skip.Contains(t)) && t.transform.IsChildOf(canvas))
 			{
-				Sharpen(t, rootScale);
+				string why = Sharpen(t, rootScale);
+				if (why == null) done++;
+				else if (why == "small") small++;
+				else if (why != "done")
+				{
+					skipped++;
+					if (skipped <= 12) examples += " " + t.transform.parent.name + "/" + t.name + "(" + why + ")";
+				}
 			}
 		}
+		Debug.Log("M3SharpText: sharpened " + done + ", already sharp " + small + ", skipped " + skipped + ":" + examples);
 	}
 
-	private static void Sharpen(Text t, float rootScale)
+	// Returns null when sharpened, otherwise why not.
+	private static string Sharpen(Text t, float rootScale)
 	{
 		if (t.GetComponent<M3SharpText>() != null || t.name.StartsWith("M3"))
 		{
-			return;
+			return "done";
 		}
 		float k = Mathf.Abs(t.transform.lossyScale.x) / rootScale;
-		if (k < MinScale || Mathf.Abs(t.transform.lossyScale.y / rootScale - k) > 0.01f)
+		if (k < MinScale)
 		{
-			return;
+			return "small";
+		}
+		if (Mathf.Abs(Mathf.Abs(t.transform.lossyScale.y) / rootScale - k) > 0.01f)
+		{
+			return "uneven";
 		}
 		RectTransform rt = t.rectTransform;
-		// Labels whose box a layout controls would be laid out at the enlarged size: leave them.
+		if (t.GetComponentInParent<InputField>(true) != null || t.GetComponentInParent<Dropdown>(true) != null)
+		{
+			return "input";
+		}
+		// A parent layout must account for the label's scale; Unity's horizontal/vertical groups can
+		// (childScaleWidth/Height) as long as their other children aren't scaled. Grids and
+		// UIWidgets' EasyLayout can't, so labels laid out by them stay as they are.
 		Transform parent = rt.parent;
 		LayoutGroup group = parent != null ? parent.GetComponent<LayoutGroup>() : null;
-		if ((group != null && group.enabled) || t.GetComponent<ContentSizeFitter>() != null
-			|| t.GetComponentInParent<InputField>(true) != null || t.GetComponentInParent<Dropdown>(true) != null)
+		if (group != null && group.enabled)
 		{
-			return;
+			HorizontalOrVerticalLayoutGroup hv = group as HorizontalOrVerticalLayoutGroup;
+			if (hv == null)
+			{
+				return "layout:" + group.GetType().Name;
+			}
+			if (!hv.childScaleWidth || !hv.childScaleHeight)
+			{
+				foreach (Transform sib in parent)
+				{
+					if (sib != rt && sib.GetComponent<M3SharpText>() == null && (Mathf.Abs(sib.localScale.x - 1f) > 0.001f || Mathf.Abs(sib.localScale.y - 1f) > 0.001f))
+					{
+						return "scaled-siblings";
+					}
+				}
+				hv.childScaleWidth = true;
+				hv.childScaleHeight = true;
+			}
+		}
+		LayoutElement le = t.GetComponent<LayoutElement>();
+		if (le != null && !le.ignoreLayout)
+		{
+			// Sizes given in the label's own units grow with it.
+			if (le.minWidth > 0f) le.minWidth *= k;
+			if (le.minHeight > 0f) le.minHeight *= k;
+			if (le.preferredWidth > 0f) le.preferredWidth *= k;
+			if (le.preferredHeight > 0f) le.preferredHeight *= k;
 		}
 		// Grow the box around its pivot, then scale it down: same place and size on screen.
 		Vector2 size = rt.rect.size;
@@ -76,6 +121,7 @@ public class M3SharpText : MonoBehaviour
 		}
 		M3SharpText sharp = t.gameObject.AddComponent<M3SharpText>();
 		sharp.K = k;
+		return null;
 	}
 
 	// For code that sets a sharpened label's offsets: Unfit gives back its on-screen box (in the
