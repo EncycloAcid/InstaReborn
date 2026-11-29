@@ -104,6 +104,7 @@ public class UITour : MonoBehaviour
 		yield return new WaitForSecondsRealtime(1f);
 		yield return Shot("investments");
 		ClosePage("InvestmentsPage");
+		yield return Sweep();
 		Debug.Log("[UITour] done, " + shot + " screenshots in " + outDir);
 		Application.Quit();
 	}
@@ -116,6 +117,7 @@ public class UITour : MonoBehaviour
 			"Romance Button" => "Canvas/Family Page/RelationSelector",
 			"Home Button" => "Canvas/Luxury Page/LuxurySelector",
 			"Personal Button" => "Canvas/Personal Page/Tabs",
+			"Job Button" => "Canvas/Work Page/Jobs Tab/Header",
 			"Settings Button" => "Canvas/Settings Page/Tabs",
 			_ => null,
 		};
@@ -157,6 +159,65 @@ public class UITour : MonoBehaviour
 			{
 				ClosePage(page);
 			}
+		}
+	}
+
+	// Every other screen: the career/feature dashboards and pop-ups the game normally opens from
+	// deeper menus. Each is switched on by itself, captured and switched off again; the data shown
+	// may be empty (no career etc.), but layout and styling problems show.
+	private static readonly string[] SkipSweep = { "NavBar", "M3Backdrop", "M3NavShadow", "DialogTemplate" };
+
+	private IEnumerator Sweep()
+	{
+		Transform canvas = GameObject.Find("Canvas") != null ? GameObject.Find("Canvas").transform : null;
+		if (canvas == null)
+		{
+			yield break;
+		}
+		Tap("Canvas/NavBar/Events Button");
+		yield return new WaitForSecondsRealtime(0.5f);
+		var targets = new System.Collections.Generic.List<GameObject>();
+		foreach (Transform c in canvas)
+		{
+			if (c.gameObject.activeSelf || System.Array.IndexOf(SkipSweep, c.name) >= 0 || c.name.EndsWith(" Page") || c.name.StartsWith("M3"))
+			{
+				continue;
+			}
+			targets.Add(c.gameObject); // dashboards and standalone dialogs
+		}
+		foreach (Transform c in canvas)
+		{
+			if (!c.name.EndsWith("Dialogs") || !c.gameObject.activeSelf)
+			{
+				continue;
+			}
+			// Dialog groups: the first dialog plus any larger, custom ones.
+			bool first = true;
+			foreach (Transform d in c)
+			{
+				RectTransform rd = d as RectTransform;
+				if (rd != null && (first || rd.sizeDelta.y > 260f))
+				{
+					targets.Add(d.gameObject);
+					first = false;
+				}
+			}
+		}
+		foreach (GameObject g in targets)
+		{
+			try
+			{
+				g.SetActive(true);
+				g.transform.SetAsLastSibling();
+			}
+			catch (System.Exception e)
+			{
+				Debug.LogWarning("[UITour] open failed " + g.name + ": " + e.Message);
+			}
+			yield return new WaitForSecondsRealtime(0.8f);
+			yield return Shot("x_" + g.name.Replace(" ", "").Replace("/", ""));
+			g.SetActive(false);
+			CloseDialogs();
 		}
 	}
 
