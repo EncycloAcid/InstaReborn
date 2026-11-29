@@ -116,9 +116,9 @@ public class UITour : MonoBehaviour
 		{
 			"Romance Button" => "Canvas/Family Page/RelationSelector",
 			"Home Button" => "Canvas/Luxury Page/LuxurySelector",
-			"Personal Button" => "Canvas/Personal Page/Tabs",
+			"Personal Button" => "Canvas/Personal Page/Tabs/Header",
 			"Job Button" => "Canvas/Work Page/Jobs Tab/Header",
-			"Settings Button" => "Canvas/Settings Page/Tabs",
+			"Settings Button" => "Canvas/Settings Page/Tabs/Header",
 			_ => null,
 		};
 		GameObject root = container == null ? null : GameObject.Find(container);
@@ -205,18 +205,31 @@ public class UITour : MonoBehaviour
 		}
 		foreach (GameObject g in targets)
 		{
+			UIWidgets.Dialog dialog = g.GetComponent<UIWidgets.Dialog>();
 			try
 			{
-				g.SetActive(true);
-				g.transform.SetAsLastSibling();
+				if (dialog != null)
+				{
+					// Dialogs are templates: show a copy the way the game does.
+					UIWidgets.Dialog copy = dialog.Clone();
+					copy.Show(null, null, new UIWidgets.DialogActions { { "Close", UIWidgets.Dialog.Close } }, "Close", null, null, true);
+				}
+				else
+				{
+					g.SetActive(true);
+					g.transform.SetAsLastSibling();
+				}
 			}
 			catch (System.Exception e)
 			{
 				Debug.LogWarning("[UITour] open failed " + g.name + ": " + e.Message);
 			}
 			yield return new WaitForSecondsRealtime(0.8f);
-			yield return Shot("x_" + g.name.Replace(" ", "").Replace("/", ""));
-			g.SetActive(false);
+			yield return Shot("x_" + g.name.Replace(" ", "").Replace("/", "").Replace("(Clone)", ""));
+			if (dialog == null)
+			{
+				g.SetActive(false);
+			}
 			CloseDialogs();
 		}
 	}

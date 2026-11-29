@@ -153,10 +153,18 @@ public class M3Widened : MonoBehaviour
 		{
 			return;
 		}
+		// Rows a layout places are fine as long as the layout leaves their width alone.
 		LayoutGroup lg = br.parent != null ? br.parent.GetComponent<LayoutGroup>() : null;
 		if (lg != null && lg.enabled)
 		{
-			return;
+			HorizontalOrVerticalLayoutGroup hv = lg as HorizontalOrVerticalLayoutGroup;
+			EasyLayoutNS.EasyLayout easy = lg as EasyLayoutNS.EasyLayout;
+			bool widthFree = (hv != null && !hv.childControlWidth)
+				|| (easy != null && easy.ChildrenWidth == EasyLayoutNS.ChildrenSize.DoNothing);
+			if (!widthFree)
+			{
+				return;
+			}
 		}
 		float rootScale = canvas.lossyScale.x;
 		float k = rootScale > 1e-6f ? br.lossyScale.x / rootScale : 1f;

@@ -19,6 +19,7 @@ public class M3Switch : MonoBehaviour
 	private Image thumbImg;
 	private Text check;
 	private M3Palette p;
+	private float unit = 1f; // row units per screen unit (rows in scaled panels)
 	private float pos;     // 0 off .. 1 on (spring)
 	private float vel;
 
@@ -34,7 +35,13 @@ public class M3Switch : MonoBehaviour
 		{
 			if (c.GetComponent<Text>() != null) label = c.GetComponent<Text>();
 		}
-		if (label == null || row.rect.width < 300f)
+		// Rows inside the old 2.5x-scaled panels: draw the switch in screen units, not the row's.
+		Canvas canvas = t.GetComponentInParent<Canvas>();
+		float rootScale = canvas != null ? canvas.rootCanvas.transform.lossyScale.x : 0f;
+		float k = rootScale > 1e-6f ? Mathf.Abs(row.lossyScale.x) / rootScale : 1f;
+		if (k < 0.05f) k = 1f;
+		float u = 1f / k;
+		if (label == null || row.rect.width * k < 300f)
 		{
 			return;
 		}
@@ -49,13 +56,14 @@ public class M3Switch : MonoBehaviour
 		RectTransform lr = label.rectTransform;
 		if (lr.anchorMin == Vector2.zero && lr.anchorMax == Vector2.one)
 		{
-			lr.offsetMin = new Vector2(Pad, lr.offsetMin.y);
-			lr.offsetMax = new Vector2(-(Pad + TrackW + 28f), lr.offsetMax.y);
+			lr.offsetMin = new Vector2(Pad * u, lr.offsetMin.y);
+			lr.offsetMax = new Vector2(-(Pad + TrackW + 28f) * u, lr.offsetMax.y);
 			label.alignment = TextAnchor.MiddleLeft;
 		}
 		M3Switch s = t.gameObject.AddComponent<M3Switch>();
 		s.toggle = t;
 		s.p = palette;
+		s.unit = u;
 		s.Build(row);
 	}
 
@@ -65,7 +73,8 @@ public class M3Switch : MonoBehaviour
 		track.anchorMin = track.anchorMax = new Vector2(1f, 0.5f);
 		track.pivot = new Vector2(1f, 0.5f);
 		track.sizeDelta = new Vector2(TrackW, TrackH);
-		track.anchoredPosition = new Vector2(-Pad, 0f);
+		track.anchoredPosition = new Vector2(-Pad * unit, 0f);
+		track.localScale = new Vector3(unit, unit, 1f);
 		outline = track.gameObject.AddComponent<Image>();
 		outline.raycastTarget = false;
 		M3Shape.Apply(outline, M3Shape.ShapeMode.Pill);

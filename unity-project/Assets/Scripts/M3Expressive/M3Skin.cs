@@ -181,6 +181,7 @@ public static class M3Skin
 		M3EventsFeed.Install(p);
 		CleanBackgrounds();
 		ClearPageCards(canvas, cs);
+		CoverPanels(canvas, p);
 		AddPageMotion(canvas);
 		// Last: re-rasterise text that sits in the old 2x-2.5x scaled containers at full resolution.
 		HashSet<Text> keep = new HashSet<Text>();
@@ -788,6 +789,52 @@ public static class M3Skin
 			{
 				TryClearCard(img, cs.PanelBackground, rootScale);
 			}
+		}
+	}
+
+	// A few dashboards (social media, beggar) are a 1080x1920 panel centred on the screen; on taller
+	// phones the page underneath showed above and below them. Give them a full-screen backdrop.
+	private static void CoverPanels(Transform canvas, M3Palette p)
+	{
+		RectTransform cr = canvas as RectTransform;
+		if (cr == null)
+		{
+			return;
+		}
+		float rootScale = canvas.lossyScale.x;
+		foreach (Transform t in canvas)
+		{
+			RectTransform r = t as RectTransform;
+			if (r == null || r.anchorMin != r.anchorMax || t.name.StartsWith("M3") || t.GetComponent<Image>() == null)
+			{
+				continue;
+			}
+			float k = rootScale > 1e-6f ? Mathf.Abs(r.lossyScale.x) / rootScale : 1f;
+			Vector2 visual = r.rect.size * k;
+			if (k < 1e-4f || visual.x < cr.rect.width * 0.9f || visual.y < 1700f)
+			{
+				continue;
+			}
+			Transform existing = t.Find("M3PanelBackdrop");
+			Image bg;
+			if (existing == null)
+			{
+				GameObject go = new GameObject("M3PanelBackdrop", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+				go.layer = t.gameObject.layer;
+				go.GetComponent<LayoutElement>().ignoreLayout = true;
+				RectTransform br = (RectTransform)go.transform;
+				br.SetParent(t, false);
+				br.SetAsFirstSibling();
+				br.anchorMin = br.anchorMax = new Vector2(0.5f, 0.5f);
+				br.sizeDelta = new Vector2(cr.rect.width * 3f, cr.rect.height * 3f) / k; // well past every edge
+				bg = go.GetComponent<Image>();
+				bg.raycastTarget = true; // taps don't fall through to the page beneath
+			}
+			else
+			{
+				bg = existing.GetComponent<Image>();
+			}
+			bg.color = p.Surface;
 		}
 	}
 

@@ -91,6 +91,7 @@ public class M3ScreenFit : MonoBehaviour
 		foreach (Transform child in canvas)
 		{
 			FitPage(child as RectTransform);
+			FitOverlay(child as RectTransform);
 		}
 		SpreadNavBar(canvas.Find("NavBar"));
 		fit.Fit(true);
@@ -436,6 +437,42 @@ public class M3ScreenFit : MonoBehaviour
 		}
 	}
 
+	// Full-screen dashboards (career dashboards, character designer, obituary...) stretch over the
+	// canvas, but their content was laid out for the 1920-high design: a stretched 2.5x box grew by
+	// 2.5x the extra height on tall phones and pushed the buttons off the bottom. Pin their children
+	// like a page's: scaled boxes keep their design height, buttons stay at the edge they were near.
+	private static void FitOverlay(RectTransform o)
+	{
+		if (o == null || o.GetComponent<M3FittedOverlay>() != null || o.anchorMin != Vector2.zero || o.anchorMax != Vector2.one
+			|| System.Array.IndexOf(NavPages, o.name) >= 0 || o.name == "NavBar" || o.name.StartsWith("M3")
+			|| Mathf.Abs(o.localScale.y - 1f) > 0.01f)
+		{
+			return;
+		}
+		LayoutGroup layout = o.GetComponent<LayoutGroup>();
+		if (layout != null && layout.enabled)
+		{
+			return;
+		}
+		foreach (Transform t in o)
+		{
+			RectTransform child = t as RectTransform;
+			if (child == null || child.name.StartsWith("M3"))
+			{
+				continue;
+			}
+			if (IsFullPage(child))
+			{
+				FitPage(child);
+			}
+			else
+			{
+				PinToEdge(child);
+			}
+		}
+		o.gameObject.AddComponent<M3FittedOverlay>();
+	}
+
 	private static void PinToEdge(RectTransform c)
 	{
 		const float D = DesignHeight;
@@ -594,4 +631,9 @@ public class M3ScreenFit : MonoBehaviour
 		}
 		return cur;
 	}
+}
+
+// Marks a full-screen dashboard whose children M3ScreenFit has already pinned.
+public class M3FittedOverlay : MonoBehaviour
+{
 }
