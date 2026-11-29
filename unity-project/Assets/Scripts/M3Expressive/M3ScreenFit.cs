@@ -50,6 +50,15 @@ public class M3ScreenFit : MonoBehaviour
 	public static bool NavAtBottom;
 	public const float FloatSide = 30f;   // gap to the screen sides (~11dp)
 	public const float FloatGap = 34f;    // gap above the gesture bar / screen bottom
+	// The game runs full screen, so Android reports no bottom inset even though the gesture handle
+	// still sits there: always leave at least this much below the floating bar.
+	private const float GestureMin = 44f;
+
+	// Distance from the screen bottom to the floating bar.
+	private static float NavBottom
+	{
+		get { return Mathf.Max(BottomInset, GestureMin) + FloatGap; }
+	}
 	private const float FloatAbovePages = 18f;
 
 	// Height taken at the bottom by the floating nav bar (0 when the nav is at the top), so
@@ -164,9 +173,39 @@ public class M3ScreenFit : MonoBehaviour
 		// The events log's text width depends on the canvas width.
 		PadEventsLog(transform);
 		float unitsPerPixel = height / h;
-		TopInset = Mathf.Max(0f, (h - safe.yMax) * unitsPerPixel);
+		TopInset = Mathf.Max(0f, TopPixels(h, safe) * unitsPerPixel);
 		BottomInset = Mathf.Max(0f, safe.yMin * unitsPerPixel);
 		ApplyInsets();
+	}
+
+	// Pixels to keep clear at the top. With the status bar hidden (full screen), Android's safe area
+	// still reserves the whole status-bar height for a camera cutout; only the cutout itself needs
+	// avoiding, so use the bottom of the actual cutout shapes (plus a small margin) when that's less.
+	private static float TopPixels(int h, Rect safe)
+	{
+		float top = h - safe.yMax;
+		if (top <= 0f || !Screen.fullScreen)
+		{
+			return top;
+		}
+		Rect[] cuts = Screen.cutouts;
+		if (cuts == null || cuts.Length == 0)
+		{
+			return top;
+		}
+		float hole = 0f;
+		foreach (Rect c in cuts)
+		{
+			if (c.yMax >= h - top - 1f) // a cutout in the top band
+			{
+				hole = Mathf.Max(hole, h - c.yMin);
+			}
+		}
+		if (hole <= 0f)
+		{
+			return top;
+		}
+		return Mathf.Min(top, hole + h * 0.008f);
 	}
 
 	// Keeps the UI clear of the notch/status bar and gesture bar automatically (replaces the old
@@ -191,7 +230,7 @@ public class M3ScreenFit : MonoBehaviour
 					// The pages were laid out under a top bar of navBaseH: start them that much above
 					// the safe top (the empty band goes off-screen) and end them above the floating bar.
 					top = TopInset - navBaseH;
-					bottom = BottomInset + navBaseH + NavExtra + FloatGap + FloatAbovePages;
+					bottom = NavBottom + navBaseH + NavExtra + FloatAbovePages;
 				}
 				r.offsetMin = new Vector2(r.offsetMin.x, bottom);
 				r.offsetMax = new Vector2(r.offsetMax.x, -top);
@@ -243,8 +282,8 @@ public class M3ScreenFit : MonoBehaviour
 		navBar.offsetMin = new Vector2(FloatSide, navBar.offsetMin.y);
 		navBar.offsetMax = new Vector2(-FloatSide, navBar.offsetMax.y);
 		navBar.sizeDelta = new Vector2(navBar.sizeDelta.x, navH);
-		navBar.anchoredPosition = new Vector2(0f, BottomInset + FloatGap);
-		BottomReserve = navH + FloatGap + FloatAbovePages;
+		navBar.anchoredPosition = new Vector2(0f, NavBottom);
+		BottomReserve = navH + NavBottom - BottomInset + FloatAbovePages; // callers add BottomInset
 		if (statusFill != null)
 		{
 			statusFill.gameObject.SetActive(false);
