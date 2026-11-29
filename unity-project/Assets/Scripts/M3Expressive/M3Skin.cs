@@ -159,11 +159,16 @@ public static class M3Skin
 		StyleIcons(canvas, p);
 		foreach (Button b in listButtons)
 		{
+			M3Widened.Widen(b, canvas);
 			ListRow(b, p);
 			ApplyRole(b, p);
 			if (b.GetComponent<M3DisabledFade>() == null)
 			{
 				b.gameObject.AddComponent<M3DisabledFade>();
+			}
+			if (b.GetComponent<M3DisabledHint>() == null)
+			{
+				b.gameObject.AddComponent<M3DisabledHint>();
 			}
 		}
 		GroupLists(listButtons);

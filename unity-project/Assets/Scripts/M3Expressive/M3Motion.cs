@@ -122,6 +122,11 @@ public class M3PressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
 
 	public void OnPointerDown(PointerEventData e)
 	{
+		UnityEngine.UI.Selectable sel = GetComponent<UnityEngine.UI.Selectable>();
+		if (sel == null || sel.IsInteractable())
+		{
+			M3Haptics.Tick();
+		}
 		down = true;
 		scale.Target = PressedScale;
 		morph.Target = PressedMorph;
