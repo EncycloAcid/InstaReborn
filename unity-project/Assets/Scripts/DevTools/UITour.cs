@@ -167,8 +167,35 @@ public class UITour : MonoBehaviour
 	// may be empty (no career etc.), but layout and styling problems show.
 	private static readonly string[] SkipSweep = { "NavBar", "M3Backdrop", "M3NavShadow", "DialogTemplate" };
 
+	// Debug: what draws the Settings > Settings card (it stayed light grey).
+	private static void DumpSettingsImages()
+	{
+		GameObject root = GameObject.Find("Canvas/Settings Page");
+		if (root == null)
+		{
+			return;
+		}
+		foreach (Graphic g in root.GetComponentsInChildren<Graphic>(true))
+		{
+			if (g is Text)
+			{
+				continue;
+			}
+			Image img = g as Image;
+			Mask m = g.GetComponent<Mask>();
+			string path = g.name;
+			for (Transform t = g.transform.parent; t != null && t != root.transform; t = t.parent) path = t.name + "/" + path;
+			Debug.Log("[UITour] settings graphic " + path + " active=" + g.gameObject.activeInHierarchy + " type=" + g.GetType().Name
+				+ " color=" + g.color + " crColor=" + g.canvasRenderer.GetColor() + " sprite=" + (img != null && img.sprite != null ? img.sprite.name : "-")
+				+ " size=" + g.rectTransform.rect.size + " lossy=" + g.transform.lossyScale.x
+				+ " mask=" + (m != null ? m.showMaskGraphic.ToString() : "-")
+				+ " comps=" + string.Join(",", System.Array.ConvertAll(g.GetComponents<Component>(), c => c.GetType().Name)));
+		}
+	}
+
 	private IEnumerator Sweep()
 	{
+		DumpSettingsImages();
 		Transform canvas = GameObject.Find("Canvas") != null ? GameObject.Find("Canvas").transform : null;
 		if (canvas == null)
 		{
