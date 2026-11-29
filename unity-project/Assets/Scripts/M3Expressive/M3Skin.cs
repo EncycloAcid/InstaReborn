@@ -1552,8 +1552,13 @@ public class M3ClearedCard : MonoBehaviour
 	// strip behind its content, across the full width of the screen, hides that.
 	private static void SideCover(Image img, Color page)
 	{
-		Canvas c = img.canvas;
-		RectTransform root = c != null ? c.rootCanvas.transform as RectTransform : null;
+		// img.canvas is null while the panel is hidden (most overlays are, when the skin runs).
+		Canvas c = img.GetComponentInParent<Canvas>(true);
+		while (c != null && c.transform.parent != null && c.transform.parent.GetComponentInParent<Canvas>(true) != null)
+		{
+			c = c.transform.parent.GetComponentInParent<Canvas>(true);
+		}
+		RectTransform root = c != null ? c.transform as RectTransform : null;
 		if (root == null)
 		{
 			return;
