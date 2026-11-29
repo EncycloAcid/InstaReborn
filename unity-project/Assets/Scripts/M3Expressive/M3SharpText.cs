@@ -5,9 +5,13 @@ using UnityEngine.UI;
 
 // Sharp text on modern screens. The game was laid out for small phones: most of its UI sits in
 // containers scaled 2x-2.5x, so their labels were rasterised at half resolution and then stretched,
-// which is what made text look soft and smeary. For each such label this raises the font size by the
-// container's scale and shrinks the label by the same factor (keeping its pivot and on-screen box),
-// so it looks the same size but is drawn at full screen resolution.
+// which is what made text look soft and smeary. Each such label is redrawn at full resolution:
+// font size x k, box x k, scale / k, so it keeps the same size and place on screen.
+//
+// - Free-standing labels are changed in place (box grown around its pivot).
+// - Labels whose box a layout or size fitter controls keep their original Text untouched (so the
+//   layout sees exactly what it always did) but invisible; a full-resolution copy drawn over it
+//   mirrors its text, colour, font and alignment every frame.
 //
 // Rich-text <size=N> tags the game writes at runtime are scaled to match.
 public class M3SharpText : MonoBehaviour
@@ -17,7 +21,10 @@ public class M3SharpText : MonoBehaviour
 	private static readonly Regex SizeTag = new Regex(@"<size=(\d+)>", RegexOptions.Compiled);
 
 	public float K = 1f;
+	public Text Mirror; // set in mirror mode
+
 	private Text text;
+	private string lastIn;
 	private string lastOut;
 
 	public static void SharpenAll(Transform canvas, Text[] texts, HashSet<Text> skip)
@@ -31,26 +38,27 @@ public class M3SharpText : MonoBehaviour
 		{
 			return;
 		}
-		int done = 0, small = 0, skipped = 0;
+		int direct = 0, mirrored = 0, small = 0, skipped = 0;
 		string examples = "";
 		foreach (Text t in texts)
 		{
-			if (t != null && (skip == null || !skip.Contains(t)) && t.transform.IsChildOf(canvas))
+			if (t == null || (skip != null && skip.Contains(t)) || !t.transform.IsChildOf(canvas))
 			{
-				string why = Sharpen(t, rootScale);
-				if (why == null) done++;
-				else if (why == "small") small++;
-				else if (why != "done")
-				{
-					skipped++;
-					if (skipped <= 12) examples += " " + t.transform.parent.name + "/" + t.name + "(" + why + ")";
-				}
+				continue;
+			}
+			string result = Sharpen(t, rootScale);
+			if (result == "direct") direct++;
+			else if (result == "mirror") mirrored++;
+			else if (result == "small") small++;
+			else if (result != "done")
+			{
+				skipped++;
+				if (skipped <= 8) examples += " " + t.name + "(" + result + ")";
 			}
 		}
-		Debug.Log("M3SharpText: sharpened " + done + ", already sharp " + small + ", skipped " + skipped + ":" + examples);
+		Debug.Log("M3SharpText: sharpened " + direct + " in place, " + mirrored + " mirrored, already sharp " + small + ", skipped " + skipped + ":" + examples);
 	}
 
-	// Returns null when sharpened, otherwise why not.
 	private static string Sharpen(Text t, float rootScale)
 	{
 		if (t.GetComponent<M3SharpText>() != null || t.name.StartsWith("M3"))
@@ -66,48 +74,25 @@ public class M3SharpText : MonoBehaviour
 		{
 			return "uneven";
 		}
-		RectTransform rt = t.rectTransform;
 		if (t.GetComponentInParent<InputField>(true) != null || t.GetComponentInParent<Dropdown>(true) != null)
 		{
 			return "input";
 		}
-		// A parent layout must account for the label's scale; Unity's horizontal/vertical groups can
-		// (childScaleWidth/Height) as long as their other children aren't scaled. Grids and
-		// UIWidgets' EasyLayout can't, so labels laid out by them stay as they are.
+		RectTransform rt = t.rectTransform;
 		Transform parent = rt.parent;
 		LayoutGroup group = parent != null ? parent.GetComponent<LayoutGroup>() : null;
-		if (group != null && group.enabled)
-		{
-			HorizontalOrVerticalLayoutGroup hv = group as HorizontalOrVerticalLayoutGroup;
-			if (hv == null)
-			{
-				return "layout:" + group.GetType().Name;
-			}
-			if (!hv.childScaleWidth || !hv.childScaleHeight)
-			{
-				foreach (Transform sib in parent)
-				{
-					if (sib != rt && sib.GetComponent<M3SharpText>() == null && (Mathf.Abs(sib.localScale.x - 1f) > 0.001f || Mathf.Abs(sib.localScale.y - 1f) > 0.001f))
-					{
-						return "scaled-siblings";
-					}
-				}
-				hv.childScaleWidth = true;
-				hv.childScaleHeight = true;
-			}
-		}
 		LayoutElement le = t.GetComponent<LayoutElement>();
-		if (le != null && !le.ignoreLayout)
+		bool controlled = (group != null && group.enabled) || t.GetComponent<ContentSizeFitter>() != null
+			|| (le != null && !le.ignoreLayout);
+		M3SharpText sharp = t.gameObject.AddComponent<M3SharpText>();
+		sharp.K = k;
+		if (controlled)
 		{
-			// Sizes given in the label's own units grow with it.
-			if (le.minWidth > 0f) le.minWidth *= k;
-			if (le.minHeight > 0f) le.minHeight *= k;
-			if (le.preferredWidth > 0f) le.preferredWidth *= k;
-			if (le.preferredHeight > 0f) le.preferredHeight *= k;
+			sharp.BuildMirror(t);
+			return "mirror";
 		}
 		// Grow the box around its pivot, then scale it down: same place and size on screen.
-		Vector2 size = rt.rect.size;
-		rt.sizeDelta += size * (k - 1f);
+		rt.sizeDelta += rt.rect.size * (k - 1f);
 		rt.localScale = new Vector3(rt.localScale.x / k, rt.localScale.y / k, rt.localScale.z);
 		t.fontSize = Mathf.Max(1, Mathf.RoundToInt(t.fontSize * k));
 		if (t.resizeTextForBestFit)
@@ -119,17 +104,39 @@ public class M3SharpText : MonoBehaviour
 		{
 			s.effectDistance *= k; // Outline derives from Shadow
 		}
-		M3SharpText sharp = t.gameObject.AddComponent<M3SharpText>();
-		sharp.K = k;
-		return null;
+		return "direct";
 	}
 
-	// For code that sets a sharpened label's offsets: Unfit gives back its on-screen box (in the
-	// parent's units), Refit grows it again around the pivot after the change.
+	private void BuildMirror(Text t)
+	{
+		text = t;
+		GameObject go = new GameObject("M3SharpLabel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(LayoutElement));
+		go.layer = t.gameObject.layer;
+		go.GetComponent<LayoutElement>().ignoreLayout = true;
+		RectTransform mr = (RectTransform)go.transform;
+		mr.SetParent(t.transform, false);
+		mr.anchorMin = Vector2.zero;
+		mr.anchorMax = Vector2.one;
+		mr.anchoredPosition = Vector2.zero;
+		Mirror = go.GetComponent<Text>();
+		Mirror.raycastTarget = false;
+		foreach (Shadow s in t.GetComponents<Shadow>())
+		{
+			Shadow copy = (Shadow)go.AddComponent(s.GetType());
+			copy.effectColor = s.effectColor;
+			copy.effectDistance = s.effectDistance * K;
+			copy.useGraphicAlpha = s.useGraphicAlpha;
+			s.enabled = false; // the original is hidden; its shadow would still draw
+		}
+		SyncMirror();
+	}
+
+	// For code that sets an in-place sharpened label's offsets: Unfit gives back its on-screen box
+	// (in the parent's units), Refit grows it again around the pivot after the change.
 	public static void Unfit(RectTransform rt)
 	{
 		M3SharpText s = rt != null ? rt.GetComponent<M3SharpText>() : null;
-		if (s != null && s.K > 1f)
+		if (s != null && s.Mirror == null && s.K > 1f)
 		{
 			rt.sizeDelta -= rt.rect.size * (1f - 1f / s.K);
 		}
@@ -138,7 +145,7 @@ public class M3SharpText : MonoBehaviour
 	public static void Refit(RectTransform rt)
 	{
 		M3SharpText s = rt != null ? rt.GetComponent<M3SharpText>() : null;
-		if (s != null && s.K > 1f)
+		if (s != null && s.Mirror == null && s.K > 1f)
 		{
 			rt.sizeDelta += rt.rect.size * (s.K - 1f);
 		}
@@ -155,6 +162,11 @@ public class M3SharpText : MonoBehaviour
 				return;
 			}
 		}
+		if (Mirror != null)
+		{
+			SyncMirror();
+			return;
+		}
 		string s = text.text;
 		if (ReferenceEquals(s, lastOut) || s == lastOut)
 		{
@@ -164,11 +176,70 @@ public class M3SharpText : MonoBehaviour
 		{
 			// Text appended to what was already adjusted only needs its new part scaled.
 			int from = lastOut != null && lastOut.Length > 0 && s.StartsWith(lastOut) ? lastOut.Length : 0;
-			float k = K;
-			string tail = SizeTag.Replace(s.Substring(from), m => "<size=" + Mathf.RoundToInt(int.Parse(m.Groups[1].Value) * k) + ">");
-			s = s.Substring(0, from) + tail;
+			s = s.Substring(0, from) + ScaleTags(s.Substring(from), K);
 			text.text = s;
 		}
 		lastOut = s;
+	}
+
+	private void OnDisable()
+	{
+		if (Mirror != null && text != null)
+		{
+			text.canvasRenderer.SetAlpha(1f);
+		}
+	}
+
+	private static string ScaleTags(string s, float k)
+	{
+		return SizeTag.Replace(s, m => "<size=" + Mathf.RoundToInt(int.Parse(m.Groups[1].Value) * k) + ">");
+	}
+
+	private void SyncMirror()
+	{
+		Text o = text;
+		Text m = Mirror;
+		// Same box as the original, k times larger, scaled back down around the same pivot.
+		RectTransform orr = o.rectTransform;
+		RectTransform mr = m.rectTransform;
+		Vector2 grow = orr.rect.size * (K - 1f);
+		if (mr.sizeDelta != grow) mr.sizeDelta = grow;
+		if (mr.pivot != orr.pivot) mr.pivot = orr.pivot;
+		Vector3 scale = new Vector3(1f / K, 1f / K, 1f);
+		if (mr.localScale != scale) mr.localScale = scale;
+		if (mr.anchoredPosition != Vector2.zero) mr.anchoredPosition = Vector2.zero;
+
+		string s = o.text;
+		if (!ReferenceEquals(s, lastIn))
+		{
+			lastIn = s;
+			string shown = s != null && s.Contains("<size=") ? ScaleTags(s, K) : s;
+			if (m.text != shown) m.text = shown;
+		}
+		if (m.font != o.font) m.font = o.font;
+		if (m.fontStyle != o.fontStyle) m.fontStyle = o.fontStyle;
+		int size = Mathf.Max(1, Mathf.RoundToInt(o.fontSize * K));
+		if (m.fontSize != size) m.fontSize = size;
+		if (m.alignment != o.alignment) m.alignment = o.alignment;
+		if (m.alignByGeometry != o.alignByGeometry) m.alignByGeometry = o.alignByGeometry;
+		if (m.lineSpacing != o.lineSpacing) m.lineSpacing = o.lineSpacing;
+		if (m.supportRichText != o.supportRichText) m.supportRichText = o.supportRichText;
+		if (m.horizontalOverflow != o.horizontalOverflow) m.horizontalOverflow = o.horizontalOverflow;
+		if (m.verticalOverflow != o.verticalOverflow) m.verticalOverflow = o.verticalOverflow;
+		if (m.resizeTextForBestFit != o.resizeTextForBestFit) m.resizeTextForBestFit = o.resizeTextForBestFit;
+		if (o.resizeTextForBestFit)
+		{
+			int min = Mathf.Max(1, Mathf.RoundToInt(o.resizeTextMinSize * K));
+			int max = Mathf.Max(1, Mathf.RoundToInt(o.resizeTextMaxSize * K));
+			if (m.resizeTextMinSize != min) m.resizeTextMinSize = min;
+			if (m.resizeTextMaxSize != max) m.resizeTextMaxSize = max;
+		}
+		// Colour: the game's colour and any tint/fade on the original (minus the hiding below).
+		Color tint = o.canvasRenderer.GetColor();
+		Color c = o.color * new Color(tint.r, tint.g, tint.b, 1f);
+		if (m.color != c) m.color = c;
+		if (m.enabled != o.enabled) m.enabled = o.enabled;
+		// Hide the original (it still lays out and sizes things as before).
+		if (o.canvasRenderer.GetAlpha() != 0f) o.canvasRenderer.SetAlpha(0f);
 	}
 }
