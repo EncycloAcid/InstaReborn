@@ -871,7 +871,11 @@ public static class M3Skin
 			M3Surface ms = img.GetComponent<M3Surface>();
 			Color c = ms != null && ms.Surface != null ? ms.Surface.color : img.color;
 			// Untouched panels are a pure, light grey (no theme tint): Unity's default 0.878 or similar.
-			bool pureGrey = Mathf.Abs(c.r - c.g) < 0.01f && Mathf.Abs(c.g - c.b) < 0.01f && c.r >= 0.65f && c.r <= 0.95f && c.a >= 0.99f;
+			// White with Unity's built-in grey "Background" sprite renders the same light grey.
+			string sprite = img.sprite != null ? img.sprite.name : "";
+			bool defaultSprite = sprite == "Background" || sprite == "UISprite" || sprite == "UIMask" || sprite == "";
+			bool pureGrey = Mathf.Abs(c.r - c.g) < 0.01f && Mathf.Abs(c.g - c.b) < 0.01f && c.r >= 0.65f && c.a >= 0.99f
+				&& (c.r <= 0.95f || defaultSprite);
 			if (img.GetComponent<M3ClearedCard>() == null && !pureGrey)
 			{
 				continue;

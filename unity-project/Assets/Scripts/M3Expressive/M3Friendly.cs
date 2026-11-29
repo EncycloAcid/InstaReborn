@@ -186,21 +186,7 @@ public class M3Widened : MonoBehaviour
 			return;
 		}
 		float delta = (target - visual) / k;
-		br.sizeDelta += new Vector2(delta, 0f);
-		foreach (Transform c in br)
-		{
-			RectTransform rc = c as RectTransform;
-			if (rc == null || rc.anchorMin.x != rc.anchorMax.x || Mathf.Abs(rc.anchorMin.x - 0.5f) > 0.001f)
-			{
-				continue; // stretched and edge-anchored children follow the new width by themselves
-			}
-			float x = rc.anchoredPosition.x;
-			if (Mathf.Abs(x) > 1f)
-			{
-				rc.anchoredPosition = new Vector2(x + Mathf.Sign(x) * delta * 0.5f, rc.anchoredPosition.y);
-			}
-		}
-		br.gameObject.AddComponent<M3Widened>();
+		Grow(br, delta);
 		// A layout that lines rows up from the left would push the wider row to the right: move its
 		// left margin out by half the extra width (once per layout) so the rows stay centred.
 		if (lg != null && lg.enabled && lg.GetComponent<M3WidenedLayout>() == null)
@@ -227,8 +213,64 @@ public class M3Widened : MonoBehaviour
 				}
 				easy.MarginLeft -= shift;
 			}
+			else
+			{
+				shift = 0f; // centred layout: nothing moved
+			}
 			lg.gameObject.AddComponent<M3WidenedLayout>();
+			if (shift > 0f)
+			{
+				// The margin moved for everything in this layout: give the other wide items (cards,
+				// stat rows, labels) the same extra width so they stay centred too.
+				float parentDelta = delta * br.localScale.x;
+				float layoutWidth = ((RectTransform)lg.transform).rect.width;
+				foreach (Transform t in lg.transform)
+				{
+					RectTransform rs = t as RectTransform;
+					if (rs == null || rs == br || rs.GetComponent<M3Widened>() != null || Mathf.Abs(rs.localScale.x) < 1e-4f)
+					{
+						continue;
+					}
+					LayoutElement le = rs.GetComponent<LayoutElement>();
+					if (le != null && le.ignoreLayout)
+					{
+						continue;
+					}
+					if (rs.rect.width * rs.localScale.x >= layoutWidth * 0.55f)
+					{
+						Grow(rs, parentDelta / rs.localScale.x);
+					}
+				}
+			}
 		}
+	}
+
+	// Adds width to an element around its centre; children pinned left/right of centre move out.
+	private static void Grow(RectTransform r, float delta)
+	{
+		if (r.anchorMin.x == r.anchorMax.x)
+		{
+			r.sizeDelta += new Vector2(delta, 0f);
+		}
+		else
+		{
+			r.offsetMin -= new Vector2(delta * 0.5f, 0f);
+			r.offsetMax += new Vector2(delta * 0.5f, 0f);
+		}
+		foreach (Transform c in r)
+		{
+			RectTransform rc = c as RectTransform;
+			if (rc == null || rc.anchorMin.x != rc.anchorMax.x || Mathf.Abs(rc.anchorMin.x - 0.5f) > 0.001f)
+			{
+				continue; // stretched and edge-anchored children follow the new width by themselves
+			}
+			float x = rc.anchoredPosition.x;
+			if (Mathf.Abs(x) > 1f)
+			{
+				rc.anchoredPosition = new Vector2(x + Mathf.Sign(x) * delta * 0.5f, rc.anchoredPosition.y);
+			}
+		}
+		r.gameObject.AddComponent<M3Widened>();
 	}
 }
 
