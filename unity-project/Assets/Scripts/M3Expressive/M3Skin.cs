@@ -1086,6 +1086,45 @@ public static class M3Skin
 			lv.SelectedBackgroundColor = p.SecondaryContainer;
 			lv.SelectedTextColor = p.OnSecondaryContainer;
 		}
+		// The generic UIWidgets lists (ListViewString, ListViewIcons, ...) keep their colours under
+		// other names; set them by name. One of them holds the whole Settings > Settings page as a
+		// single giant row: a list like that is a container, so its row takes the page colour.
+		foreach (ListViewBase lb in All<ListViewBase>())
+		{
+			if (lb is ListView)
+			{
+				continue;
+			}
+			bool container = false;
+			foreach (ListViewItem item in lb.GetComponentsInChildren<ListViewItem>(true))
+			{
+				container |= ((RectTransform)item.transform).rect.height * Mathf.Abs(item.transform.lossyScale.y) >
+					((RectTransform)lb.transform).rect.height * Mathf.Abs(lb.transform.lossyScale.y) * 0.6f;
+			}
+			Color bg = container ? (Color)p.Surface : p.SurfaceContainerHigh;
+			SetListColour(lb, "DefaultBackgroundColor", bg);
+			SetListColour(lb, "DefaultColor", p.OnSurface);
+			SetListColour(lb, "HighlightedBackgroundColor", container ? bg : (Color)p.SurfaceContainerHighest);
+			SetListColour(lb, "HighlightedColor", p.OnSurface);
+			SetListColour(lb, "SelectedBackgroundColor", container ? bg : (Color)p.SecondaryContainer);
+			SetListColour(lb, "SelectedColor", container ? (Color)p.OnSurface : p.OnSecondaryContainer);
+		}
+	}
+
+	private static void SetListColour(object list, string name, Color c)
+	{
+		System.Type t = list.GetType();
+		System.Reflection.PropertyInfo prop = t.GetProperty(name);
+		if (prop != null && prop.CanWrite && prop.PropertyType == typeof(Color))
+		{
+			prop.SetValue(list, c, null);
+			return;
+		}
+		System.Reflection.FieldInfo field = t.GetField(name);
+		if (field != null && field.FieldType == typeof(Color))
+		{
+			field.SetValue(list, c);
+		}
 	}
 
 	// Scrollbars: a subtle handle with no track, hidden when the content fits (they showed as a

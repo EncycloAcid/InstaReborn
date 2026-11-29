@@ -195,7 +195,6 @@ public class UITour : MonoBehaviour
 
 	private IEnumerator Sweep()
 	{
-		DumpSettingsImages();
 		Transform canvas = GameObject.Find("Canvas") != null ? GameObject.Find("Canvas").transform : null;
 		if (canvas == null)
 		{
