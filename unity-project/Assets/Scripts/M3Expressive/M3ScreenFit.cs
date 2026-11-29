@@ -193,12 +193,15 @@ public class M3ScreenFit : MonoBehaviour
 		{
 			return top;
 		}
+		// Android reports cutouts with a top-left origin on some devices and bottom-left (like
+		// safeArea) on others; a top cutout is near y = 0 in the first and near y = h in the second.
 		float hole = 0f;
 		foreach (Rect c in cuts)
 		{
-			if (c.yMax >= h - top - 1f) // a cutout in the top band
+			float bottom = c.center.y > h * 0.5f ? h - c.yMin : c.yMax;
+			if (bottom > 0f && bottom <= top + 1f)
 			{
-				hole = Mathf.Max(hole, h - c.yMin);
+				hole = Mathf.Max(hole, bottom);
 			}
 		}
 		if (hole <= 0f)

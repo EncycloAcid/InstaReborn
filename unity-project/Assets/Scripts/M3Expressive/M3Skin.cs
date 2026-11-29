@@ -346,6 +346,7 @@ public static class M3Skin
 	private const float HeroHeight = 132f;
 	private const float HeroBottom = 60f;
 	private const float HeroGap = 36f;
+	private const float LifeSide = 40f; // ~16dp
 
 	private static void SizeHero(RectTransform hero, RectTransform card)
 	{
@@ -354,6 +355,11 @@ public static class M3Skin
 		{
 			return;
 		}
+		// Full width with M3 side margins (the old card kept ~90 units a side).
+		card.anchorMin = new Vector2(0f, card.anchorMin.y);
+		card.anchorMax = new Vector2(1f, card.anchorMax.y);
+		card.offsetMin = new Vector2(LifeSide, card.offsetMin.y);
+		card.offsetMax = new Vector2(-LifeSide, card.offsetMax.y);
 		hero.anchorMin = new Vector2(card.anchorMin.x, 0f);
 		hero.anchorMax = new Vector2(card.anchorMax.x, 0f);
 		hero.offsetMin = new Vector2(card.offsetMin.x, HeroBottom);
