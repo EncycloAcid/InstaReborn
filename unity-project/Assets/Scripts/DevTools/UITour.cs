@@ -77,20 +77,6 @@ public class UITour : MonoBehaviour
 			{
 				yield return new WaitForSecondsRealtime(1f);
 				yield return Shot("personal_leisure");
-				GameObject lt = GameObject.Find("Canvas/Personal Page/LeisureTime");
-				if (lt != null)
-				{
-					Transform pp = lt.transform.parent;
-					for (int si = 0; si < pp.childCount; si++)
-					{
-						Transform ch = pp.GetChild(si);
-						Image ci = ch.GetComponent<Image>();
-						Debug.Log("[UITour] leisure sibling " + si + " " + ch.name + " active=" + ch.gameObject.activeInHierarchy
-							+ " img=" + (ci != null ? ci.color + " sprite=" + (ci.sprite != null ? ci.sprite.name : "-") : "none")
-							+ " lossy=" + ch.lossyScale.x + " rect=" + ((RectTransform)ch).rect
-							+ " comps=" + string.Join(",", System.Array.ConvertAll(ch.GetComponents<Component>(), cc => cc.GetType().Name)));
-					}
-				}
 				TapLabel("Close Leisure Dashboard");
 				yield return new WaitForSecondsRealtime(0.5f);
 			}

@@ -186,6 +186,13 @@ public static class M3Skin
 		ClearPageCards(canvas, cs);
 		ClearDefaultGreyPanels(canvas);
 		CoverPanels(canvas, p);
+		foreach (LeisureDashboard ld in All<LeisureDashboard>())
+		{
+			if (ld.GetComponent<M3HideBeneath>() == null)
+			{
+				ld.gameObject.AddComponent<M3HideBeneath>();
+			}
+		}
 		foreach (InputField f in All<InputField>())
 		{
 			StyleInput(f, p);
@@ -1544,36 +1551,6 @@ public class M3ClearedCard : MonoBehaviour
 		{
 			img.color = page;
 		}
-		SideCover(img, page);
-	}
-
-	// A covering panel narrower than the screen (e.g. the Leisure dashboard, 900 of 1080 units)
-	// let the page beneath show at the sides once rows there went full width. While such a panel
-	// is open, a page-coloured screen-sized cover sits just behind it (as its sibling, outside any
-	// scaled layout), hiding the page beneath.
-	private static void SideCover(Image img, Color page)
-	{
-		Canvas c = img.GetComponentInParent<Canvas>(true);
-		while (c != null && c.transform.parent != null && c.transform.parent.GetComponentInParent<Canvas>(true) != null)
-		{
-			c = c.transform.parent.GetComponentInParent<Canvas>(true);
-		}
-		RectTransform root = c != null ? c.transform as RectTransform : null;
-		if (root == null || img.transform.parent == null)
-		{
-			return;
-		}
-		float k = root.lossyScale.x > 1e-6f ? Mathf.Abs(img.transform.lossyScale.x) / root.lossyScale.x : 1f;
-		float visual = img.rectTransform.rect.width * k;
-		Debug.Log("M3 SideCover " + img.name + " k=" + k + " visual=" + visual + " root=" + root.rect.width);
-		if (k < 1e-4f || visual >= root.rect.width - 2f || visual < root.rect.width * 0.6f)
-		{
-			return;
-		}
-		M3OverlayCover oc = img.GetComponent<M3OverlayCover>() ?? img.gameObject.AddComponent<M3OverlayCover>();
-		oc.Colour = page;
-		oc.Root = root;
-		oc.Sync();
 	}
 }
 
@@ -1618,70 +1595,63 @@ public class M3PageColour : MonoBehaviour
 	}
 }
 
-// Keeps a page-coloured, screen-sized cover right behind an overlay panel while it is open.
-public class M3OverlayCover : MonoBehaviour
+// An overlay narrower than the screen (the Leisure dashboard) let the page beneath show at its
+// sides. While it's open, its sibling content is hidden (and can't be tapped); closing it brings
+// that back.
+public class M3HideBeneath : MonoBehaviour
 {
-	public Color Colour;
-	public RectTransform Root;
-	private Image cover;
+	private readonly List<CanvasGroup> hidden = new List<CanvasGroup>();
+	private readonly List<bool> added = new List<bool>();
 
 	private void OnEnable()
 	{
-		Sync();
+		if (!M3Skin.Active || transform.parent == null)
+		{
+			return;
+		}
+		foreach (Transform sib in transform.parent)
+		{
+			if (sib == transform || !sib.gameObject.activeSelf)
+			{
+				continue;
+			}
+			CanvasGroup g = sib.GetComponent<CanvasGroup>();
+			bool isNew = g == null;
+			if (isNew)
+			{
+				g = sib.gameObject.AddComponent<CanvasGroup>();
+			}
+			else if (g.alpha < 0.01f)
+			{
+				continue;
+			}
+			g.alpha = 0f;
+			g.blocksRaycasts = false;
+			hidden.Add(g);
+			added.Add(isNew);
+		}
 	}
 
 	private void OnDisable()
 	{
-		if (cover != null)
+		for (int i = 0; i < hidden.Count; i++)
 		{
-			cover.gameObject.SetActive(false);
+			CanvasGroup g = hidden[i];
+			if (g == null)
+			{
+				continue;
+			}
+			if (added[i])
+			{
+				Destroy(g);
+			}
+			else
+			{
+				g.alpha = 1f;
+				g.blocksRaycasts = true;
+			}
 		}
-	}
-
-	private void OnDestroy()
-	{
-		if (cover != null)
-		{
-			Destroy(cover.gameObject);
-		}
-	}
-
-	public void Sync()
-	{
-		Transform parent = transform.parent;
-		if (parent == null || Root == null)
-		{
-			return;
-		}
-		if (cover == null)
-		{
-			GameObject go = new GameObject("M3OverlayCover " + name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
-			go.layer = gameObject.layer;
-			go.GetComponent<LayoutElement>().ignoreLayout = true;
-			cover = go.GetComponent<Image>();
-			cover.raycastTarget = true; // taps around the panel don't reach the page beneath
-			go.transform.SetParent(parent, false);
-		}
-		RectTransform cr = cover.rectTransform;
-		float pk = Root.lossyScale.x > 1e-6f ? Mathf.Abs(parent.lossyScale.x) / Root.lossyScale.x : 1f;
-		if (pk < 1e-4f) pk = 1f;
-		cr.anchorMin = cr.anchorMax = new Vector2(0.5f, 0.5f);
-		cr.pivot = new Vector2(0.5f, 0.5f);
-		cr.sizeDelta = new Vector2(Root.rect.width * 2f, Root.rect.height * 2f) / pk;
-		// Centre it on the screen, in the parent's space.
-		Vector3 centre = Root.TransformPoint(Root.rect.center);
-		Vector3 local = ((RectTransform)parent).InverseTransformPoint(centre);
-		cr.localPosition = new Vector3(local.x, local.y, 0f);
-		cover.color = Colour;
-		bool on = isActiveAndEnabled;
-		if (cover.gameObject.activeSelf != on)
-		{
-			cover.gameObject.SetActive(on);
-		}
-		int i = transform.GetSiblingIndex();
-		if (cover.transform.GetSiblingIndex() != i - 1)
-		{
-			cover.transform.SetSiblingIndex(Mathf.Max(0, cover.transform.GetSiblingIndex() < i ? i - 1 : i));
-		}
+		hidden.Clear();
+		added.Clear();
 	}
 }
