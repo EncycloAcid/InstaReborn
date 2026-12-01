@@ -23,6 +23,14 @@ public class M3Surface : MonoBehaviour
 		{
 			return null;
 		}
+		if (host.name == "M3Surface" && host.transform.parent != null)
+		{
+			M3Surface parentSurface = host.transform.parent.GetComponent<M3Surface>();
+			if (parentSurface != null && parentSurface.Host != null)
+			{
+				host = parentSurface.Host;
+			}
+		}
 		if (!NeedsOverlay(host))
 		{
 			return M3Shape.Apply(host, mode, radiusRef);

@@ -27,6 +27,7 @@ public class M3NavIndicator : MonoBehaviour
 
 	public void Setup(Transform canvas, M3Palette palette)
 	{
+		enabled = true;
 		pillColor = palette.SecondaryContainer;
 		iconActive = palette.OnSecondaryContainer;
 		iconIdle = palette.OnSurfaceVariant;
@@ -49,11 +50,23 @@ public class M3NavIndicator : MonoBehaviour
 			{
 				bg.color = new Color(1f, 1f, 1f, 0f); // keep it as the tap target, hide the box
 			}
-			GameObject pill = new GameObject("M3NavIndicator", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
-			pill.GetComponent<LayoutElement>().ignoreLayout = true;
+			Transform existing = button.Find("M3NavIndicator");
+			GameObject pill;
+			if (existing != null)
+			{
+				pill = existing.gameObject;
+				pill.SetActive(true);
+			}
+			else
+			{
+				pill = new GameObject("M3NavIndicator", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+				pill.GetComponent<LayoutElement>().ignoreLayout = true;
+				RectTransform newRt = (RectTransform)pill.transform;
+				newRt.SetParent(button, false);
+				newRt.SetAsFirstSibling();
+			}
 			RectTransform rt = (RectTransform)pill.transform;
-			rt.SetParent(button, false);
-			rt.SetAsFirstSibling();
+			rt.localScale = Vector3.one;
 			rt.anchorMin = new Vector2(0.04f, 0.08f);
 			rt.anchorMax = new Vector2(0.96f, 0.92f);
 			rt.offsetMin = rt.offsetMax = Vector2.zero;
@@ -71,6 +84,22 @@ public class M3NavIndicator : MonoBehaviour
 			bool active = pages[i] != null && pages[i].activeInHierarchy;
 			springs[i] = M3Spring.FastSpatial(active ? 1f : 0f);
 			Paint(i);
+		}
+	}
+
+	public void Deactivate()
+	{
+		enabled = false;
+		if (pills == null)
+		{
+			return;
+		}
+		for (int i = 0; i < pills.Length; i++)
+		{
+			if (pills[i] != null)
+			{
+				pills[i].gameObject.SetActive(false);
+			}
 		}
 	}
 
@@ -99,23 +128,26 @@ public class M3NavIndicator : MonoBehaviour
 			{
 				continue;
 			}
-			springs[i].Target = pages[i] != null && pages[i].activeInHierarchy ? 1f : 0f;
-			if (springs[i].Step(dt) || Mathf.Abs(pills[i].localScale.x - Width(springs[i].Value)) > 0.001f)
+			float target = pages[i] != null && pages[i].activeInHierarchy ? 1f : 0f;
+			if (Mathf.Abs(springs[i].Target - target) > 0.001f)
+			{
+				springs[i].Target = target;
+			}
+			if (springs[i].Step(dt))
 			{
 				Paint(i);
 			}
 		}
 	}
 
-	private static float Width(float v)
-	{
-		return Mathf.LerpUnclamped(0.35f, 1f, v);
-	}
-
 	private void Paint(int i)
 	{
 		float v = springs[i].Value;
-		pills[i].localScale = new Vector3(Width(v), 1f, 1f);
+		// Animate horizontal anchors instead of localScale so the 9-sliced pill caps stay circular.
+		float half = Mathf.Clamp(Mathf.LerpUnclamped(0.16f, 0.46f, v), 0.05f, 0.49f);
+		pills[i].anchorMin = new Vector2(0.5f - half, 0.08f);
+		pills[i].anchorMax = new Vector2(0.5f + half, 0.92f);
+		pills[i].offsetMin = pills[i].offsetMax = Vector2.zero;
 		Color c = pillColor;
 		c.a = Mathf.Clamp01(v);
 		pillImages[i].color = c;

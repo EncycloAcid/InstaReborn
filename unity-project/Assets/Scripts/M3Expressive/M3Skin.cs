@@ -16,20 +16,42 @@ public static class M3Skin
 	private static readonly HashSet<string> RectSprites = new HashSet<string> { "UISprite", "Background", "InputFieldBackground" };
 
 	public static bool Active { get; private set; }
+	public static M3Palette CurrentPalette { get; private set; }
+	public static Font EmphasisFont { get; private set; }
 
 	public static void OnSchemeApplied(ColourSchemeManager mgr, ColourSchemeManager.ColourScheme cs)
 	{
 		StripAdLabels();
-		ApplyUiScale(FindCanvas(mgr));
+		Transform canvas = FindCanvas(mgr);
+		ApplyUiScale(canvas);
 		Active = cs != null && M3Palette.IsM3(cs.schemeName);
 		if (!Active || mgr == null)
 		{
+			CurrentPalette = null;
+			if (canvas != null)
+			{
+				Transform nav = canvas.Find("NavBar");
+				M3NavIndicator indicator = nav != null ? nav.GetComponent<M3NavIndicator>() : null;
+				if (indicator != null) indicator.Deactivate();
+				if (cs != null)
+				{
+					M3SafeArea safe = canvas.GetComponent<M3SafeArea>();
+					if (safe != null) safe.Apply(cs.PageBackground, cs.NavBar);
+				}
+			}
 			return;
 		}
 		M3Palette p = M3Palette.For(cs.schemeName);
+		CurrentPalette = p;
 		Font emphasis = FindFont("Semibold") ?? FindFont("Bold");
-		Transform canvas = FindCanvas(mgr);
+		EmphasisFont = emphasis;
 		HashSet<Button> handled = new HashSet<Button>();
+
+		if (canvas != null)
+		{
+			M3SafeArea safe = canvas.GetComponent<M3SafeArea>() ?? canvas.gameObject.AddComponent<M3SafeArea>();
+			safe.Apply(p.Surface, cs.NavBar);
+		}
 
 		HashSet<Button> themed = new HashSet<Button>();
 		AddAll(themed, mgr.Buttons);
@@ -109,14 +131,13 @@ public static class M3Skin
 					break;
 			}
 		}
-		foreach (InputField f in All<InputField>())
-		{
-			ShapeOne(f.targetGraphic as Image ?? f.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
-		}
-		foreach (Dropdown d in All<Dropdown>())
-		{
-			ShapeOne(d.targetGraphic as Image ?? d.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
-		}
+
+		StyleInputFields(p);
+		StyleDropdowns(p);
+		StyleToggles(p);
+		StyleSliders(p);
+		StyleSpinners(p);
+
 		foreach (Scrollbar s in All<Scrollbar>())
 		{
 			ShapeOne(s.targetGraphic as Image, M3Shape.ShapeMode.Pill, 0f);
@@ -128,6 +149,8 @@ public static class M3Skin
 			{
 				ShapeOne(m.GetComponent<Image>(), M3Shape.ShapeMode.Pill, 0f);
 			}
+			M3ProgressBarTint tint = bar.GetComponent<M3ProgressBarTint>() ?? bar.gameObject.AddComponent<M3ProgressBarTint>();
+			tint.Refresh();
 		}
 
 		// List rows become rounded tiles; the list's own highlight/selection colours carry over.
@@ -258,6 +281,142 @@ public static class M3Skin
 			M3EnterMotion enter = dialog.GetComponent<M3EnterMotion>() ?? dialog.gameObject.AddComponent<M3EnterMotion>();
 			enter.FromScale = 0.86f;
 			enter.Bouncy = true;
+			M3DialogStyler styler = dialog.GetComponent<M3DialogStyler>() ?? dialog.gameObject.AddComponent<M3DialogStyler>();
+			if (dialog.gameObject.activeInHierarchy)
+			{
+				styler.RefreshNow();
+			}
+		}
+	}
+
+	private static void StyleInputFields(M3Palette p)
+	{
+		foreach (InputField f in All<InputField>())
+		{
+			ShapeOne(f.targetGraphic as Image ?? f.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
+			if (f.textComponent != null)
+			{
+				f.textComponent.color = p.OnSurface;
+			}
+			if (f.placeholder != null)
+			{
+				Color ph = p.OnSurfaceVariant;
+				ph.a = 0.62f;
+				f.placeholder.color = ph;
+			}
+		}
+	}
+
+	private static void StyleDropdowns(M3Palette p)
+	{
+		foreach (Dropdown d in All<Dropdown>())
+		{
+			ShapeOne(d.targetGraphic as Image ?? d.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
+			if (d.captionText != null)
+			{
+				d.captionText.color = p.OnSurface;
+			}
+			if (d.itemText != null)
+			{
+				d.itemText.color = p.OnSurface;
+			}
+			if (d.template != null)
+			{
+				Image popupBg = d.template.GetComponent<Image>();
+				if (IsRect(popupBg))
+				{
+					M3Surface.Apply(popupBg, M3Shape.ShapeMode.Radius, FieldRadius);
+					popupBg.color = p.SurfaceContainerHigh;
+				}
+			}
+		}
+	}
+
+	// Checkboxes / toggles: rounded M3 box with primary checkmark and spring press.
+	private static void StyleToggles(M3Palette p)
+	{
+		foreach (Toggle t in All<Toggle>())
+		{
+			Image bg = t.targetGraphic as Image ?? t.GetComponentInChildren<Image>(true);
+			if (IsRect(bg))
+			{
+				M3Surface.Apply(bg, M3Shape.ShapeMode.Radius, FieldRadius * 0.45f);
+				bg.color = Color.white;
+			}
+			ColorBlock cb = t.colors;
+			cb.normalColor = p.SurfaceContainerHighest;
+			cb.highlightedColor = p.SecondaryContainer;
+			cb.selectedColor = p.SurfaceContainerHighest;
+			cb.pressedColor = p.PrimaryContainer;
+			cb.disabledColor = p.SurfaceContainerLow;
+			cb.colorMultiplier = 1f;
+			t.colors = cb;
+			if (t.graphic != null)
+			{
+				t.graphic.color = p.Primary;
+			}
+			AddPress(t.gameObject);
+		}
+	}
+
+	// Sliders: pill track, primary fill, circular primary handle with press feedback.
+	private static void StyleSliders(M3Palette p)
+	{
+		foreach (Slider s in All<Slider>())
+		{
+			Transform bgT = s.transform.Find("Background");
+			Image bg = bgT != null ? bgT.GetComponent<Image>() : null;
+			if (IsRect(bg))
+			{
+				M3Surface.Apply(bg, M3Shape.ShapeMode.Pill);
+				bg.color = p.SurfaceContainerHighest;
+			}
+			if (s.fillRect != null)
+			{
+				Image fill = s.fillRect.GetComponent<Image>();
+				if (IsRect(fill))
+				{
+					M3Surface.Apply(fill, M3Shape.ShapeMode.Pill);
+					fill.color = p.Primary;
+				}
+			}
+			if (s.handleRect != null)
+			{
+				Image handle = s.handleRect.GetComponent<Image>();
+				if (IsRect(handle))
+				{
+					M3Surface.Apply(handle, M3Shape.ShapeMode.Pill);
+					handle.color = Color.white;
+				}
+				AddPress(s.handleRect.gameObject);
+			}
+			ColorBlock cb = s.colors;
+			cb.normalColor = p.Primary;
+			cb.highlightedColor = Color.Lerp(p.Primary, p.OnPrimary, 0.08f);
+			cb.selectedColor = p.Primary;
+			cb.pressedColor = Color.Lerp(p.Primary, p.OnPrimary, 0.18f);
+			cb.disabledColor = p.OutlineVariant;
+			cb.colorMultiplier = 1f;
+			s.colors = cb;
+		}
+	}
+
+	// UIWidgets Spinner (Plus/Minus numeric controls): rounded field + muted placeholder.
+	private static void StyleSpinners(M3Palette p)
+	{
+		foreach (Spinner sp in All<Spinner>())
+		{
+			ShapeOne(sp.targetGraphic as Image ?? sp.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
+			if (sp.textComponent != null)
+			{
+				sp.textComponent.color = p.OnSurface;
+			}
+			if (sp.placeholder != null)
+			{
+				Color ph = p.OnSurfaceVariant;
+				ph.a = 0.62f;
+				sp.placeholder.color = ph;
+			}
 		}
 	}
 

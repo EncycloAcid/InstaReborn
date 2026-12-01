@@ -16,7 +16,7 @@ public class AgeHandler : MonoBehaviour
 
 	public GameObject BiographyView;
 
-	private string eventsHeaderTextColour;
+	public string eventsHeaderTextColour;
 
 	public Button askForRaise;
 
