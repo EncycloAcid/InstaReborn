@@ -2,15 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Damped spring, parameterised like M3 motion tokens (stiffness + damping ratio).
+// Material 3 Expressive spring physics, zero-idle driver, tactile press morph + haptics, and entrance motion.
 public struct M3Spring
 {
 	public float Value, Velocity, Target, Stiffness, Damping;
 
-	// M3 Expressive motion scheme tokens.
-	public static M3Spring FastSpatial(float v) { return new M3Spring { Value = v, Target = v, Stiffness = 800f, Damping = 0.6f }; }
-	public static M3Spring DefaultSpatial(float v) { return new M3Spring { Value = v, Target = v, Stiffness = 380f, Damping = 0.8f }; }
-	public static M3Spring FastEffects(float v) { return new M3Spring { Value = v, Target = v, Stiffness = 1600f, Damping = 1f }; }
+	public static M3Spring FastSpatial(float v) => new M3Spring { Value = v, Target = v, Stiffness = 800f, Damping = 0.6f };
+	public static M3Spring DefaultSpatial(float v) => new M3Spring { Value = v, Target = v, Stiffness = 380f, Damping = 0.8f };
+	public static M3Spring FastEffects(float v) => new M3Spring { Value = v, Target = v, Stiffness = 1600f, Damping = 1f };
 
 	public bool Step(float dt)
 	{
@@ -35,11 +34,9 @@ public struct M3Spring
 
 public interface IM3Animated
 {
-	// Advance by dt (unscaled seconds). Return false once at rest.
 	bool Tick(float dt);
 }
 
-// One updater for all running springs, so idle UI costs nothing per frame.
 public class M3MotionDriver : MonoBehaviour
 {
 	private static M3MotionDriver instance;
@@ -57,6 +54,23 @@ public class M3MotionDriver : MonoBehaviour
 		{
 			instance.pending.Add(anim);
 		}
+	}
+
+	public static void HapticTick()
+	{
+#if UNITY_ANDROID && !UNITY_EDITOR
+		try
+		{
+			using (AndroidJavaClass up = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+			using (AndroidJavaObject activity = up.GetStatic<AndroidJavaObject>("currentActivity"))
+			using (AndroidJavaObject window = activity.Call<AndroidJavaObject>("getWindow"))
+			using (AndroidJavaObject decor = window.Call<AndroidJavaObject>("getDecorView"))
+			{
+				decor.Call<bool>("performHapticFeedback", 4); // HapticFeedbackConstants.CLOCK_TICK
+			}
+		}
+		catch { }
+#endif
 	}
 
 	private void Update()
@@ -79,7 +93,6 @@ public class M3MotionDriver : MonoBehaviour
 	}
 }
 
-// Press feedback: springy squish plus a pill -> rounded-square shape morph, then a bouncy release.
 public class M3PressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, IM3Animated
 {
 	public float PressedScale = 0.94f;
@@ -91,19 +104,9 @@ public class M3PressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
 	private bool down;
 	private Vector3 baseScale = Vector3.one;
 
-	private void Awake()
-	{
-		baseScale = transform.localScale;
-	}
+	private void Awake() => baseScale = transform.localScale;
 
-	private M3Shape FindShape()
-	{
-		if (shape == null)
-		{
-			shape = M3Surface.ShapeOf(gameObject);
-		}
-		return shape;
-	}
+	private M3Shape FindShape() => shape != null ? shape : (shape = M3Surface.ShapeOf(gameObject));
 
 	private void OnDisable()
 	{
@@ -122,25 +125,18 @@ public class M3PressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
 
 	public void OnPointerDown(PointerEventData e)
 	{
-		UnityEngine.UI.Selectable sel = GetComponent<UnityEngine.UI.Selectable>();
-		if (sel == null || sel.IsInteractable())
-		{
-			M3Haptics.Tick();
-		}
 		down = true;
 		scale.Target = PressedScale;
 		morph.Target = PressedMorph;
+		M3MotionDriver.HapticTick();
 		M3MotionDriver.Run(this);
 	}
 
-	public void OnPointerUp(PointerEventData e) { Release(); }
+	public void OnPointerUp(PointerEventData e) => Release();
 
 	public void OnPointerExit(PointerEventData e)
 	{
-		if (down)
-		{
-			Release();
-		}
+		if (down) Release();
 	}
 
 	private void Release()
@@ -153,10 +149,7 @@ public class M3PressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
 
 	public bool Tick(float dt)
 	{
-		if (this == null || !isActiveAndEnabled)
-		{
-			return false;
-		}
+		if (this == null || !isActiveAndEnabled) return false;
 		bool a = scale.Step(dt);
 		bool b = morph.Step(dt);
 		float s = scale.Value;
@@ -170,7 +163,6 @@ public class M3PressMotion : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
 	}
 }
 
-// Enter animation when the object is shown: spring scale-up with a quick fade (pages, dialogs).
 public class M3EnterMotion : MonoBehaviour, IM3Animated
 {
 	public float FromScale = 0.96f;
@@ -178,19 +170,14 @@ public class M3EnterMotion : MonoBehaviour, IM3Animated
 
 	private M3Spring scale;
 	private M3Spring alpha;
-	[SerializeField]
-	private CanvasGroup group;
-	[SerializeField]
-	private bool ownsGroup;
+	[SerializeField] private CanvasGroup group;
+	[SerializeField] private bool ownsGroup;
 	private Vector3 baseScale = Vector3.one;
 
 	private void Awake()
 	{
 		baseScale = transform.localScale;
-		if (group == null)
-		{
-			group = GetComponent<CanvasGroup>();
-		}
+		if (group == null) group = GetComponent<CanvasGroup>();
 		if (group == null)
 		{
 			group = gameObject.AddComponent<CanvasGroup>();
@@ -211,18 +198,12 @@ public class M3EnterMotion : MonoBehaviour, IM3Animated
 	private void OnDisable()
 	{
 		transform.localScale = baseScale;
-		if (ownsGroup && group != null)
-		{
-			group.alpha = 1f;
-		}
+		if (ownsGroup && group != null) group.alpha = 1f;
 	}
 
 	public bool Tick(float dt)
 	{
-		if (this == null || !isActiveAndEnabled)
-		{
-			return false;
-		}
+		if (this == null || !isActiveAndEnabled) return false;
 		bool a = scale.Step(dt);
 		bool b = alpha.Step(dt);
 		Apply();
@@ -233,9 +214,6 @@ public class M3EnterMotion : MonoBehaviour, IM3Animated
 	{
 		float s = scale.Value;
 		transform.localScale = new Vector3(baseScale.x * s, baseScale.y * s, baseScale.z);
-		if (ownsGroup && group != null)
-		{
-			group.alpha = Mathf.Clamp01(alpha.Value);
-		}
+		if (ownsGroup && group != null) group.alpha = Mathf.Clamp01(alpha.Value);
 	}
 }

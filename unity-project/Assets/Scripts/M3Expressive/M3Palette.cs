@@ -1,13 +1,11 @@
 using UnityEngine;
 
-// Material 3 colour roles for the two M3 Expressive schemes (tonal palette from a navy/blue seed,
-// matching InstLife's brand colour). The game's own colour_schemes.txt entries for these schemes
-// map onto the same values; the roles here cover what that file has no slot for.
+// Bold Material 3 Expressive design tokens: colour roles, semantic states, and typography helpers.
 public sealed class M3Palette
 {
+	public const string AutoName = "M3 Expressive Auto";
 	public const string DarkName = "M3 Expressive Dark";
 	public const string LightName = "M3 Expressive Light";
-	public const string AutoName = "M3 Expressive Auto";
 	public const string AmoledName = "M3 Expressive AMOLED";
 	public const string CoffeeName = "M3 Expressive Coffee";
 	public const string SageName = "M3 Expressive Sage";
@@ -16,35 +14,30 @@ public sealed class M3Palette
 	public Color32 Primary, OnPrimary, PrimaryContainer, OnPrimaryContainer;
 	public Color32 SecondaryContainer, OnSecondaryContainer;
 	public Color32 Tertiary, TertiaryContainer, OnTertiaryContainer;
-	public Color32 Surface, SurfaceContainerLow, SurfaceContainer, SurfaceContainerHigh, SurfaceContainerHighest;
+	public Color32 Surface, SurfaceContainerLowest, SurfaceContainerLow, SurfaceContainer, SurfaceContainerHigh, SurfaceContainerHighest;
 	public Color32 OnSurface, OnSurfaceVariant, Outline, OutlineVariant;
+	public Color32 Error, OnError, ErrorContainer, OnErrorContainer;
+	public Color32 Success, OnSuccess;
+	public Color32 Warning, OnWarning;
 	public Color32 Scrim;
-	public Color32 Error, ErrorContainer, OnErrorContainer;
-	public Color32 Success; // harmonised green for positive money values
 
-	// The original game paints "good/bad" in pure green/red (0,255,0 / 255,0,0). Under the M3
-	// schemes: bars use the accent (primary) or error; text values use the soft success green or error.
-	public static Color32 GoodBar(Color32 classic)
-	{
-		return M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Primary : classic;
-	}
+	private static Font regularFont;
+	private static Font semiboldFont;
+	private static Font boldFont;
 
-	public static Color32 GoodText(Color32 classic)
-	{
-		return M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Success : classic;
-	}
+	public static Font RegularFont => regularFont != null ? regularFont : (regularFont = FindFont("Regular") ?? FindFont("") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
+	public static Font SemiboldFont => semiboldFont != null ? semiboldFont : (semiboldFont = FindFont("Semibold") ?? FindFont("Bold") ?? RegularFont);
+	public static Font BoldFont => boldFont != null ? boldFont : (boldFont = FindFont("Bold") ?? SemiboldFont);
 
-	public static Color32 Bad(Color32 classic)
-	{
-		return M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Error : classic;
-	}
+	public static Color32 GoodBar(Color32 classic) => M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Primary : classic;
+	public static Color32 GoodText(Color32 classic) => M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Success : classic;
+	public static Color32 Bad(Color32 classic) => M3Skin.Active && M3Skin.Current != null ? M3Skin.Current.Error : classic;
 
 	public static bool IsM3(string schemeName)
 	{
 		return !string.IsNullOrEmpty(schemeName) && schemeName.StartsWith("M3 Expressive");
 	}
 
-	// "Auto" follows the phone's dark theme setting (Android uiMode night flag); defaults to dark.
 	public static string ResolveAuto(string schemeName)
 	{
 		return schemeName == AutoName ? (SystemIsDark() ? DarkName : LightName) : schemeName;
@@ -65,9 +58,8 @@ public sealed class M3Palette
 				return (config.Get<int>("uiMode") & UiModeNightMask) == UiModeNightYes;
 			}
 		}
-		catch (System.Exception ex)
+		catch
 		{
-			Debug.LogWarning("[M3] Could not read the system theme: " + ex.Message);
 			return true;
 		}
 #else
@@ -88,116 +80,130 @@ public sealed class M3Palette
 		}
 	}
 
-	private static Color32 Hex(uint rgb)
+	private static Font FindFont(string weight)
 	{
-		return new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+		foreach (Font f in Resources.FindObjectsOfTypeAll<Font>())
+		{
+			if (!f.name.Contains("OpenSans")) continue;
+			if (string.IsNullOrEmpty(weight))
+			{
+				if (!f.name.Contains("Italic") && !f.name.Contains("Bold")) return f;
+			}
+			else if (f.name.Contains(weight) && !f.name.Contains("Italic"))
+			{
+				return f;
+			}
+		}
+		return null;
 	}
 
-	public static M3Palette Dark()
-	{
-		return new M3Palette
-		{
-			Primary = Hex(0xAAC7FF), OnPrimary = Hex(0x0A305F),
-			PrimaryContainer = Hex(0x284777), OnPrimaryContainer = Hex(0xD6E3FF),
-			SecondaryContainer = Hex(0x3E4759), OnSecondaryContainer = Hex(0xDAE2F9),
-			Tertiary = Hex(0xDDBCE0), TertiaryContainer = Hex(0x573E5C), OnTertiaryContainer = Hex(0xFAD8FD),
-			Surface = Hex(0x111318), SurfaceContainerLow = Hex(0x191C20), SurfaceContainer = Hex(0x1D2024),
-			SurfaceContainerHigh = Hex(0x282A2F), SurfaceContainerHighest = Hex(0x33353A),
-			OnSurface = Hex(0xE2E2E9), OnSurfaceVariant = Hex(0xC4C6D0),
-			Outline = Hex(0x8E9099), OutlineVariant = Hex(0x44474E),
-			Scrim = new Color32(0, 0, 0, 140),
-			Error = Hex(0xFFB4AB), ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
-			Success = Hex(0x9AD3A0),
-		};
-	}
+	private static Color32 Hex(uint rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
 
-	public static M3Palette Light()
+	public static M3Palette Dark() => new M3Palette
 	{
-		return new M3Palette
-		{
-			Primary = Hex(0x415F91), OnPrimary = Hex(0xFFFFFF),
-			PrimaryContainer = Hex(0xD6E3FF), OnPrimaryContainer = Hex(0x284777),
-			SecondaryContainer = Hex(0xDAE2F9), OnSecondaryContainer = Hex(0x3E4759),
-			Tertiary = Hex(0x705575), TertiaryContainer = Hex(0xFAD8FD), OnTertiaryContainer = Hex(0x573E5C),
-			Surface = Hex(0xF9F9FF), SurfaceContainerLow = Hex(0xF3F3FA), SurfaceContainer = Hex(0xEDEDF4),
-			SurfaceContainerHigh = Hex(0xE7E8EE), SurfaceContainerHighest = Hex(0xE2E2E9),
-			OnSurface = Hex(0x191C20), OnSurfaceVariant = Hex(0x44474E),
-			Outline = Hex(0x74777F), OutlineVariant = Hex(0xC4C6D0),
-			Scrim = new Color32(0, 0, 0, 110),
-			Error = Hex(0xBA1A1A), ErrorContainer = Hex(0xFFDAD6), OnErrorContainer = Hex(0x410002),
-			Success = Hex(0x2E6B37),
-		};
-	}
+		Primary = Hex(0xADC8FF), OnPrimary = Hex(0x002E69),
+		PrimaryContainer = Hex(0x21457B), OnPrimaryContainer = Hex(0xD8E2FF),
+		SecondaryContainer = Hex(0x3B465E), OnSecondaryContainer = Hex(0xDBE2F9),
+		Tertiary = Hex(0xE6B8E8), TertiaryContainer = Hex(0x5E3963), OnTertiaryContainer = Hex(0xFFD6FE),
+		Surface = Hex(0x10131A), SurfaceContainerLowest = Hex(0x0B0E14),
+		SurfaceContainerLow = Hex(0x181B23), SurfaceContainer = Hex(0x1D212A),
+		SurfaceContainerHigh = Hex(0x272B36), SurfaceContainerHighest = Hex(0x323744),
+		OnSurface = Hex(0xE4E6F0), OnSurfaceVariant = Hex(0xBFC4D4),
+		Outline = Hex(0x8A90A2), OutlineVariant = Hex(0x3F4554),
+		Error = Hex(0xFFB4AB), OnError = Hex(0x690005),
+		ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
+		Success = Hex(0x8ED8A3), OnSuccess = Hex(0x04391A),
+		Warning = Hex(0xF8C56C), OnWarning = Hex(0x432C00),
+		Scrim = new Color32(0, 0, 0, 165),
+	};
 
-	public static M3Palette Amoled()
+	public static M3Palette Light() => new M3Palette
 	{
-		return new M3Palette
-		{
-			Primary = Hex(0xAAC7FF), OnPrimary = Hex(0x06244C),
-			PrimaryContainer = Hex(0x1F3B68), OnPrimaryContainer = Hex(0xD6E3FF),
-			SecondaryContainer = Hex(0x273042), OnSecondaryContainer = Hex(0xDAE2F9),
-			Tertiary = Hex(0xDDBCE0), TertiaryContainer = Hex(0x48314D), OnTertiaryContainer = Hex(0xFAD8FD),
-			Surface = Hex(0x000000), SurfaceContainerLow = Hex(0x0C0E12), SurfaceContainer = Hex(0x12151B),
-			SurfaceContainerHigh = Hex(0x1A1E26), SurfaceContainerHighest = Hex(0x252A34),
-			OnSurface = Hex(0xECEEF5), OnSurfaceVariant = Hex(0xB8BDC9),
-			Outline = Hex(0x7E838F), OutlineVariant = Hex(0x323742),
-			Scrim = new Color32(0, 0, 0, 180),
-			Error = Hex(0xFFB4AB), ErrorContainer = Hex(0x8C0009), OnErrorContainer = Hex(0xFFDAD6),
-			Success = Hex(0x9AD3A0),
-		};
-	}
+		Primary = Hex(0x385BA9), OnPrimary = Hex(0xFFFFFF),
+		PrimaryContainer = Hex(0xD8E2FF), OnPrimaryContainer = Hex(0x001A41),
+		SecondaryContainer = Hex(0xDBE2F9), OnSecondaryContainer = Hex(0x141B2C),
+		Tertiary = Hex(0x76507A), TertiaryContainer = Hex(0xFFD6FE), OnTertiaryContainer = Hex(0x2D0E33),
+		Surface = Hex(0xF8F9FF), SurfaceContainerLowest = Hex(0xFFFFFF),
+		SurfaceContainerLow = Hex(0xF1F3FC), SurfaceContainer = Hex(0xEBEEF8),
+		SurfaceContainerHigh = Hex(0xE4E8F4), SurfaceContainerHighest = Hex(0xDDE2F0),
+		OnSurface = Hex(0x181B23), OnSurfaceVariant = Hex(0x454A59),
+		Outline = Hex(0x757A8A), OutlineVariant = Hex(0xC5C9D8),
+		Error = Hex(0xBA1A1A), OnError = Hex(0xFFFFFF),
+		ErrorContainer = Hex(0xFFDAD6), OnErrorContainer = Hex(0x410002),
+		Success = Hex(0x1F6D39), OnSuccess = Hex(0xFFFFFF),
+		Warning = Hex(0x9A6100), OnWarning = Hex(0xFFFFFF),
+		Scrim = new Color32(0, 0, 0, 120),
+	};
 
-	public static M3Palette Coffee()
+	public static M3Palette Amoled() => new M3Palette
 	{
-		return new M3Palette
-		{
-			Primary = Hex(0xF0B98C), OnPrimary = Hex(0x4A280A),
-			PrimaryContainer = Hex(0x653E1E), OnPrimaryContainer = Hex(0xFFDCBE),
-			SecondaryContainer = Hex(0x524136), OnSecondaryContainer = Hex(0xF5DFD0),
-			Tertiary = Hex(0xC8CC96), TertiaryContainer = Hex(0x474B21), OnTertiaryContainer = Hex(0xE4E8B0),
-			Surface = Hex(0x17120F), SurfaceContainerLow = Hex(0x1F1916), SurfaceContainer = Hex(0x241E1A),
-			SurfaceContainerHigh = Hex(0x2F2824), SurfaceContainerHighest = Hex(0x3B332E),
-			OnSurface = Hex(0xEFE0D7), OnSurfaceVariant = Hex(0xD3C3B9),
-			Outline = Hex(0x9B8D84), OutlineVariant = Hex(0x50443D),
-			Scrim = new Color32(0, 0, 0, 155),
-			Error = Hex(0xFFB4AB), ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
-			Success = Hex(0xA6D49F),
-		};
-	}
+		Primary = Hex(0xADC8FF), OnPrimary = Hex(0x002454),
+		PrimaryContainer = Hex(0x1B3A6B), OnPrimaryContainer = Hex(0xD8E2FF),
+		SecondaryContainer = Hex(0x252E40), OnSecondaryContainer = Hex(0xDBE2F9),
+		Tertiary = Hex(0xE6B8E8), TertiaryContainer = Hex(0x4B2E50), OnTertiaryContainer = Hex(0xFFD6FE),
+		Surface = Hex(0x000000), SurfaceContainerLowest = Hex(0x000000),
+		SurfaceContainerLow = Hex(0x0D1016), SurfaceContainer = Hex(0x131720),
+		SurfaceContainerHigh = Hex(0x1C212C), SurfaceContainerHighest = Hex(0x262C3A),
+		OnSurface = Hex(0xEEF0F8), OnSurfaceVariant = Hex(0xB6BCCB),
+		Outline = Hex(0x7D8394), OutlineVariant = Hex(0x2F3544),
+		Error = Hex(0xFFB4AB), OnError = Hex(0x690005),
+		ErrorContainer = Hex(0x8C0009), OnErrorContainer = Hex(0xFFDAD6),
+		Success = Hex(0x8ED8A3), OnSuccess = Hex(0x04391A),
+		Warning = Hex(0xF8C56C), OnWarning = Hex(0x432C00),
+		Scrim = new Color32(0, 0, 0, 195),
+	};
 
-	public static M3Palette Sage()
+	public static M3Palette Coffee() => new M3Palette
 	{
-		return new M3Palette
-		{
-			Primary = Hex(0x9AD4B2), OnPrimary = Hex(0x063822),
-			PrimaryContainer = Hex(0x1E5037), OnPrimaryContainer = Hex(0xB6F1CE),
-			SecondaryContainer = Hex(0x374B3F), OnSecondaryContainer = Hex(0xD0E8D7),
-			Tertiary = Hex(0xA4CDDE), TertiaryContainer = Hex(0x244C5A), OnTertiaryContainer = Hex(0xC0E9FA),
-			Surface = Hex(0x101512), SurfaceContainerLow = Hex(0x171D19), SurfaceContainer = Hex(0x1B211D),
-			SurfaceContainerHigh = Hex(0x262C28), SurfaceContainerHighest = Hex(0x313732),
-			OnSurface = Hex(0xDFE4DF), OnSurfaceVariant = Hex(0xBFC9C1),
-			Outline = Hex(0x89938C), OutlineVariant = Hex(0x404943),
-			Scrim = new Color32(0, 0, 0, 150),
-			Error = Hex(0xFFB4AB), ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
-			Success = Hex(0x9AD4B2),
-		};
-	}
+		Primary = Hex(0xF2BA8B), OnPrimary = Hex(0x4A2809),
+		PrimaryContainer = Hex(0x663E1D), OnPrimaryContainer = Hex(0xFFDCBE),
+		SecondaryContainer = Hex(0x524135), OnSecondaryContainer = Hex(0xF6E0D0),
+		Tertiary = Hex(0xC9CE96), TertiaryContainer = Hex(0x484C21), OnTertiaryContainer = Hex(0xE5EAB0),
+		Surface = Hex(0x16110E), SurfaceContainerLowest = Hex(0x100C0A),
+		SurfaceContainerLow = Hex(0x1F1915), SurfaceContainer = Hex(0x251E1A),
+		SurfaceContainerHigh = Hex(0x302823), SurfaceContainerHighest = Hex(0x3C332D),
+		OnSurface = Hex(0xF1E2D8), OnSurfaceVariant = Hex(0xD4C3B8),
+		Outline = Hex(0x9C8D83), OutlineVariant = Hex(0x51443C),
+		Error = Hex(0xFFB4AB), OnError = Hex(0x690005),
+		ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
+		Success = Hex(0xA4D69E), OnSuccess = Hex(0x103812),
+		Warning = Hex(0xF8C56C), OnWarning = Hex(0x432C00),
+		Scrim = new Color32(0, 0, 0, 165),
+	};
 
-	public static M3Palette Berry()
+	public static M3Palette Sage() => new M3Palette
 	{
-		return new M3Palette
-		{
-			Primary = Hex(0xF4B2D8), OnPrimary = Hex(0x4E1B3B),
-			PrimaryContainer = Hex(0x683252), OnPrimaryContainer = Hex(0xFFD8EC),
-			SecondaryContainer = Hex(0x523E4B), OnSecondaryContainer = Hex(0xF2DAE8),
-			Tertiary = Hex(0xF2BC99), TertiaryContainer = Hex(0x643E25), OnTertiaryContainer = Hex(0xFFDBC5),
-			Surface = Hex(0x161115), SurfaceContainerLow = Hex(0x1E191D), SurfaceContainer = Hex(0x231D21),
-			SurfaceContainerHigh = Hex(0x2E272C), SurfaceContainerHighest = Hex(0x393237),
-			OnSurface = Hex(0xEAE0E5), OnSurfaceVariant = Hex(0xD2C2CB),
-			Outline = Hex(0x9B8D95), OutlineVariant = Hex(0x4F434B),
-			Scrim = new Color32(0, 0, 0, 155),
-			Error = Hex(0xFFB4AB), ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
-			Success = Hex(0x9AD3A0),
-		};
-	}
+		Primary = Hex(0x98D6B2), OnPrimary = Hex(0x043821),
+		PrimaryContainer = Hex(0x1B5137), OnPrimaryContainer = Hex(0xB4F3CD),
+		SecondaryContainer = Hex(0x354B3E), OnSecondaryContainer = Hex(0xCFE9D7),
+		Tertiary = Hex(0xA2CEE0), TertiaryContainer = Hex(0x224D5C), OnTertiaryContainer = Hex(0xBEEAFC),
+		Surface = Hex(0x0F1512), SurfaceContainerLowest = Hex(0x0A100D),
+		SurfaceContainerLow = Hex(0x171E1A), SurfaceContainer = Hex(0x1C231F),
+		SurfaceContainerHigh = Hex(0x262E29), SurfaceContainerHighest = Hex(0x313934),
+		OnSurface = Hex(0xE1E6E1), OnSurfaceVariant = Hex(0xBFCAC2),
+		Outline = Hex(0x89948C), OutlineVariant = Hex(0x3F4A43),
+		Error = Hex(0xFFB4AB), OnError = Hex(0x690005),
+		ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
+		Success = Hex(0x98D6B2), OnSuccess = Hex(0x043821),
+		Warning = Hex(0xF8C56C), OnWarning = Hex(0x432C00),
+		Scrim = new Color32(0, 0, 0, 165),
+	};
+
+	public static M3Palette Berry() => new M3Palette
+	{
+		Primary = Hex(0xF6B1D9), OnPrimary = Hex(0x501A3C),
+		PrimaryContainer = Hex(0x6A3154), OnPrimaryContainer = Hex(0xFFD8EE),
+		SecondaryContainer = Hex(0x533E4C), OnSecondaryContainer = Hex(0xF4DAE9),
+		Tertiary = Hex(0xF4BC98), TertiaryContainer = Hex(0x653E24), OnTertiaryContainer = Hex(0xFFDBC5),
+		Surface = Hex(0x161115), SurfaceContainerLowest = Hex(0x100C0F),
+		SurfaceContainerLow = Hex(0x1F191E), SurfaceContainer = Hex(0x251E23),
+		SurfaceContainerHigh = Hex(0x30272E), SurfaceContainerHighest = Hex(0x3B3239),
+		OnSurface = Hex(0xECE1E7), OnSurfaceVariant = Hex(0xD4C3CC),
+		Outline = Hex(0x9C8D96), OutlineVariant = Hex(0x50434C),
+		Error = Hex(0xFFB4AB), OnError = Hex(0x690005),
+		ErrorContainer = Hex(0x93000A), OnErrorContainer = Hex(0xFFDAD6),
+		Success = Hex(0x8ED8A3), OnSuccess = Hex(0x04391A),
+		Warning = Hex(0xF8C56C), OnWarning = Hex(0x432C00),
+		Scrim = new Color32(0, 0, 0, 165),
+	};
 }
