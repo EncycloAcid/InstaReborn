@@ -10,6 +10,7 @@ public class M3ScreenFit : MonoBehaviour
 {
 	public static float TopInset { get; private set; }
 	public static float BottomInset { get; private set; }
+	public static float BottomReserve => M3Skin.Active ? M3NavBar.DockSpace : 0f;
 	public static float SafeTop { get; private set; }
 	public static float SafeBottom { get; private set; }
 

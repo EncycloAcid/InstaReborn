@@ -226,7 +226,7 @@ public class M3TopHeader : MonoBehaviour
 		if (p == null || palette == null) return;
 
 		int yr = YearHandler.instance != null ? YearHandler.instance.currentYear : 0;
-		string country = p.CountryLivingIn != null ? p.CountryLivingIn.countryName : "";
+		string country = p.CountryLivingIn.countryName ?? "";
 		if (force || p.fullName != lastName || p.age != lastAge || yr != lastYear || country != lastCountry)
 		{
 			lastName = p.fullName;
