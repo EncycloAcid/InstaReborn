@@ -20,6 +20,7 @@ public static class M3Skin
 
 	// The palette of the scheme in use (null for the classic schemes).
 	public static M3Palette Current { get; private set; }
+	public static Font EmphasisFont { get; private set; }
 
 	public static void OnSchemeApplied(ColourSchemeManager mgr, ColourSchemeManager.ColourScheme cs)
 	{
@@ -38,6 +39,7 @@ public static class M3Skin
 		M3ScreenFit.SetBackdrop(FindCanvas(mgr), p.Surface);
 		Current = p;
 		Font emphasis = FindFont("Semibold") ?? FindFont("Bold");
+		EmphasisFont = emphasis;
 		Transform canvas = FindCanvas(mgr);
 		HashSet<Button> handled = new HashSet<Button>();
 		List<Button> listButtons = new List<Button>();
@@ -124,6 +126,12 @@ public static class M3Skin
 		foreach (InputField f in All<InputField>())
 		{
 			ShapeOne(f.targetGraphic as Image ?? f.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
+			if (f.placeholder != null)
+			{
+				Color ph = p.OnSurfaceVariant;
+				ph.a = 0.62f;
+				f.placeholder.color = ph;
+			}
 		}
 		foreach (Dropdown d in All<Dropdown>())
 		{
@@ -326,6 +334,11 @@ public static class M3Skin
 			M3EnterMotion enter = dialog.GetComponent<M3EnterMotion>() ?? dialog.gameObject.AddComponent<M3EnterMotion>();
 			enter.FromScale = 0.86f;
 			enter.Bouncy = true;
+			M3DialogStyler styler = dialog.GetComponent<M3DialogStyler>() ?? dialog.gameObject.AddComponent<M3DialogStyler>();
+			if (dialog.gameObject.activeInHierarchy)
+			{
+				styler.RefreshNow();
+			}
 		}
 	}
 

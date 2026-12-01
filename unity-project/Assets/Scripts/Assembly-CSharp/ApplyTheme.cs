@@ -30,147 +30,194 @@ public class ApplyTheme : MonoBehaviour
 
 	private void Start()
 	{
+		Refresh();
+	}
+
+	public void Refresh()
+	{
+		if (ColourSchemeManager.instance == null || ColourSchemeManager.instance.selectedScheme == null)
+		{
+			return;
+		}
 		ApplyThemeColours();
 		M3Skin.AfterApplyTheme(this); // offline rebuild: M3 roles and nested boxes
 	}
 
 	private void ApplyThemeColours()
 	{
+		ColourSchemeManager.ColourScheme cs = ColourSchemeManager.instance.selectedScheme;
+		bool isM3 = M3Palette.IsM3(cs.schemeName);
 		if (UIType == _UIType.NavBar)
 		{
-			GetComponent<Image>().color = ColourSchemeManager.instance.selectedScheme.NavBar;
+			Image img = GetComponent<Image>();
+			if (img != null) img.color = cs.NavBar;
 			return;
 		}
 		if (UIType == _UIType.NavBarButtons)
 		{
-			ColorBlock colors = GetComponent<Button>().colors;
-			colors.normalColor = ColourSchemeManager.instance.selectedScheme.PageBackground;
-			colors.highlightedColor = ColourSchemeManager.instance.selectedScheme.HighlightedButton;
-			colors.pressedColor = ColourSchemeManager.instance.selectedScheme.PressedButton;
-			colors.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Button>().colors = colors;
+			Button b = GetComponent<Button>();
+			if (b == null) return;
+			ColorBlock colors = b.colors;
+			colors.normalColor = cs.PageBackground;
+			colors.highlightedColor = cs.HighlightedButton;
+			colors.pressedColor = cs.PressedButton;
+			colors.disabledColor = cs.DisabledButton;
+			b.colors = colors;
 			return;
 		}
 		if (UIType == _UIType.Page)
 		{
-			GetComponent<Image>().color = ColourSchemeManager.instance.selectedScheme.PageBackground;
+			Image img = GetComponent<Image>();
+			if (img != null) img.color = cs.PageBackground;
 			return;
 		}
 		if (UIType == _UIType.Button)
 		{
-			ColorBlock colors2 = GetComponent<Button>().colors;
-			colors2.normalColor = ColourSchemeManager.instance.selectedScheme.NormalButton;
-			colors2.highlightedColor = ColourSchemeManager.instance.selectedScheme.HighlightedButton;
-			colors2.pressedColor = ColourSchemeManager.instance.selectedScheme.PressedButton;
-			colors2.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Button>().colors = colors2;
+			Button b = GetComponent<Button>();
+			if (b == null) return;
+			ColorBlock colors2 = b.colors;
+			colors2.normalColor = cs.NormalButton;
+			colors2.highlightedColor = cs.HighlightedButton;
+			colors2.pressedColor = cs.PressedButton;
+			colors2.disabledColor = cs.DisabledButton;
+			b.colors = colors2;
 			return;
 		}
 		if (UIType == _UIType.Slider)
 		{
-			ColorBlock colors3 = GetComponent<Button>().colors;
-			colors3.normalColor = ColourSchemeManager.instance.selectedScheme.NormalButton;
-			colors3.highlightedColor = ColourSchemeManager.instance.selectedScheme.HighlightedButton;
-			colors3.pressedColor = ColourSchemeManager.instance.selectedScheme.PressedButton;
-			colors3.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Button>().colors = colors3;
+			Slider s = GetComponent<Slider>();
+			if (s == null) return;
+			ColorBlock colors3 = s.colors;
+			colors3.normalColor = cs.NormalButton;
+			colors3.highlightedColor = cs.HighlightedButton;
+			colors3.pressedColor = cs.PressedButton;
+			colors3.disabledColor = cs.DisabledButton;
+			s.colors = colors3;
 			return;
 		}
 		if (UIType == _UIType.ListTab)
 		{
-			ColorBlock colors4 = GetComponent<Button>().colors;
-			colors4.normalColor = ColourSchemeManager.instance.selectedScheme.TabBackground;
-			colors4.highlightedColor = ColourSchemeManager.instance.selectedScheme.TabHighlighted;
-			colors4.pressedColor = ColourSchemeManager.instance.selectedScheme.TabSelected;
-			colors4.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Button>().colors = colors4;
+			Button b = GetComponent<Button>();
+			if (b == null) return;
+			ColorBlock colors4 = b.colors;
+			colors4.normalColor = cs.TabBackground;
+			colors4.highlightedColor = cs.TabHighlighted;
+			colors4.pressedColor = cs.TabSelected;
+			colors4.disabledColor = cs.DisabledButton;
+			b.colors = colors4;
 			return;
 		}
 		if (UIType == _UIType.ActiveTab)
 		{
-			ColorBlock colors5 = GetComponent<Button>().colors;
-			colors5.normalColor = ColourSchemeManager.instance.selectedScheme.TabSelected;
-			colors5.highlightedColor = ColourSchemeManager.instance.selectedScheme.TabHighlighted;
-			colors5.pressedColor = ColourSchemeManager.instance.selectedScheme.TabSelected;
-			colors5.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Button>().colors = colors5;
+			Button b = GetComponent<Button>();
+			if (b == null) return;
+			ColorBlock colors5 = b.colors;
+			colors5.normalColor = cs.TabSelected;
+			colors5.highlightedColor = cs.TabHighlighted;
+			colors5.pressedColor = cs.TabSelected;
+			colors5.disabledColor = cs.DisabledButton;
+			b.colors = colors5;
 			return;
 		}
 		if (UIType == _UIType.List)
 		{
-			GetComponent<ListView>().BackgroundColor = ColourSchemeManager.instance.selectedScheme.ListBackground;
-			GetComponent<ListView>().HighlightedBackgroundColor = ColourSchemeManager.instance.selectedScheme.ListHighlighted;
-			GetComponent<ListView>().SelectedBackgroundColor = ColourSchemeManager.instance.selectedScheme.ListSelected;
-			GetComponent<ListView>().TextColor = ColourSchemeManager.instance.selectedScheme._text;
+			ListView lv = GetComponent<ListView>();
+			if (lv != null)
+			{
+				lv.BackgroundColor = cs.ListBackground;
+				lv.HighlightedBackgroundColor = cs.ListHighlighted;
+				lv.SelectedBackgroundColor = cs.ListSelected;
+				lv.TextColor = cs._text;
+			}
 		}
 		if (UIType == _UIType.Scrollbar)
 		{
-			ColorBlock colors6 = GetComponent<Scrollbar>().colors;
-			colors6.normalColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			colors6.highlightedColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			colors6.pressedColor = ColourSchemeManager.instance.selectedScheme.PressedButton;
-			colors6.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Scrollbar>().colors = colors6;
+			Scrollbar sb = GetComponent<Scrollbar>();
+			if (sb == null) return;
+			ColorBlock colors6 = sb.colors;
+			colors6.normalColor = cs.DisabledButton;
+			colors6.highlightedColor = cs.DisabledButton;
+			colors6.pressedColor = cs.PressedButton;
+			colors6.disabledColor = cs.DisabledButton;
+			sb.colors = colors6;
 		}
 		else if (UIType == _UIType.Panel)
 		{
-			GetComponent<Image>().color = ColourSchemeManager.instance.selectedScheme.PanelBackground;
+			Image img = GetComponent<Image>();
+			if (img != null) img.color = cs.PanelBackground;
 		}
 		else if (UIType == _UIType.Text)
 		{
-			GetComponent<Text>().color = ColourSchemeManager.instance.selectedScheme._text;
+			Text txt = GetComponent<Text>();
+			if (txt != null) txt.color = cs._text;
 		}
 		else if (UIType == _UIType.ProgressbarBackground)
 		{
-			GetComponent<Image>().color = ColourSchemeManager.instance.selectedScheme.BarBackground;
+			Image img = GetComponent<Image>();
+			if (img != null) img.color = cs.BarBackground;
 		}
 		else if (UIType == _UIType.Progressbar)
 		{
-			GetComponent<Image>().color = ColourSchemeManager.instance.selectedScheme.BarMain;
+			Image img = GetComponent<Image>();
+			if (img != null) img.color = cs.BarMain;
 		}
 		else if (UIType == _UIType.Dropdown)
 		{
-			ColorBlock colors7 = GetComponent<Dropdown>().colors;
-			colors7.normalColor = ColourSchemeManager.instance.selectedScheme.TabBackground;
-			colors7.highlightedColor = ColourSchemeManager.instance.selectedScheme.TabHighlighted;
-			colors7.pressedColor = ColourSchemeManager.instance.selectedScheme.TabSelected;
-			colors7.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Dropdown>().captionText.color = ColourSchemeManager.instance.selectedScheme._text;
-			GetComponent<Dropdown>().colors = colors7;
+			Dropdown dd = GetComponent<Dropdown>();
+			if (dd == null) return;
+			ColorBlock colors7 = dd.colors;
+			colors7.normalColor = cs.TabBackground;
+			colors7.highlightedColor = cs.TabHighlighted;
+			colors7.pressedColor = cs.TabSelected;
+			colors7.disabledColor = cs.DisabledButton;
+			if (dd.captionText != null) dd.captionText.color = cs._text;
+			dd.colors = colors7;
 		}
 		else if (UIType == _UIType.Checkbox)
 		{
-			ColorBlock colors8 = GetComponent<Toggle>().colors;
-			colors8.normalColor = ColourSchemeManager.instance.selectedScheme.TabBackground;
-			colors8.highlightedColor = ColourSchemeManager.instance.selectedScheme.TabHighlighted;
-			colors8.pressedColor = ColourSchemeManager.instance.selectedScheme.TabSelected;
-			colors8.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Toggle>().colors = colors8;
+			Toggle tg = GetComponent<Toggle>();
+			if (tg == null) return;
+			ColorBlock colors8 = tg.colors;
+			colors8.normalColor = cs.TabBackground;
+			colors8.highlightedColor = cs.TabHighlighted;
+			colors8.pressedColor = cs.TabSelected;
+			colors8.disabledColor = cs.DisabledButton;
+			tg.colors = colors8;
 		}
 		else if (UIType == _UIType.PlusMinus)
 		{
-			ColorBlock colors9 = GetComponent<Spinner>().colors;
-			colors9.normalColor = ColourSchemeManager.instance.selectedScheme.TabBackground;
-			colors9.highlightedColor = ColourSchemeManager.instance.selectedScheme.TabHighlighted;
-			colors9.pressedColor = ColourSchemeManager.instance.selectedScheme.TabSelected;
-			colors9.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<Spinner>().textComponent.color = ColourSchemeManager.instance.selectedScheme._text;
-			GetComponent<Spinner>().colors = colors9;
+			Spinner sp = GetComponent<Spinner>();
+			if (sp == null) return;
+			ColorBlock colors9 = sp.colors;
+			colors9.normalColor = cs.TabBackground;
+			colors9.highlightedColor = cs.TabHighlighted;
+			colors9.pressedColor = cs.TabSelected;
+			colors9.disabledColor = cs.DisabledButton;
+			if (sp.textComponent != null) sp.textComponent.color = cs._text;
+			sp.colors = colors9;
 		}
 		else if (UIType == _UIType.Textfield)
 		{
-			ColorBlock colors10 = GetComponent<InputField>().colors;
-			colors10.normalColor = ColourSchemeManager.instance.selectedScheme.TabBackground;
-			colors10.highlightedColor = ColourSchemeManager.instance.selectedScheme.TabHighlighted;
-			colors10.pressedColor = ColourSchemeManager.instance.selectedScheme.TabSelected;
-			colors10.disabledColor = ColourSchemeManager.instance.selectedScheme.DisabledButton;
-			GetComponent<InputField>().textComponent.color = ColourSchemeManager.instance.selectedScheme._text;
-			GetComponent<InputField>().placeholder.color = ColourSchemeManager.instance.selectedScheme._text;
-			GetComponent<InputField>().colors = colors10;
+			InputField field = GetComponent<InputField>();
+			if (field == null) return;
+			ColorBlock colors10 = field.colors;
+			colors10.normalColor = cs.TabBackground;
+			colors10.highlightedColor = cs.TabHighlighted;
+			colors10.pressedColor = cs.TabSelected;
+			colors10.disabledColor = cs.DisabledButton;
+			if (field.textComponent != null) field.textComponent.color = cs._text;
+			if (field.placeholder != null)
+			{
+				Color ph = cs._text;
+				if (isM3) ph.a = 0.6f;
+				field.placeholder.color = ph;
+			}
+			field.colors = colors10;
 		}
 		else if (UIType == _UIType.Textbox)
 		{
-			GetComponent<Image>().color = ColourSchemeManager.instance.selectedScheme.TextboxBackground;
+			Image img = GetComponent<Image>();
+			if (img != null) img.color = cs.TextboxBackground;
 		}
 	}
 }

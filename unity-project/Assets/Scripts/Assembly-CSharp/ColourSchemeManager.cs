@@ -342,6 +342,10 @@ public class ColourSchemeManager : MonoBehaviour
 		{
 			image5.color = cs.TextboxBackground;
 		}
+		foreach (ApplyTheme at in FindObjectsByType<ApplyTheme>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+		{
+			at.Refresh();
+		}
 		M3Skin.OnSchemeApplied(this, cs);
 	}
 
@@ -365,8 +369,60 @@ public class ColourSchemeManager : MonoBehaviour
 
 	public void ApplyColourScheme()
 	{
+		if (string.IsNullOrEmpty(selectedColourScheme))
+		{
+			return;
+		}
 		PlayerPrefs.SetString("Colour Scheme", selectedColourScheme);
-		EH.GeneralAlert("Colour Scheme", "The theme '" + selectedColourScheme + "' will be applied on your next life.");
+		string resolved = M3Palette.ResolveAuto(selectedColourScheme);
+		ColourScheme previous = selectedScheme;
+		ColourScheme next = colourSchemes.Find((ColourScheme x) => x.schemeName == resolved)
+			?? colourSchemes.Find((ColourScheme x) => x.schemeName.Contains(resolved));
+		if (next == null)
+		{
+			return;
+		}
+		selectedScheme = next;
+		UpdateColourScheme(selectedScheme);
+
+		string newTextHex = colorToHex(selectedScheme._text);
+		string newHeaderHex = colorToHex(selectedScheme.eventLogHeader);
+		string oldTextHex = previous != null ? colorToHex(previous._text) : null;
+		string oldHeaderHex = previous != null ? colorToHex(previous.eventLogHeader) : null;
+
+		if (EventHandler.instance != null)
+		{
+			EventHandler.instance.eventsTextColour = newTextHex;
+			if (!string.IsNullOrEmpty(oldTextHex))
+			{
+				if (EventHandler.instance.events != null && !string.IsNullOrEmpty(EventHandler.instance.events.text))
+				{
+					string updated = EventHandler.instance.events.text;
+					if (oldHeaderHex != null) updated = updated.Replace("<color=#" + oldHeaderHex + ">", "<color=#" + newHeaderHex + ">");
+					updated = updated.Replace("<color=#" + oldTextHex + ">", "<color=#" + newTextHex + ">");
+					EventHandler.instance.events.text = updated;
+				}
+				if (EventHandler.instance.EventLogTextObjects != null)
+				{
+					foreach (GameObject go in EventHandler.instance.EventLogTextObjects)
+					{
+						if (go == null) continue;
+						Text t = go.GetComponent<Text>();
+						if (t == null || string.IsNullOrEmpty(t.text)) continue;
+						string updated = t.text;
+						if (oldHeaderHex != null) updated = updated.Replace("<color=#" + oldHeaderHex + ">", "<color=#" + newHeaderHex + ">");
+						updated = updated.Replace("<color=#" + oldTextHex + ">", "<color=#" + newTextHex + ">");
+						t.text = updated;
+					}
+				}
+			}
+		}
+		AgeHandler ageHandler = FindFirstObjectByType<AgeHandler>();
+		if (ageHandler != null)
+		{
+			ageHandler.eventsHeaderTextColour = newHeaderHex;
+		}
+		EH.GeneralAlert("Colour Scheme", "Applied '" + selectedColourScheme + "'.");
 	}
 
 	public static string colorToHex(Color32 color)

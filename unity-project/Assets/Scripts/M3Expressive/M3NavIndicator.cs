@@ -33,6 +33,7 @@ public class M3NavIndicator : MonoBehaviour
 
 	private GameObject[] pages;
 	private RectTransform[] pills;
+	private Vector2[] pillFullSizes;
 	private Image[] pillImages;
 	private M3Spring[] springs;
 	private M3Icon[] icons;
@@ -42,6 +43,7 @@ public class M3NavIndicator : MonoBehaviour
 
 	public void Setup(Transform canvas, M3Palette palette)
 	{
+		enabled = true;
 		pillColor = palette.SecondaryContainer;
 		iconActive = palette.OnSecondaryContainer;
 		iconIdle = palette.OnSurfaceVariant;
@@ -53,6 +55,7 @@ public class M3NavIndicator : MonoBehaviour
 		icons = new M3Icon[n];
 		pages = new GameObject[n];
 		pills = new RectTransform[n];
+		pillFullSizes = new Vector2[n];
 		pillImages = new Image[n];
 		springs = new M3Spring[n];
 		for (int i = 0; i < n; i++)
@@ -68,18 +71,31 @@ public class M3NavIndicator : MonoBehaviour
 			{
 				bg.color = new Color(1f, 1f, 1f, 0f); // keep it as the tap target, hide the box
 			}
-			GameObject pill = new GameObject("M3NavIndicator", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
-			pill.GetComponent<LayoutElement>().ignoreLayout = true;
+			Transform existing = button.Find("M3NavIndicator");
+			GameObject pill;
+			if (existing != null)
+			{
+				pill = existing.gameObject;
+				pill.SetActive(true);
+			}
+			else
+			{
+				pill = new GameObject("M3NavIndicator", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+				pill.GetComponent<LayoutElement>().ignoreLayout = true;
+				RectTransform newRt = (RectTransform)pill.transform;
+				newRt.SetParent(button, false);
+				newRt.SetAsFirstSibling();
+			}
 			RectTransform rt = (RectTransform)pill.transform;
-			rt.SetParent(button, false);
-			rt.SetAsFirstSibling();
 			// Centred pill of PillW x PillH canvas units; the button is scaled 3x, so size it locally.
 			RectTransform br = (RectTransform)button;
 			float bs = Mathf.Abs(br.localScale.x) > 1e-4f ? br.localScale.x : 1f;
+			rt.localScale = Vector3.one;
 			rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
 			rt.pivot = new Vector2(0.5f, 0.5f);
 			rt.anchoredPosition = Vector2.zero;
-			rt.sizeDelta = new Vector2(PillW / bs, PillH / bs);
+			pillFullSizes[i] = new Vector2(PillW / bs, PillH / bs);
+			rt.sizeDelta = pillFullSizes[i];
 			Image img = pill.GetComponent<Image>();
 			img.raycastTarget = false;
 			M3Shape.Apply(img, M3Shape.ShapeMode.Pill);
@@ -167,8 +183,12 @@ public class M3NavIndicator : MonoBehaviour
 			{
 				continue;
 			}
-			springs[i].Target = pages[i] != null && pages[i].activeInHierarchy ? 1f : 0f;
-			if (springs[i].Step(dt) || Mathf.Abs(pills[i].localScale.x - Width(springs[i].Value)) > 0.001f)
+			float target = pages[i] != null && pages[i].activeInHierarchy ? 1f : 0f;
+			if (Mathf.Abs(springs[i].Target - target) > 0.001f)
+			{
+				springs[i].Target = target;
+			}
+			if (springs[i].Step(dt))
 			{
 				Paint(i);
 			}
@@ -177,13 +197,15 @@ public class M3NavIndicator : MonoBehaviour
 
 	private static float Width(float v)
 	{
-		return Mathf.LerpUnclamped(0.35f, 1f, v);
+		return Mathf.Clamp(Mathf.LerpUnclamped(0.35f, 1f, v), 0.15f, 1.15f);
 	}
 
 	private void Paint(int i)
 	{
 		float v = springs[i].Value;
-		pills[i].localScale = new Vector3(Width(v), 1f, 1f);
+		// Animate sizeDelta.x instead of localScale.x so the 9-sliced pill caps stay circular.
+		Vector2 full = pillFullSizes[i];
+		pills[i].sizeDelta = new Vector2(full.x * Width(v), full.y);
 		Color c = pillColor;
 		c.a = Mathf.Clamp01(v);
 		pillImages[i].color = c;
