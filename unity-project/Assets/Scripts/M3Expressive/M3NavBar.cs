@@ -63,6 +63,9 @@ public class M3NavBar : MonoBehaviour
 			barBg.color = palette.SurfaceContainerHigh;
 		}
 		Layout(M3ScreenFit.SafeBottom);
+		// The old bar's layout spaced buttons 130 units apart and kept overriding the even
+		// distribution below, so icons bunched up while the labels spread out.
+		foreach (LayoutGroup lg in GetComponents<LayoutGroup>()) lg.enabled = false;
 
 		int n = Destinations.GetLength(0);
 		pages = new GameObject[n];

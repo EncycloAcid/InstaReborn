@@ -163,6 +163,26 @@ public class M3EventsFeed : MonoBehaviour
 				t.text = "Age Up";
 			}
 		}
+		// Icon inside the FAB, before the label (it stayed at the old 900-wide button's x).
+		Transform iconT = ageT.Find("AgeButtonImage");
+		if (iconT != null)
+		{
+			RectTransform ir = (RectTransform)iconT;
+			ir.anchorMin = ir.anchorMax = new Vector2(0f, 0.5f);
+			ir.pivot = new Vector2(0.5f, 0.5f);
+			ir.anchoredPosition = new Vector2(68f, 0f);
+			ir.sizeDelta = new Vector2(56f, 56f);
+			foreach (Text t in ageT.GetComponentsInChildren<Text>(true))
+			{
+				if (t.font == M3Icon.IconFont || t.transform.parent != ageT) continue;
+				RectTransform tr = t.rectTransform;
+				tr.anchorMin = Vector2.zero;
+				tr.anchorMax = Vector2.one;
+				tr.offsetMin = new Vector2(108f, 0f);
+				tr.offsetMax = new Vector2(-28f, 0f);
+				t.alignment = TextAnchor.MiddleLeft;
+			}
+		}
 		M3PressMotion press = ageT.GetComponent<M3PressMotion>() ?? ageT.gameObject.AddComponent<M3PressMotion>();
 		press.PressedScale = 0.92f;
 		press.PressedMorph = 0.48f;
@@ -287,8 +307,9 @@ public class M3EventsFeed : MonoBehaviour
 		headerRow.layer = card.layer;
 		headerRow.transform.SetParent(rt, false);
 		HorizontalLayoutGroup hlg = headerRow.GetComponent<HorizontalLayoutGroup>();
-		hlg.childControlWidth = false;
+		hlg.childControlWidth = true;  // the badge sizes to its label (it fell back to 100x100)
 		hlg.childControlHeight = true;
+		hlg.childAlignment = TextAnchor.MiddleLeft;
 		hlg.childForceExpandWidth = false;
 		hlg.childForceExpandHeight = false;
 
@@ -306,8 +327,9 @@ public class M3EventsFeed : MonoBehaviour
 		bHlg.childControlHeight = true;
 
 		ContentSizeFitter bCsf = badge.GetComponent<ContentSizeFitter>();
-		bCsf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-		bCsf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+		bCsf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained; // the row lays it out
+		bCsf.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
+		bCsf.enabled = false;
 
 		GameObject bTxtGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
 		bTxtGo.layer = card.layer;

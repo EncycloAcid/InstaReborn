@@ -450,6 +450,7 @@ public static class M3Skin
 		foreach (Text t in b.GetComponentsInChildren<Text>(true))
 		{
 			if (t.font == M3Icon.IconFont) continue;
+			if (t.text != null && t.text != t.text.Trim()) t.text = t.text.Trim(); // "Invite Partner\n" sat at the top
 			t.font = M3Palette.SemiboldFont;
 			if (!t.resizeTextForBestFit)
 			{

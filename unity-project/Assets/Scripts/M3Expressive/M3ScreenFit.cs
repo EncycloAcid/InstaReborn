@@ -120,6 +120,39 @@ public class M3ScreenFit : MonoBehaviour
 		scaler.matchWidthOrHeight = 0f;
 	}
 
+	private readonly HashSet<Transform> pinned = new HashSet<Transform>();
+
+	// The old pages placed their content around the centre of a 1920-unit page whose top 150 units
+	// were under the old top bar. Stretched between the new header and dock (and taller on long
+	// phones) that left a big empty band above the content. Pin each centre-anchored child to the
+	// edge it sat nearer to, at the same distance from that edge as in the old design.
+	private void PinPageContent(RectTransform page)
+	{
+		const float D = 1920f;
+		const float OldTopBar = 150f;
+		foreach (Transform t in page)
+		{
+			RectTransform c = t as RectTransform;
+			if (c == null || pinned.Contains(c) || c.name.StartsWith("M3")) continue;
+			if (c.anchorMin != new Vector2(0.5f, 0.5f) || c.anchorMax != new Vector2(0.5f, 0.5f)) continue;
+			pinned.Add(c);
+			float y = c.anchoredPosition.y;                                   // from the old page centre
+			float top = y + (1f - c.pivot.y) * c.sizeDelta.y * c.localScale.y;  // its visual top
+			if (top > 0f)
+			{
+				c.anchorMin = new Vector2(0.5f, 1f);
+				c.anchorMax = new Vector2(0.5f, 1f);
+				c.anchoredPosition = new Vector2(c.anchoredPosition.x, y - (D * 0.5f - OldTopBar));
+			}
+			else
+			{
+				c.anchorMin = new Vector2(0.5f, 0f);
+				c.anchorMax = new Vector2(0.5f, 0f);
+				c.anchoredPosition = new Vector2(c.anchoredPosition.x, y + D * 0.5f);
+			}
+		}
+	}
+
 	private const float DesignWidth = 1080f;
 	private const float DesignHeight = 1920f;
 
@@ -207,6 +240,7 @@ public class M3ScreenFit : MonoBehaviour
 			rt.pivot = new Vector2(0.5f, 0.5f);
 			rt.offsetMin = new Vector2(0f, BottomInset);
 			rt.offsetMax = new Vector2(0f, -TopInset);
+			PinPageContent(rt);
 		}
 
 		// Inset full-screen dashboards safely and ensure opaque background so pages never bleed through.
