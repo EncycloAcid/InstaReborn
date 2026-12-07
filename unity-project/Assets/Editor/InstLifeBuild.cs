@@ -61,10 +61,20 @@ public static class InstLifeBuild
 
 	public static void BuildAndroid()
 	{
+		string versionName = VersionName;
+		int versionCode = VersionCode;
+		int buildNum = ReadBuildNumber();
+		if (buildNum > 0)
+		{
+			versionName = "1.2.3-b" + buildNum;
+			versionCode = VersionCode + buildNum;
+		}
+
 		NamedBuildTarget android = NamedBuildTarget.Android;
 		PlayerSettings.SetApplicationIdentifier(android, AndroidPackageName);
-		PlayerSettings.bundleVersion = VersionName;
-		PlayerSettings.Android.bundleVersionCode = VersionCode;
+		PlayerSettings.bundleVersion = versionName;
+		PlayerSettings.Android.bundleVersionCode = versionCode;
+		Debug.Log("[InstLifeBuild] Android versionName=" + versionName + " versionCode=" + versionCode);
 		PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
 		// ARM64 only: the target phone is 64-bit-only. Set INSTLIFE_ARMV7=1 to also include 32-bit ARM.
 		AndroidArchitecture arch = AndroidArchitecture.ARM64;
@@ -80,7 +90,7 @@ public static class InstLifeBuild
 		ApplyKeystoreFromEnvironment();
 		ApplyIcons();
 
-		string path = Path.Combine(OutputRoot, "android", "InstLife-" + VersionName + ".apk");
+		string path = Path.Combine(OutputRoot, "android", "InstLife-" + versionName + ".apk");
 		Run(new BuildPlayerOptions
 		{
 			scenes = Scenes,
@@ -89,6 +99,25 @@ public static class InstLifeBuild
 			targetGroup = BuildTargetGroup.Android,
 			options = BuildOptions.None,
 		});
+	}
+
+	private static int ReadBuildNumber()
+	{
+		string[] args = Environment.GetCommandLineArgs();
+		for (int i = 0; i < args.Length - 1; i++)
+		{
+			if (args[i] == "-instlifeBuildNumber" && int.TryParse(args[i + 1], out int cliNum) && cliNum > 0)
+			{
+				return cliNum;
+			}
+		}
+		string envNum = Environment.GetEnvironmentVariable("INSTLIFE_BUILD_NUMBER")
+			?? Environment.GetEnvironmentVariable("GITHUB_RUN_NUMBER");
+		if (!string.IsNullOrEmpty(envNum) && int.TryParse(envNum, out int n) && n > 0)
+		{
+			return n;
+		}
+		return 0;
 	}
 
 	// Original InstLife icon (Assets/Icons): square version for legacy/round/default,
