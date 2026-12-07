@@ -284,12 +284,22 @@ public class M3EventsFeed : MonoBehaviour
 
 	private GameObject BuildYearCard(YearGroup group, bool isLatest)
 	{
-		GameObject card = new GameObject("YearCard", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(VerticalLayoutGroup));
+		GameObject card = new GameObject("YearCard", typeof(RectTransform), typeof(VerticalLayoutGroup));
 		card.layer = gameObject.layer;
 		RectTransform rt = (RectTransform)card.transform;
 		rt.SetParent(content, false);
 
-		Image bg = card.GetComponent<Image>();
+		// The background sits on a non-layout child: an Image on the card itself reports its sprite's
+		// size as a preferred height, which padded short years out into tall empty cards.
+		GameObject bgGo = new GameObject("Bg", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+		bgGo.layer = card.layer;
+		bgGo.GetComponent<LayoutElement>().ignoreLayout = true;
+		RectTransform bgRt = (RectTransform)bgGo.transform;
+		bgRt.SetParent(rt, false);
+		bgRt.anchorMin = Vector2.zero;
+		bgRt.anchorMax = Vector2.one;
+		bgRt.offsetMin = bgRt.offsetMax = Vector2.zero;
+		Image bg = bgGo.GetComponent<Image>();
 		bg.raycastTarget = false;
 		M3Shape.Apply(bg, M3Shape.ShapeMode.Radius, 56f);
 		bg.color = isLatest ? palette.SurfaceContainer : palette.SurfaceContainerLow;

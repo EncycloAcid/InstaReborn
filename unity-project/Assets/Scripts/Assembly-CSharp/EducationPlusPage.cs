@@ -236,8 +236,9 @@ public class EducationPlusPage : MonoBehaviour
 			bool have = d.certificates.Contains(tr.Name);
 			string detail = have ? "Qualified  ·  " + tr.Qualified
 				: "School " + Economy.Price(tr.SchoolFee).ToString("N0") + "/yr  ·  Apprentice wage " + Economy.Price(tr.BaseWage).ToString("N0") + "/yr";
-			RectTransform card = Row(tr.Name, detail, null, 220f);
-			if (have || reason != null)
+			bool canTrain = !have && reason == null;
+			RectTransform card = Row(tr.Name, detail, null, canTrain ? 220f : 150f); // no button row: compact card
+			if (!canTrain)
 			{
 				continue;
 			}
