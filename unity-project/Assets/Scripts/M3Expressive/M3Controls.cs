@@ -113,8 +113,8 @@ public class M3Switch : MonoBehaviour, IM3Animated
 	{
 		RectTransform row = (RectTransform)toggle.transform;
 		if (box == null || box.parent != row || box.anchorMin != box.anchorMax) return false;
-		// Pick-lists (Wedding Planner guests, dialogs) keep checkboxes: a switch per row crowds them.
-		if (row.GetComponentInParent<Dialog>(true) != null || row.GetComponentInParent<ListViewItem>(true) != null) return false;
+		// Dialog pick-lists (Wedding Planner) keep checkboxes: a switch per row crowds them.
+		if (row.GetComponentInParent<Dialog>(true) != null) return false;
 		Canvas c = row.GetComponentInParent<Canvas>(true);
 		float rootScale = c != null ? c.rootCanvas.transform.lossyScale.x : 0f;
 		float k = rootScale > 1e-6f ? Mathf.Abs(row.lossyScale.x) / rootScale : 1f;
