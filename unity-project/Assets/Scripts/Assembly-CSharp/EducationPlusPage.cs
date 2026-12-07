@@ -289,7 +289,7 @@ public class EducationPlusPage : MonoBehaviour
 			b.sizeDelta = new Vector2(112f, 112f);
 			b.anchoredPosition = new Vector2(-36f, 0f);
 			Image img = b.gameObject.AddComponent<Image>();
-			img.sprite = M3Shape.Cookie;
+			img.sprite = M3Shape.Circle;
 			img.preserveAspect = true;
 			img.color = t.Selected;
 			Text g = AchievementsPage.NewText("Letter", b, badge, 40, t.OnSelected, true, TextAnchor.MiddleCenter);
