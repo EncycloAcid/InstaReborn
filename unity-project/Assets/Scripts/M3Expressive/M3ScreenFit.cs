@@ -134,6 +134,20 @@ public class M3ScreenFit : MonoBehaviour
 		{
 			RectTransform c = t as RectTransform;
 			if (c == null || pinned.Contains(c) || c.name.StartsWith("M3")) continue;
+			// Sub-pages (Partner, Siblings, Medical...) are full 1920-high panels anchored to the
+			// bottom: stretch them over the page and pin their own content the same way.
+			if (Mathf.Approximately(c.anchorMin.y, 0f) && Mathf.Approximately(c.anchorMax.y, 0f)
+				&& Mathf.Abs(c.sizeDelta.y - D) < 1f && Mathf.Abs(c.localScale.y - 1f) < 0.01f)
+			{
+				pinned.Add(c);
+				c.anchorMin = new Vector2(c.anchorMin.x, 0f);
+				c.anchorMax = new Vector2(c.anchorMax.x, 1f);
+				c.pivot = new Vector2(c.pivot.x, 0.5f);
+				c.offsetMin = new Vector2(c.offsetMin.x, 0f);
+				c.offsetMax = new Vector2(c.offsetMax.x, 0f);
+				PinPageContent(c);
+				continue;
+			}
 			if (c.anchorMin != new Vector2(0.5f, 0.5f) || c.anchorMax != new Vector2(0.5f, 0.5f)) continue;
 			pinned.Add(c);
 			float y = c.anchoredPosition.y;                                   // from the old page centre

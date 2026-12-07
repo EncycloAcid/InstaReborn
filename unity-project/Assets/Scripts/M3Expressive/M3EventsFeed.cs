@@ -321,25 +321,27 @@ public class M3EventsFeed : MonoBehaviour
 		M3Shape.Apply(badgeImg, M3Shape.ShapeMode.Pill);
 		badgeImg.color = isLatest ? palette.PrimaryContainer : palette.SecondaryContainer;
 
-		HorizontalLayoutGroup bHlg = badge.GetComponent<HorizontalLayoutGroup>();
-		bHlg.padding = new RectOffset(24, 24, 10, 10);
-		bHlg.childControlWidth = true;
-		bHlg.childControlHeight = true;
-
-		ContentSizeFitter bCsf = badge.GetComponent<ContentSizeFitter>();
-		bCsf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained; // the row lays it out
-		bCsf.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
-		bCsf.enabled = false;
-
+		// Size the pill from its label (the nested layout + fitter left it at a default square).
+		badge.GetComponent<HorizontalLayoutGroup>().enabled = false;
+		badge.GetComponent<ContentSizeFitter>().enabled = false;
 		GameObject bTxtGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
 		bTxtGo.layer = card.layer;
 		bTxtGo.transform.SetParent(badge.transform, false);
+		RectTransform bTxtRt = (RectTransform)bTxtGo.transform;
+		bTxtRt.anchorMin = Vector2.zero;
+		bTxtRt.anchorMax = Vector2.one;
+		bTxtRt.offsetMin = bTxtRt.offsetMax = Vector2.zero;
 		Text bTxt = bTxtGo.GetComponent<Text>();
 		bTxt.font = M3Palette.BoldFont;
-		bTxt.fontSize = 28;
+		bTxt.fontSize = 34;
+		bTxt.alignment = TextAnchor.MiddleCenter;
+		bTxt.horizontalOverflow = HorizontalWrapMode.Overflow;
 		bTxt.color = isLatest ? palette.OnPrimaryContainer : palette.OnSecondaryContainer;
 		bTxt.text = group.Header;
 		bTxt.raycastTarget = false;
+		LayoutElement ble = badge.GetComponent<LayoutElement>() ?? badge.AddComponent<LayoutElement>();
+		ble.preferredWidth = ble.minWidth = Mathf.Max(160f, bTxt.preferredWidth + 56f);
+		ble.preferredHeight = ble.minHeight = 64f;
 
 		// Event rows inside the year card.
 		for (int i = 0; i < group.Events.Count; i++)
@@ -369,13 +371,13 @@ public class M3EventsFeed : MonoBehaviour
 		iconGo.layer = row.layer;
 		iconGo.transform.SetParent(row.transform, false);
 		LayoutElement iconLe = iconGo.GetComponent<LayoutElement>();
-		iconLe.minWidth = 38f;
-		iconLe.preferredWidth = 38f;
-		iconLe.minHeight = 40f;
+		iconLe.minWidth = 46f;
+		iconLe.preferredWidth = 46f;
+		iconLe.minHeight = 50f;
 		Text iconTxt = iconGo.GetComponent<Text>();
 		iconTxt.font = M3Icon.IconFont;
 		iconTxt.text = glyph;
-		iconTxt.fontSize = 30;
+		iconTxt.fontSize = 38;
 		iconTxt.color = tint;
 		iconTxt.alignment = TextAnchor.UpperCenter;
 		iconTxt.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -389,7 +391,7 @@ public class M3EventsFeed : MonoBehaviour
 		txtLe.flexibleWidth = 1f;
 		Text body = txtGo.GetComponent<Text>();
 		body.font = M3Palette.RegularFont;
-		body.fontSize = 32;
+		body.fontSize = 40;
 		body.lineSpacing = 1.15f;
 		body.color = isLatest ? palette.OnSurface : palette.OnSurfaceVariant;
 		body.text = text;

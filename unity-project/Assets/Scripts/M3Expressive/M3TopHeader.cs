@@ -7,7 +7,7 @@ using UnityEngine.UI;
 // and live Happiness + Health mini stat bars at a glance across all main screens.
 public class M3TopHeader : MonoBehaviour
 {
-	public const float BarHeight = 204f;
+	public const float BarHeight = 224f;
 
 	private Image headerBg;
 	private Image divider;
@@ -79,54 +79,54 @@ public class M3TopHeader : MonoBehaviour
 		RectTransform inner = MakeRect("Content", root, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(0f, BarHeight));
 
 		// Top row: Avatar + Name/Subtitle on left, Bank Balance pill on right.
-		RectTransform topRow = MakeRect("TopRow", inner, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(-56f, 108f));
+		RectTransform topRow = MakeRect("TopRow", inner, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(-56f, 120f));
 
-		RectTransform avatarRt = MakeRect("Avatar", topRow, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(88f, 88f));
+		RectTransform avatarRt = MakeRect("Avatar", topRow, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(96f, 96f));
 		avatarCircle = avatarRt.gameObject.AddComponent<Image>();
 		avatarCircle.raycastTarget = false;
 		M3Shape.Apply(avatarCircle, M3Shape.ShapeMode.Pill);
-		avatarGlyph = MakeIcon("Glyph", avatarRt, "\ue7fd", 48); // person
+		avatarGlyph = MakeIcon("Glyph", avatarRt, "\ue7fd", 54); // person
 
 		RectTransform titleCol = MakeRect("TitleCol", topRow, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0f, 0.5f), Vector2.zero, Vector2.zero);
-		titleCol.offsetMin = new Vector2(108f, 0f);
-		titleCol.offsetMax = new Vector2(-280f, 0f);
+		titleCol.offsetMin = new Vector2(118f, 0f);
+		titleCol.offsetMax = new Vector2(-310f, 0f);
 
-		nameText = MakeText("Name", titleCol, M3Palette.BoldFont, 38, TextAnchor.LowerLeft);
+		nameText = MakeText("Name", titleCol, M3Palette.BoldFont, 46, TextAnchor.LowerLeft);
 		RectTransform nameRt = (RectTransform)nameText.transform;
 		nameRt.anchorMin = new Vector2(0f, 0.46f);
 		nameRt.anchorMax = new Vector2(1f, 1f);
 		nameRt.offsetMin = nameRt.offsetMax = Vector2.zero;
 		nameText.resizeTextForBestFit = true;
-		nameText.resizeTextMinSize = 24;
-		nameText.resizeTextMaxSize = 38;
+		nameText.resizeTextMinSize = 30;
+		nameText.resizeTextMaxSize = 46;
 
-		subtitleText = MakeText("Subtitle", titleCol, M3Palette.RegularFont, 26, TextAnchor.UpperLeft);
+		subtitleText = MakeText("Subtitle", titleCol, M3Palette.RegularFont, 32, TextAnchor.UpperLeft);
 		RectTransform subRt = (RectTransform)subtitleText.transform;
 		subRt.anchorMin = new Vector2(0f, 0f);
 		subRt.anchorMax = new Vector2(1f, 0.46f);
 		subRt.offsetMin = subRt.offsetMax = Vector2.zero;
 		subtitleText.resizeTextForBestFit = true;
-		subtitleText.resizeTextMinSize = 18;
-		subtitleText.resizeTextMaxSize = 26;
+		subtitleText.resizeTextMinSize = 24;
+		subtitleText.resizeTextMaxSize = 32;
 
 		// Bank Balance Pill on right.
-		RectTransform pillRt = MakeRect("MoneyPill", topRow, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(264f, 76f));
+		RectTransform pillRt = MakeRect("MoneyPill", topRow, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(292f, 88f));
 		moneyPillBg = pillRt.gameObject.AddComponent<Image>();
 		moneyPillBg.raycastTarget = false;
 		M3Shape.Apply(moneyPillBg, M3Shape.ShapeMode.Pill);
 
 		RectTransform mgRt = MakeRect("MoneyIcon", pillRt, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(18f, 0f), new Vector2(40f, 40f));
-		moneyGlyph = MakeIcon("Glyph", mgRt, "\uef63", 34); // payments
+		moneyGlyph = MakeIcon("Glyph", mgRt, "\uef63", 40); // payments
 
-		moneyText = MakeText("MoneyText", pillRt, M3Palette.BoldFont, 31, TextAnchor.MiddleRight);
+		moneyText = MakeText("MoneyText", pillRt, M3Palette.BoldFont, 38, TextAnchor.MiddleRight);
 		RectTransform mtRt = (RectTransform)moneyText.transform;
 		mtRt.anchorMin = Vector2.zero;
 		mtRt.anchorMax = Vector2.one;
 		mtRt.offsetMin = new Vector2(62f, 0f);
 		mtRt.offsetMax = new Vector2(-22f, 0f);
 		moneyText.resizeTextForBestFit = true;
-		moneyText.resizeTextMinSize = 20;
-		moneyText.resizeTextMaxSize = 31;
+		moneyText.resizeTextMinSize = 24;
+		moneyText.resizeTextMaxSize = 38;
 
 		// Bottom row: Dual sleek mini stat meters (Happiness & Health).
 		RectTransform statsRow = MakeRect("StatsRow", inner, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 18f), new Vector2(-56f, 52f));
@@ -144,7 +144,7 @@ public class M3TopHeader : MonoBehaviour
 		RectTransform slot = MakeRect(label, parent, new Vector2(minX, 0f), new Vector2(maxX, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
 
 		RectTransform iconRt = MakeRect("Icon", slot, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(36f, 36f));
-		iconTxt = MakeIcon("Glyph", iconRt, glyph, 30);
+		iconTxt = MakeIcon("Glyph", iconRt, glyph, 36);
 
 		RectTransform trackRt = MakeRect("Track", slot, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 16f));
 		trackRt.offsetMin = new Vector2(46f, -8f);
@@ -158,7 +158,7 @@ public class M3TopHeader : MonoBehaviour
 		fillImg.raycastTarget = false;
 		M3Shape.Apply(fillImg, M3Shape.ShapeMode.Pill);
 
-		valTxt = MakeText("Val", slot, M3Palette.SemiboldFont, 24, TextAnchor.MiddleRight);
+		valTxt = MakeText("Val", slot, M3Palette.SemiboldFont, 30, TextAnchor.MiddleRight);
 		RectTransform vRt = (RectTransform)valTxt.transform;
 		vRt.anchorMin = new Vector2(1f, 0f);
 		vRt.anchorMax = new Vector2(1f, 1f);

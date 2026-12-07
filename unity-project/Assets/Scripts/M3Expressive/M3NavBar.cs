@@ -6,17 +6,17 @@ using UnityEngine.UI;
 // with Material Icons Round, crisp LabelMedium captions, and a distortion-free springing pill indicator.
 public class M3NavBar : MonoBehaviour
 {
-	public const float BarHeight = 168f;
+	public const float BarHeight = 204f;
 	public const float BottomMargin = 22f;
 	public const float SideMargin = 24f;
 	public const float DockSpace = BarHeight + BottomMargin + 14f;
 
-	private const float IconLift = 20f;
-	private const float LabelY = -44f;
-	private const int LabelSize = 26;
-	private const float IconLocal = 20f;
-	private const float PillW = 124f;
-	private const float PillH = 72f;
+	private const float IconLift = 26f;
+	private const float LabelY = -58f;
+	private const int LabelSize = 32;
+	private const float IconLocal = 22f;
+	private const float PillW = 140f;
+	private const float PillH = 84f;
 
 	private static readonly string[,] Destinations =
 	{
@@ -167,7 +167,7 @@ public class M3NavBar : MonoBehaviour
 		rt.anchorMin = new Vector2(xCenter, 0.5f);
 		rt.anchorMax = new Vector2(xCenter, 0.5f);
 		rt.pivot = new Vector2(0.5f, 0.5f);
-		rt.sizeDelta = new Vector2(148f, 38f);
+		rt.sizeDelta = new Vector2(150f, 46f);
 		rt.anchoredPosition = new Vector2(0f, LabelY);
 		Text t = go.GetComponent<Text>();
 		t.font = font;
