@@ -153,6 +153,43 @@ public class M3ScreenFit : MonoBehaviour
 		}
 	}
 
+	// Career dashboards were laid out for a 1920-unit screen: their content box is stretched AND
+	// drawn at 2.5x, so on a taller canvas it grew 2.5x the extra height and pushed the buttons
+	// (Close included) off the bottom. Keep such boxes at their design height; with no layout to
+	// place things, pin the other children to the edge they sat nearer.
+	private void FitDashboard(RectTransform dash)
+	{
+		if (pinned.Contains(dash)) return;
+		pinned.Add(dash);
+		const float D = 1920f;
+		LayoutGroup layout = dash.GetComponent<LayoutGroup>();
+		bool laidOut = layout != null && layout.enabled;
+		foreach (Transform t in dash)
+		{
+			RectTransform c = t as RectTransform;
+			if (c == null || c.name.StartsWith("M3")) continue;
+			bool stretchedY = !Mathf.Approximately(c.anchorMin.y, c.anchorMax.y);
+			bool scaled = Mathf.Abs(c.localScale.y - 1f) > 0.01f;
+			if (stretchedY && scaled)
+			{
+				float h = (c.anchorMax.y - c.anchorMin.y) * D + c.sizeDelta.y;
+				float bottom = c.anchorMin.y * D + c.offsetMin.y;
+				float pivotAt = bottom + c.pivot.y * h;
+				c.anchorMin = new Vector2(c.anchorMin.x, 0.5f);
+				c.anchorMax = new Vector2(c.anchorMax.x, 0.5f);
+				c.sizeDelta = new Vector2(c.sizeDelta.x, h);
+				c.anchoredPosition = new Vector2(c.anchoredPosition.x, pivotAt - D * 0.5f);
+			}
+			if (laidOut || !Mathf.Approximately(c.anchorMin.y, c.anchorMax.y) || !Mathf.Approximately(c.anchorMin.y, 0.5f)) continue;
+			float y = c.anchoredPosition.y;
+			float top = y + (1f - c.pivot.y) * c.sizeDelta.y * c.localScale.y;
+			float edge = top > 0f ? 1f : 0f;
+			c.anchorMin = new Vector2(c.anchorMin.x, edge);
+			c.anchorMax = new Vector2(c.anchorMax.x, edge);
+			c.anchoredPosition = new Vector2(c.anchoredPosition.x, y + (edge > 0f ? -D * 0.5f : D * 0.5f));
+		}
+	}
+
 	private const float DesignWidth = 1080f;
 	private const float DesignHeight = 1920f;
 
@@ -252,6 +289,7 @@ public class M3ScreenFit : MonoBehaviour
 			rt.anchorMax = Vector2.one;
 			rt.offsetMin = new Vector2(0f, SafeBottom);
 			rt.offsetMax = new Vector2(0f, -SafeTop);
+			FitDashboard(rt);
 		}
 
 		M3TopHeader header = GetComponentInChildren<M3TopHeader>(true);

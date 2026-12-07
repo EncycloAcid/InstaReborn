@@ -35,6 +35,7 @@ public class M3Switch : MonoBehaviour, IM3Animated
 			Image bg = toggle.targetGraphic as Image;
 			if (bg != null)
 			{
+				Reshape(bg.rectTransform);
 				M3Surface.Apply(bg, M3Shape.ShapeMode.Pill);
 				track = bg;
 			}
@@ -90,6 +91,38 @@ public class M3Switch : MonoBehaviour, IM3Animated
 
 		spring = M3Spring.FastSpatial(toggle.isOn ? 1f : 0f);
 		Paint();
+	}
+
+	// The old toggles are a small square checkbox left of the label: as a track that's a circle
+	// the thumb can't travel in. In a wide row, make it a 52x32dp-proportioned track at the row's
+	// right end and let the label fill the left, left-aligned (M3 list item with trailing switch).
+	private void Reshape(RectTransform box)
+	{
+		RectTransform row = (RectTransform)toggle.transform;
+		if (box == null || box.parent != row || box.anchorMin != box.anchorMax) return;
+		Canvas c = row.GetComponentInParent<Canvas>(true);
+		float rootScale = c != null ? c.rootCanvas.transform.lossyScale.x : 0f;
+		float k = rootScale > 1e-6f ? Mathf.Abs(row.lossyScale.x) / rootScale : 1f;
+		if (k < 1e-4f || row.rect.width * k < 400f) return;
+		float h = 60f / k;          // track height, ~23dp
+		float w = h * 1.65f;
+		float pad = 36f / k;
+		box.anchorMin = box.anchorMax = new Vector2(1f, 0.5f);
+		box.pivot = new Vector2(1f, 0.5f);
+		box.sizeDelta = new Vector2(w, h);
+		box.anchoredPosition = new Vector2(-pad, 0f);
+		foreach (Transform t in row)
+		{
+			Text label = t.GetComponent<Text>();
+			if (label == null) continue;
+			RectTransform lr = label.rectTransform;
+			lr.anchorMin = Vector2.zero;
+			lr.anchorMax = Vector2.one;
+			lr.pivot = new Vector2(0.5f, 0.5f);
+			lr.offsetMin = new Vector2(pad, 0f);
+			lr.offsetMax = new Vector2(-(pad + w + 24f / k), 0f);
+			label.alignment = TextAnchor.MiddleLeft;
+		}
 	}
 
 	private void OnToggleChanged(bool isOn)

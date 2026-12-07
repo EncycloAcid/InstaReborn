@@ -70,6 +70,7 @@ public static class M3Skin
 		StyleLists(p);
 		StyleIcons(canvas, p);
 		M3ExpressiveExtras.Apply(canvas, p); // connected groups, icon badges, emphasized headings
+		ContainerRows(canvas);
 		CleanBackgrounds();
 		AddPageMotion(canvas);
 	}
@@ -500,6 +501,25 @@ public static class M3Skin
 		}
 	}
 
+	// List rows taller than most of the screen are containers (the whole Settings > Settings tab is
+	// one such row), not list items: keep them in the page colour, whatever the list does.
+	private static void ContainerRows(Transform canvas)
+	{
+		if (canvas == null) return;
+		float rootScale = canvas.lossyScale.x;
+		foreach (ListViewItem item in canvas.GetComponentsInChildren<ListViewItem>(true))
+		{
+			float k = rootScale > 1e-6f ? Mathf.Abs(item.transform.lossyScale.y) / rootScale : 1f;
+			if (((RectTransform)item.transform).rect.height * k < 900f) continue;
+			Image img = item.GetComponent<Image>();
+			if (img != null && img.GetComponent<M3PageColour>() == null) img.gameObject.AddComponent<M3PageColour>();
+			foreach (Text t in item.GetComponentsInChildren<Text>(true))
+			{
+				if (t.font != M3Icon.IconFont && t.GetComponentInParent<Button>(true) == null) t.color = Current.OnSurface;
+			}
+		}
+	}
+
 	// Transform.Find splits names on "/", so pages like "Agent / Events Page" can't be found with it.
 	public static Transform ChildNamed(Transform parent, string name)
 	{
@@ -520,5 +540,46 @@ public static class M3Skin
 			if (c.isRootCanvas && c.name == "Canvas") return c.transform;
 		}
 		return null;
+	}
+}
+
+// Holds an image (and its M3 surface) in the page colour every frame, for containers that a list
+// keeps recolouring (Settings > Settings is one giant list row).
+public class M3PageColour : MonoBehaviour
+{
+	private Image img;
+	private Text[] texts;
+
+	private void LateUpdate()
+	{
+		if (!M3Skin.Active || M3Skin.Current == null) return;
+		if (img == null) img = GetComponent<Image>();
+		if (img == null) { enabled = false; return; }
+		Color page = M3Skin.Current.Surface;
+		M3Surface ms = img.GetComponent<M3Surface>();
+		Graphic target = ms != null && ms.Surface != null ? (Graphic)ms.Surface : img;
+		if (target.color != page) target.color = page;
+		if (target.canvasRenderer.GetColor() != Color.white) target.canvasRenderer.SetColor(Color.white);
+		if (img.canvasRenderer.GetColor() != Color.white) img.canvasRenderer.SetColor(Color.white); // M3Surface mirrors this tint
+		if (texts == null)
+		{
+			List<Text> list = new List<Text>();
+			foreach (Text t in GetComponentsInChildren<Text>(true))
+			{
+				if (t.font != M3Icon.IconFont && t.GetComponentInParent<Button>(true) == null) list.Add(t);
+			}
+			texts = list.ToArray();
+		}
+		Color ink = M3Skin.Current.OnSurface;
+		foreach (Text t in texts)
+		{
+			if (t != null && t.color != ink) t.color = ink; // the list recolours its row's text
+		}
+		if (ms != null && ms.Surface != null && img.color.a > 0f)
+		{
+			Color h = img.color;
+			h.a = 0f;
+			img.color = h;
+		}
 	}
 }
