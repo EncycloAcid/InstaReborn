@@ -92,6 +92,10 @@ public static class M3Skin
 			case ApplyTheme._UIType.Progressbar:
 				ShapeOne(at.GetComponent<Image>(), M3Shape.ShapeMode.Pill, 0f);
 				break;
+			case ApplyTheme._UIType.Dropdown:
+			case ApplyTheme._UIType.Textfield:
+				TintField(at.GetComponent<Selectable>(), p); // ApplyTheme painted it the scheme's (black) field colour
+				break;
 			case ApplyTheme._UIType.Checkbox:
 				Toggle tg = at.GetComponent<Toggle>();
 				if (tg != null) M3Switch.Install(tg, p);
@@ -305,8 +309,10 @@ public static class M3Skin
 				f.placeholder.color = ph;
 			}
 		}
+		foreach (InputField f in All<InputField>()) TintField(f, p);
 		foreach (Dropdown d in All<Dropdown>())
 		{
+			TintField(d, p);
 			ShapeOne(d.targetGraphic as Image ?? d.GetComponent<Image>(), M3Shape.ShapeMode.Radius, FieldRadius);
 			if (d.captionText != null) d.captionText.color = p.OnSurface;
 			if (d.itemText != null) d.itemText.color = p.OnSurface;
@@ -518,6 +524,30 @@ public static class M3Skin
 				if (t.font != M3Icon.IconFont && t.GetComponentInParent<Button>(true) == null) t.color = Current.OnSurface;
 			}
 		}
+	}
+
+	// Text fields, spinners and dropdowns: M3 filled-field tonal container (some were solid black).
+	private static void TintField(Selectable s, M3Palette p)
+	{
+		if (s == null || p == null) return;
+		if (s.targetGraphic != null) s.targetGraphic.color = Color.white; // the colour comes from the tint
+		ColorBlock cb = s.colors;
+		cb.normalColor = p.SurfaceContainerHighest;
+		cb.highlightedColor = Color.Lerp(p.SurfaceContainerHighest, p.OnSurface, 0.06f);
+		cb.pressedColor = Color.Lerp(p.SurfaceContainerHighest, p.OnSurface, 0.12f);
+		cb.selectedColor = Color.Lerp(p.SurfaceContainerHighest, p.Primary, 0.12f);
+		cb.disabledColor = Color.Lerp(p.SurfaceContainerHighest, p.Surface, 0.5f);
+		cb.colorMultiplier = 1f;
+		s.colors = cb;
+		InputField f = s as InputField;
+		if (f != null)
+		{
+			if (f.textComponent != null) f.textComponent.color = p.OnSurface;
+			f.caretColor = p.Primary;
+			f.customCaretColor = true;
+		}
+		Dropdown d = s as Dropdown;
+		if (d != null && d.captionText != null) d.captionText.color = p.OnSurface;
 	}
 
 	// Transform.Find splits names on "/", so pages like "Agent / Events Page" can't be found with it.

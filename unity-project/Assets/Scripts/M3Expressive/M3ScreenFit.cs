@@ -145,8 +145,7 @@ public class M3ScreenFit : MonoBehaviour
 				c.pivot = new Vector2(c.pivot.x, 0.5f);
 				c.offsetMin = new Vector2(c.offsetMin.x, 0f);
 				c.offsetMax = new Vector2(c.offsetMax.x, 0f);
-				PinPageContent(c);
-				continue;
+				continue; // their own content keeps its layout (pinning parts of it misaligned them)
 			}
 			if (c.anchorMin != new Vector2(0.5f, 0.5f) || c.anchorMax != new Vector2(0.5f, 0.5f)) continue;
 			pinned.Add(c);

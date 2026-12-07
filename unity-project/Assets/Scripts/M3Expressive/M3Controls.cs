@@ -16,6 +16,8 @@ public class M3Switch : MonoBehaviour, IM3Animated
 	private M3Spring spring;
 	private M3Palette palette;
 	private bool built;
+	private bool checkbox;   // stays a compact M3 checkbox (lists, dialogs, narrow rows)
+	private Color innerColor;
 
 	public static M3Switch Install(Toggle toggle, M3Palette p)
 	{
@@ -35,8 +37,9 @@ public class M3Switch : MonoBehaviour, IM3Animated
 			Image bg = toggle.targetGraphic as Image;
 			if (bg != null)
 			{
-				Reshape(bg.rectTransform);
-				M3Surface.Apply(bg, M3Shape.ShapeMode.Pill);
+				checkbox = !Reshape(bg.rectTransform) && IsSquare(bg.rectTransform);
+				if (checkbox) M3Surface.Apply(bg, M3Shape.ShapeMode.Radius, Mathf.Abs(bg.rectTransform.rect.height) * 0.2f);
+				else M3Surface.Apply(bg, M3Shape.ShapeMode.Pill);
 				track = bg;
 			}
 			if (toggle.graphic != null)
@@ -60,7 +63,8 @@ public class M3Switch : MonoBehaviour, IM3Animated
 			thumbRt.pivot = new Vector2(0.5f, 0.5f);
 			thumbImg = thumbGo.GetComponent<Image>();
 			thumbImg.raycastTarget = false;
-			M3Shape.Apply(thumbImg, M3Shape.ShapeMode.Pill);
+			if (checkbox) M3Shape.Apply(thumbImg, M3Shape.ShapeMode.Radius, Mathf.Abs(bg.rectTransform.rect.height) * 0.12f);
+			else M3Shape.Apply(thumbImg, M3Shape.ShapeMode.Pill);
 
 			Transform existingCheck = thumbRt.Find("Check");
 			GameObject checkGo = existingCheck != null
@@ -77,6 +81,8 @@ public class M3Switch : MonoBehaviour, IM3Animated
 			checkGlyph.text = "\ue5ca"; // check
 			checkGlyph.alignment = TextAnchor.MiddleCenter;
 			checkGlyph.raycastTarget = false;
+			checkGlyph.horizontalOverflow = HorizontalWrapMode.Overflow;
+			checkGlyph.verticalOverflow = VerticalWrapMode.Overflow;
 
 			toggle.onValueChanged.AddListener(OnToggleChanged);
 		}
@@ -89,6 +95,7 @@ public class M3Switch : MonoBehaviour, IM3Animated
 		cb.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
 		toggle.colors = cb;
 
+		innerColor = toggle.GetComponentInParent<Dialog>(true) != null ? p.SurfaceContainerHigh : p.Surface;
 		spring = M3Spring.FastSpatial(toggle.isOn ? 1f : 0f);
 		Paint();
 	}
@@ -96,14 +103,22 @@ public class M3Switch : MonoBehaviour, IM3Animated
 	// The old toggles are a small square checkbox left of the label: as a track that's a circle
 	// the thumb can't travel in. In a wide row, make it a 52x32dp-proportioned track at the row's
 	// right end and let the label fill the left, left-aligned (M3 list item with trailing switch).
-	private void Reshape(RectTransform box)
+	private static bool IsSquare(RectTransform box)
+	{
+		Rect r = box.rect;
+		return r.height > 1f && Mathf.Abs(r.width / r.height - 1f) < 0.35f;
+	}
+
+	private bool Reshape(RectTransform box)
 	{
 		RectTransform row = (RectTransform)toggle.transform;
-		if (box == null || box.parent != row || box.anchorMin != box.anchorMax) return;
+		if (box == null || box.parent != row || box.anchorMin != box.anchorMax) return false;
+		// Pick-lists (Wedding Planner guests, dialogs) keep checkboxes: a switch per row crowds them.
+		if (row.GetComponentInParent<Dialog>(true) != null || row.GetComponentInParent<ListViewItem>(true) != null) return false;
 		Canvas c = row.GetComponentInParent<Canvas>(true);
 		float rootScale = c != null ? c.rootCanvas.transform.lossyScale.x : 0f;
 		float k = rootScale > 1e-6f ? Mathf.Abs(row.lossyScale.x) / rootScale : 1f;
-		if (k < 1e-4f || row.rect.width * k < 400f) return;
+		if (k < 1e-4f || row.rect.width * k < 400f) return false;
 		float h = 60f / k;          // track height, ~23dp
 		float w = h * 1.65f;
 		float pad = 36f / k;
@@ -123,6 +138,7 @@ public class M3Switch : MonoBehaviour, IM3Animated
 			lr.offsetMax = new Vector2(-(pad + w + 24f / k), 0f);
 			label.alignment = TextAnchor.MiddleLeft;
 		}
+		return true;
 	}
 
 	private void OnToggleChanged(bool isOn)
@@ -149,6 +165,28 @@ public class M3Switch : MonoBehaviour, IM3Animated
 	{
 		if (palette == null || thumbRt == null) return;
 		float v = Mathf.Clamp01(spring.Value);
+		if (checkbox)
+		{
+			// M3 checkbox: 2dp outline box that fills with Primary and shows an OnPrimary check.
+			Rect br = ((RectTransform)thumbRt.parent).rect;
+			float s = Mathf.Max(8f, Mathf.Min(Mathf.Abs(br.width), Mathf.Abs(br.height)));
+			float border = Mathf.Max(2f, s * 0.11f);
+			if (track != null) track.color = Color32.Lerp(palette.OnSurfaceVariant, palette.Primary, v);
+			float inner = s - 2f * border;
+			thumbRt.anchoredPosition = Vector2.zero;
+			thumbRt.sizeDelta = new Vector2(inner, inner);
+			Color ic = innerColor;
+			ic.a = 1f - v;
+			thumbImg.color = ic;
+			if (checkGlyph != null)
+			{
+				checkGlyph.fontSize = Mathf.Max(8, Mathf.RoundToInt(s * 0.8f));
+				Color c = palette.OnPrimary;
+				c.a = v;
+				checkGlyph.color = c;
+			}
+			return;
+		}
 		if (track != null)
 		{
 			track.color = Color32.Lerp(palette.SurfaceContainerHighest, palette.Primary, v);
