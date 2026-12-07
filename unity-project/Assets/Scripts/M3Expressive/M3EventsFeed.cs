@@ -24,7 +24,7 @@ public class M3EventsFeed : MonoBehaviour
 	public static void Install(Transform canvas, M3Palette p)
 	{
 		if (canvas == null) return;
-		Transform page = canvas.Find("Agent / Events Page");
+		Transform page = M3Skin.ChildNamed(canvas, "Agent / Events Page"); // Find() treats "/" as a path separator
 		if (page == null) return;
 
 		// Hide the legacy 2019 text wall scroll views while keeping them alive for game logic.

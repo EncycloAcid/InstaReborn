@@ -56,7 +56,8 @@ public static class M3Skin
 
 		// Install the Year-Card Life Timeline + Hero Extended FAB.
 		M3EventsFeed.Install(canvas, p);
-		Transform ageBtn = canvas != null ? canvas.Find("Agent / Events Page/Age Button") : null;
+		Transform lifePage = ChildNamed(canvas, "Agent / Events Page");
+		Transform ageBtn = lifePage != null ? lifePage.Find("Age Button") : null;
 		if (ageBtn != null && ageBtn.GetComponent<Button>() != null) handled.Add(ageBtn.GetComponent<Button>());
 
 		// Cleanly theme every component family.
@@ -68,6 +69,7 @@ public static class M3Skin
 		StyleProgressBars(p);
 		StyleLists(p);
 		StyleIcons(canvas, p);
+		M3ExpressiveExtras.Apply(canvas, p); // connected groups, icon badges, emphasized headings
 		CleanBackgrounds();
 		AddPageMotion(canvas);
 	}
@@ -485,7 +487,7 @@ public static class M3Skin
 	private static bool IsRect(Image img)
 	{
 		if (img == null || img.type == Image.Type.Filled) return false;
-		return img.sprite == null || RectSprites.Contains(img.sprite.name) || img.sprite == M3Shape.Circle;
+		return img.sprite == null || RectSprites.Contains(img.sprite.name) || M3Shape.IsShapeSprite(img.sprite);
 	}
 
 	private static void AddAll<T>(HashSet<T> set, T[] items) where T : Object
@@ -495,6 +497,17 @@ public static class M3Skin
 		{
 			if (items[i] != null) set.Add(items[i]);
 		}
+	}
+
+	// Transform.Find splits names on "/", so pages like "Agent / Events Page" can't be found with it.
+	public static Transform ChildNamed(Transform parent, string name)
+	{
+		if (parent == null) return null;
+		foreach (Transform t in parent)
+		{
+			if (t.name == name) return t;
+		}
+		return null;
 	}
 
 	private static T[] All<T>() where T : Object => Object.FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None);
