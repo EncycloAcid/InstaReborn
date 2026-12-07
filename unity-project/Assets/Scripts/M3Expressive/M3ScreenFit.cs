@@ -120,13 +120,52 @@ public class M3ScreenFit : MonoBehaviour
 		scaler.matchWidthOrHeight = 0f;
 	}
 
+	private const float DesignWidth = 1080f;
+	private const float DesignHeight = 1920f;
+
+	// The game's canvas is World Space: a fixed 1080x1920 rect framed by an orthographic camera, so
+	// the CanvasScaler does nothing. On phones taller than 16:9 the camera showed only the middle
+	// ~860 units of the width and cropped both sides. Size the canvas to the screen's shape (full
+	// 1080 width, taller as needed; wider on tablets) and frame it exactly with the camera.
+	private void FitWorldCanvas()
+	{
+		Canvas canvas = GetComponent<Canvas>();
+		if (canvas == null || canvas.renderMode != RenderMode.WorldSpace) return;
+		RectTransform rt = (RectTransform)transform;
+		float uiScale = Mathf.Clamp(PlayerPrefs.GetFloat("M3UiScale", 1f), 0.85f, 1.25f);
+		lastScale = uiScale;
+		float aspect = (float)Screen.width / Screen.height;
+		float width = DesignWidth / uiScale;   // bigger UI scale = fewer units across = larger UI
+		float height = width / aspect;
+		if (height < DesignHeight / uiScale)
+		{
+			height = DesignHeight / uiScale;   // wider than 16:9 (tablets): keep the height, widen
+			width = height * aspect;
+		}
+		rt.sizeDelta = new Vector2(width, height);
+		Camera cam = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
+		float scale = rt.localScale.y;
+		if (cam != null && cam.orthographic && scale > 0f)
+		{
+			cam.orthographicSize = height * scale * 0.5f;
+			Vector3 c = rt.TransformPoint(rt.rect.center);
+			cam.transform.position = new Vector3(c.x, c.y, cam.transform.position.z);
+		}
+		CanvasScaler scaler = GetComponent<CanvasScaler>();
+		if (scaler != null)
+		{
+			scaler.dynamicPixelsPerUnit = Mathf.Max(1f, Screen.height / height); // crisp text
+		}
+	}
+
 	private void Update()
 	{
 		float uiScale = Mathf.Clamp(PlayerPrefs.GetFloat("M3UiScale", 1f), 0.85f, 1.25f);
 		if (Screen.safeArea != lastSafeArea || Screen.width != lastScreen.x || Screen.height != lastScreen.y || Mathf.Abs(uiScale - lastScale) > 0.001f)
 		{
-			if (Mathf.Abs(uiScale - lastScale) > 0.001f) ApplyScale();
-			Refresh(force: false);
+			bool scaleChanged = Mathf.Abs(uiScale - lastScale) > 0.001f;
+			if (scaleChanged) ApplyScale();
+			Refresh(force: scaleChanged);
 		}
 	}
 
@@ -138,6 +177,7 @@ public class M3ScreenFit : MonoBehaviour
 		lastScreen = new Vector2Int(Screen.width, Screen.height);
 
 		if (Screen.height <= 0) return;
+		FitWorldCanvas();
 		RectTransform canvasRt = (RectTransform)transform;
 		float canvasH = canvasRt.rect.height;
 		if (canvasH <= 0f) return;

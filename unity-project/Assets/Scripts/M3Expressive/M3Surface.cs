@@ -9,6 +9,7 @@ public class M3Surface : MonoBehaviour
 	public Image Surface;
 	public M3Shape Shape;
 	public float InsetRef;
+	public bool TintedBySelectable;
 
 	[System.NonSerialized]
 	private bool registered;
@@ -72,6 +73,7 @@ public class M3Surface : MonoBehaviour
 			if (sel != null && sel.targetGraphic == host)
 			{
 				sel.targetGraphic = Surface;
+				TintedBySelectable = true;
 				ColorBlock cb = sel.colors;
 				Color tint = (sel.interactable ? cb.normalColor : cb.disabledColor) * cb.colorMultiplier;
 				Surface.CrossFadeColor(tint, 0f, true, true);
@@ -125,6 +127,15 @@ public class M3Surface : MonoBehaviour
 			c.a = 0f;
 			Host.color = c;
 		}
+	}
+
+	// List rows (UIWidgets) tint their background with CrossFadeColor on the host's CanvasRenderer;
+	// the host is invisible, so pass that tint on (otherwise rows showed as plain white pills).
+	private void LateUpdate()
+	{
+		if (Host == null || Surface == null || TintedBySelectable) return;
+		Color tint = Host.canvasRenderer.GetColor();
+		if (Surface.canvasRenderer.GetColor() != tint) Surface.canvasRenderer.SetColor(tint);
 	}
 
 	private void OnDestroy()

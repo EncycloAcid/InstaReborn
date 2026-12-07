@@ -386,6 +386,15 @@ public static class M3Skin
 
 	private static void StyleLists(M3Palette p)
 	{
+		foreach (ListView lv in All<ListView>())
+		{
+			lv.BackgroundColor = p.SurfaceContainerHigh;
+			lv.TextColor = p.OnSurface;
+			lv.HighlightedBackgroundColor = p.SurfaceContainerHighest;
+			lv.HighlightedTextColor = p.OnSurface;
+			lv.SelectedBackgroundColor = p.SecondaryContainer;
+			lv.SelectedTextColor = p.OnSecondaryContainer;
+		}
 		foreach (ListViewItem row in All<ListViewItem>())
 		{
 			Image bg = row.GetComponent<Image>();
