@@ -167,6 +167,7 @@ public class AgeHandler : MonoBehaviour
 		YearHandler.instance.YearUnlocker();
 		if (You.instance.alive)
 		{
+			EducationPlus.Yearly(); // report card, exams, trades, student loan (before graduation checks)
 			EducationHandler.instance.Educate();
 			HouseHandler.instance.UpdateHome();
 			jobs.yearlyJobStuff();

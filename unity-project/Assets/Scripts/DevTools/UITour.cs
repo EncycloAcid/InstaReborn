@@ -112,6 +112,10 @@ public class UITour : MonoBehaviour
 			You.instance.age = Mathf.Max(You.instance.age, StockMarket.MinAge); // investing is 18+
 			You.instance.bankBalance = Mathf.Max(1, (int)You.instance.bankBalance) + 50000;
 		}
+		EducationPlusPage.Show();
+		yield return new WaitForSecondsRealtime(1f);
+		yield return Shot("grades_trades");
+		ClosePage("EducationPlusPage");
 		InvestmentsPage.Show();
 		yield return new WaitForSecondsRealtime(1f);
 		yield return Shot("investments");
@@ -167,7 +171,7 @@ public class UITour : MonoBehaviour
 			CloseDialogs();
 			yield return new WaitForSecondsRealtime(1f);
 			yield return Shot(navName.Replace(" Button", "").ToLowerInvariant() + "_tab" + i);
-			foreach (string page in new[] { "AchievementsPage", "SaveSlotsPage", "TimelinePage", "InvestmentsPage" })
+			foreach (string page in new[] { "AchievementsPage", "SaveSlotsPage", "TimelinePage", "InvestmentsPage", "EducationPlusPage" })
 			{
 				ClosePage(page);
 			}

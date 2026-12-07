@@ -33,6 +33,7 @@ public static class OfflineSettings
 		}
 		InvestmentsPage.InstallEntry();
 		TimelinePage.InstallEntry();
+		EducationPlusPage.InstallEntry();
 		Transform list = settings != null && settings.notchBufferToggle != null ? settings.notchBufferToggle.transform.parent : null;
 		if (list != null)
 		{

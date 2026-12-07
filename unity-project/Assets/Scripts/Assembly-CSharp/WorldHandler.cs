@@ -779,11 +779,24 @@ public class WorldHandler : MonoBehaviour
 				num7 = num7;
 				person.outgoingsDetail.Add("University Fees (Grant / Parents are paying): " + num7.ToString("N0"));
 			}
+			else if (EducationPlus.Data.studentLoan)
+			{
+				person.outgoingsDetail.Add("University Fees (Student loan): 0");
+			}
 			else
 			{
-				num7 += Economy.Price(750);
-				person.monthlyOutgoings += Economy.Price(750);
-				person.outgoingsDetail.Add("University Fees: " + num7.ToString("N0"));
+				num7 += EducationPlus.MonthlyFees();
+				person.monthlyOutgoings += num7;
+				person.outgoingsDetail.Add((EducationPlus.Data.scholarship > 0 ? "University Fees (" + EducationPlus.Data.scholarship + "% scholarship): " : "University Fees: ") + num7.ToString("N0"));
+			}
+		}
+		if (person == You.instance)
+		{
+			int loanRepayment = EducationPlus.LoanMonthlyRepayment();
+			if (loanRepayment > 0)
+			{
+				person.monthlyOutgoings += loanRepayment;
+				person.outgoingsDetail.Add("Student Loan Repayment: " + loanRepayment.ToString("N0"));
 			}
 		}
 		int num8 = 0;

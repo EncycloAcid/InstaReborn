@@ -141,5 +141,23 @@ public class EducationPage : MonoBehaviour
 		{
 			qualifications.text += "\n\nFull driving license.";
 		}
+		// Offline rebuild: GPA, trade qualifications and the student loan.
+		if (EducationPlus.HasRecord())
+		{
+			qualifications.text += "\n\nGPA " + EducationPlus.Gpa().ToString("0.00") + " (" + EducationPlus.Data.years.Count + " report cards).";
+		}
+		foreach (string cert in EducationPlus.Data.certificates)
+		{
+			EducationPlus.Trade trade = EducationPlus.TradeNamed(cert);
+			qualifications.text += "\n\nQualified " + (trade != null ? trade.Qualified.ToLowerInvariant() : cert.ToLowerInvariant() + " tradesperson") + ".";
+		}
+		if (EducationPlus.Data.program.Length > 0)
+		{
+			qualifications.text += "\n\nTraining in " + EducationPlus.Data.program.ToLowerInvariant() + " (" + EducationPlus.Data.programType.ToLowerInvariant() + ").";
+		}
+		if (EducationPlus.Data.loanBalance > 0)
+		{
+			qualifications.text += "\n\nStudent loan: " + EducationPlus.Data.loanBalance.ToString("N0") + " owed.";
+		}
 	}
 }

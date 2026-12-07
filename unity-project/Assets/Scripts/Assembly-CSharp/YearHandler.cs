@@ -58,6 +58,7 @@ public class YearHandler : MonoBehaviour
 	{
 		instance = this;
 		LifeTimeline.Reset(); // statics outlive the scene; a scene load is a new life
+		EducationPlus.Reset();
 		electricCarYear = Random.Range(2010, 2014);
 		flyingCarYear = Random.Range(2077, 2082);
 		socialMediaYear = Random.Range(2004, 2007);

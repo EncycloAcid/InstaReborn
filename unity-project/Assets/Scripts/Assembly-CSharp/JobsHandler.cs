@@ -26,7 +26,8 @@ public class JobsHandler : MonoBehaviour
 			Computer = 9,
 			Medical = 10,
 			Transport = 11,
-			Veterinarian = 12
+			Veterinarian = 12,
+			Trade = 13
 		}
 
 		public enum Role
@@ -96,7 +97,8 @@ public class JobsHandler : MonoBehaviour
 			Computer = 9,
 			Medical = 10,
 			Transport = 11,
-			Veterinarian = 12
+			Veterinarian = 12,
+			Trade = 13
 		}
 
 		public enum Role
@@ -1110,7 +1112,7 @@ public class JobsHandler : MonoBehaviour
 		{
 			qual.sprite = cross;
 		}
-		else if (player._CVRank.Contains(job.requirements.ToString()))
+		else if (EducationPlus.Qualifies(player, job) && EducationPlus.GpaRejection(job) == null)
 		{
 			qual.sprite = tick;
 		}
@@ -1170,6 +1172,17 @@ public class JobsHandler : MonoBehaviour
 			EventHandler.instance.GeneralAlert("No License", "You need a driving license for this job.");
 			return;
 		}
+		if (tempJob.requirements == Job.jobRequirements.Trade && !EducationPlus.HasTradeFor(tempJob.jobTitle))
+		{
+			string trade = EducationPlus.TradeForJob(tempJob.jobTitle);
+			EventHandler.instance.GeneralAlert("Qualification Needed", "This job needs a " + (trade != null ? trade.ToLowerInvariant() + " " : "") + "trade qualification. Train at trade school or as an apprentice (School > Trades & Apprenticeships).");
+			return;
+		}
+		if (EducationPlus.Qualifies(player, tempJob) && EducationPlus.GpaRejection(tempJob) != null)
+		{
+			EventHandler.instance.GeneralAlert("Grades Too Low", EducationPlus.GpaRejection(tempJob));
+			return;
+		}
 		if (UnityEngine.Random.Range(0, 100) <= 3 && player.timesPicturesOfYouDrunk >= 1 && player.onSocialMedia)
 		{
 			EventHandler.instance.GeneralAlert("Whoops!", "The company saw your drunk pictures on social media and decided not to go ahead with an interview.");
@@ -1183,13 +1196,13 @@ public class JobsHandler : MonoBehaviour
 		bool gotTheJob = false;
 		if (!player.unemployed && !player.retired && num2 <= 10)
 		{
-			if (player._CVRank.Contains(tempJob.requirements.ToString()) && num >= 25)
+			if (EducationPlus.Qualifies(player, tempJob) && num >= EducationPlus.InterviewBar(tempJob))
 			{
 				gotTheJob = true;
 			}
 			findOutAboutInterview(gotTheJob);
 		}
-		if (player._CVRank.Contains(tempJob.requirements.ToString()) && num >= 25)
+		if (EducationPlus.Qualifies(player, tempJob) && num >= EducationPlus.InterviewBar(tempJob))
 		{
 			jobSuccess(tempJob);
 			jobs.Remove(tempJob);

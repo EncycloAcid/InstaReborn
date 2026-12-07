@@ -150,6 +150,7 @@ public class SaveHandler : MonoBehaviour
 		RealCompanies.FillForYear(JobsHandler.instance, YearHandler.instance.currentYear);
 		StockMarket.Load(saveFormat.holdings, saveFormat.bitcoinPrice, YearHandler.instance.currentYear);
 		LifeTimeline.Load(saveFormat.timeline, saveFormat.lifeSnapshots);
+		EducationPlus.Load(saveFormat.education);
 		You.instance.SetIcon();
 		EducationHandler.instance.GetQualifications();
 		RomanceHandler.instance.PPH.ButtonCheck();
@@ -229,6 +230,7 @@ public class SaveHandler : MonoBehaviour
 		saveFormat.bitcoinPrice = StockMarket.BitcoinPrice;
 		saveFormat.timeline = LifeTimeline.Entries;
 		saveFormat.lifeSnapshots = LifeTimeline.Snapshots;
+		saveFormat.education = EducationPlus.Data;
 		return saveFormat;
 	}
 

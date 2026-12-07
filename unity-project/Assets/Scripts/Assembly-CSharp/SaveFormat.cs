@@ -23,4 +23,7 @@ internal class SaveFormat
 
 	[OptionalField]
 	public List<LifeSnapshot> lifeSnapshots;
+
+	[OptionalField]
+	public EduRecord education;
 }

@@ -1,6 +1,6 @@
 <!--- Mostly self-explanatory -->
 <!--- Interesting resource: https://www.payscale.com/index/UK/Job -->
-<!--- jobRequirements: None, Low, Medium, High, Experienced, Xtreme, Education, Science, Graduate, Computer, Medical, Transport -->
+<!--- jobRequirements: None, Low, Medium, High, Experienced, Xtreme, Education, Science, Graduate, Computer, Medical, Transport, Veterinarian, Trade (needs the matching trade qualification) -->
 <!--- Role: Non_Specific, Education, Financial_Services, Information_Technology, Machinery, Management, Manufacturing, Medical_Practice, Retail, Science, Transportation -->
 <!--- unlockedBy (optional, last): only offered once that world milestone has happened. Keys are in YearHandler.cs
       (smartphones, crypto, streaming, esports, gigeconomy, remotework, ai, socialmedia, electriccars, ...) -->
@@ -628,5 +628,104 @@
     <role>Medical_Practice</role>
     <internalRank>0</internalRank>
     <companyName>a local veterinary surgery</companyName>
+  </job>
+  <job>
+    <jobTitle>Licensed Electrician</jobTitle>
+    <minSalary>30000</minSalary>
+    <maxSalary>58000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Machinery</role>
+    <internalRank>0</internalRank>
+    <companyName>a local electrical contractor</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Licensed Plumber</jobTitle>
+    <minSalary>28000</minSalary>
+    <maxSalary>55000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local plumbing firm</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Gas Engineer</jobTitle>
+    <minSalary>30000</minSalary>
+    <maxSalary>52000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local heating company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Master Carpenter</jobTitle>
+    <minSalary>27000</minSalary>
+    <maxSalary>50000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Manufacturing</role>
+    <internalRank>0</internalRank>
+    <companyName>a local building company</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Auto Mechanic</jobTitle>
+    <minSalary>24000</minSalary>
+    <maxSalary>44000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Machinery</role>
+    <internalRank>0</internalRank>
+    <companyName>a local garage</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Certified Welder</jobTitle>
+    <minSalary>26000</minSalary>
+    <maxSalary>50000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Manufacturing</role>
+    <internalRank>0</internalRank>
+    <companyName>a local fabrication shop</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Sous Chef</jobTitle>
+    <minSalary>24000</minSalary>
+    <maxSalary>40000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>a local restaurant</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Head Chef</jobTitle>
+    <minSalary>32000</minSalary>
+    <maxSalary>60000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Non_Specific</role>
+    <internalRank>0</internalRank>
+    <companyName>random</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Hair Stylist</jobTitle>
+    <minSalary>19000</minSalary>
+    <maxSalary>36000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local salon</companyName>
+  </job>
+
+  <job>
+    <jobTitle>Barber</jobTitle>
+    <minSalary>18000</minSalary>
+    <maxSalary>34000</maxSalary>
+    <jobRequirements>Trade</jobRequirements>
+    <role>Retail</role>
+    <internalRank>0</internalRank>
+    <companyName>a local barbershop</companyName>
   </job>
 </jobs>

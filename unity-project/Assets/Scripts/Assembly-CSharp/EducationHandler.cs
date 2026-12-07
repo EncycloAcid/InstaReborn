@@ -334,6 +334,12 @@ public class EducationHandler : MonoBehaviour
 
 	private void HowToPayForUniversity()
 	{
+		parentsPayingForUniversity = false;
+		universityGrant = false;
+		if (EducationPlus.OfferScholarship())
+		{
+			return; // full scholarship: nothing to pay
+		}
 		if (You.instance.wealthyFamily)
 		{
 			EventHandler.instance.GenericEvent("\nMy family is funding my university degree.", false);
@@ -342,7 +348,7 @@ public class EducationHandler : MonoBehaviour
 		}
 		Dialog dialog = howToPayDegree.Clone();
 		string title = "Paying for the Degree";
-		string message = "How are you going to pay for University?";
+		string message = "How are you going to pay for University?" + (EducationPlus.Data.scholarship > 0 ? "\n\nYour scholarship covers " + EducationPlus.Data.scholarship + "% of the fees." : "") + "\n\nA student loan is repaid from your salary once you earn over " + EducationPlus.LoanThreshold().ToString("N0") + ".";
 		DialogActions buttons = new DialogActions
 		{
 			{
@@ -350,7 +356,8 @@ public class EducationHandler : MonoBehaviour
 				Dialog.Close
 			},
 			{ "Grant", GetUniversityGrant },
-			{ "Parents", GetParentsToFundUniversity }
+			{ "Parents", GetParentsToFundUniversity },
+			{ "Loan", EducationPlus.TakeStudentLoan }
 		};
 		string focusButton = "Myself";
 		Color? modalColor = new Color(0f, 0f, 0f, 0.8f);
@@ -391,33 +398,44 @@ public class EducationHandler : MonoBehaviour
 
 	private void GetGrade()
 	{
-		amountRecentQualifications = You.instance.intelligence / 10;
-		amountRecentCollegeQualifications = UnityEngine.Random.Range(2, 5);
-		if (You.instance.intelligence > 10 && You.instance.intelligence <= 21)
+		// Offline rebuild: grades come from the year-by-year report card (GPA), not just intelligence.
+		int basis = EducationPlus.GradeBasis(You.instance.intelligence);
+		amountRecentQualifications = Mathf.Clamp(basis / 10, 0, 10);
+		amountRecentCollegeQualifications = Mathf.Clamp(basis / 25 + UnityEngine.Random.Range(0, 2), 1, 5);
+		GradeFrom(basis);
+	}
+
+	private void GradeFrom(int basis)
+	{
+		if (basis <= 10)
+		{
+			averageGrade = "U";
+		}
+		else if (basis > 10 && basis <= 21)
 		{
 			averageGrade = "F";
 		}
-		else if (You.instance.intelligence >= 22 && You.instance.intelligence <= 32)
+		else if (basis >= 22 && basis <= 32)
 		{
 			averageGrade = "E";
 		}
-		else if (You.instance.intelligence >= 32 && You.instance.intelligence <= 42)
+		else if (basis >= 32 && basis <= 42)
 		{
 			averageGrade = "D";
 		}
-		else if (You.instance.intelligence >= 42 && You.instance.intelligence <= 65)
+		else if (basis >= 42 && basis <= 65)
 		{
 			averageGrade = "C";
 		}
-		else if (You.instance.intelligence >= 66 && You.instance.intelligence <= 75)
+		else if (basis >= 66 && basis <= 75)
 		{
 			averageGrade = "B";
 		}
-		else if (You.instance.intelligence >= 76 && You.instance.intelligence <= 87)
+		else if (basis >= 76 && basis <= 87)
 		{
 			averageGrade = "A";
 		}
-		else if (You.instance.intelligence >= 88)
+		else if (basis >= 88)
 		{
 			averageGrade = "A*";
 		}
@@ -425,23 +443,24 @@ public class EducationHandler : MonoBehaviour
 
 	private void getUniDegree()
 	{
-		if (You.instance.intelligence >= 0 && You.instance.intelligence <= 39)
+		int basis = EducationPlus.GradeBasis(You.instance.intelligence);
+		if (basis <= 39)
 		{
 			uniGrade = "Fail";
 		}
-		else if (You.instance.intelligence >= 40 && You.instance.intelligence <= 49)
+		else if (basis >= 40 && basis <= 49)
 		{
 			uniGrade = "Third";
 		}
-		else if (You.instance.intelligence >= 50 && You.instance.intelligence <= 59)
+		else if (basis >= 50 && basis <= 59)
 		{
 			uniGrade = "2:2";
 		}
-		else if (You.instance.intelligence >= 60 && You.instance.intelligence <= 69)
+		else if (basis >= 60 && basis <= 69)
 		{
 			uniGrade = "2:1";
 		}
-		else if (You.instance.intelligence >= 70)
+		else if (basis >= 70)
 		{
 			uniGrade = "First";
 		}
